@@ -3,395 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cambrook | Brand Showcase &amp; Product Catalog — Neosherine India</title>
-  <meta name="description" content="Explore Cambrook, a brand under Neosherine India Private Limited. Browse the official brand story and product catalog featuring Honey, Dry Fruits, Saffron, and Premium Spices.">
+  <title>CAMBROOK | Brand Catalog — Neosherine India Private Limited</title>
+  <meta name="description" content="Cambrook catalog under Neosherine India Private Limited — Honey, Saffron, Dry Fruits, and Spices.">
   <link rel="canonical" href="https://zaryaindustries.github.io/neosherine-india/cambrook.html">
 
-  <!-- Open Graph Metadata -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Cambrook — Brand Showcase &amp; Catalog">
-  <meta property="og:description" content="Discover Cambrook's curated categories: Honey, Dry Fruits, Saffron, and Premium Spices.">
-  <meta property="og:url" content="https://zaryaindustries.github.io/neosherine-india/cambrook.html">
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFFFFF' stroke='%239E7D45' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%232B2620'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090909'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23D4AF37'%3EC%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
-<body data-page="cambrook" class="theme-cambrook">
+<body data-page="cambrook" class="page-subpage theme-cambrook">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Cambrook Header -->
+  <!-- Subpage Header: Left Toggle | Center Cambrook Logo | Right Neosherine Logo/Link -->
   <header class="site-header" id="top" data-header>
-    <div class="container header-inner">
-      <div class="brand-header-cluster">
-        <a href="./index.html" class="parent-back-link" aria-label="Return to Neosherine parent homepage">
-          &larr; Neosherine
-        </a>
-        <span class="header-pipe" aria-hidden="true">|</span>
-        <a href="#top" class="brand-lockup" aria-label="Cambrook — Top of page">
+    <div class="container header-grid">
+      <div class="header-left">
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="cambrook-navigation"
+          aria-label="Open Cambrook navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+
+      <div class="header-center">
+        <a href="#top" class="brand-lockup logo-animate" aria-label="Cambrook — Top of page">
           <img
             src="./assets/images/cambrook-logo.png"
             alt="Cambrook"
-            class="brand-logo-img brand-logo-img--sub"
+            class="brand-logo-img"
             data-fallback-img
-            width="130"
-            height="34"
+            width="210"
+            height="62"
           >
           <span class="brand-wordmark" data-fallback-text>
             <span class="wordmark-primary">CAMBROOK</span>
+            <span class="wordmark-sub">LUXURY PANTRY</span>
           </span>
         </a>
       </div>
 
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-expanded="false"
-        aria-controls="cambrook-navigation"
-        aria-label="Open navigation menu"
-      >
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
-      <nav class="site-nav" id="cambrook-navigation" aria-label="Cambrook Navigation">
-        <ul class="nav-list">
-          <li><a href="#about-cambrook" class="nav-link">About Cambrook</a></li>
-          <li><a href="#catalog" class="nav-link">Product Catalog</a></li>
-          <li><a href="./vitasta.html" class="nav-link">Vitasta</a></li>
-          <li><a href="./index.html#discover-brands" class="nav-link">All Brands</a></li>
-        </ul>
-      </nav>
+      <div class="header-right">
+        <a href="./index.html" class="neosherine-corner-link" aria-label="Return to Neosherine India Private Limited homepage">
+          <img
+            src="./assets/images/neosherine-logo.PNG"
+            alt="Neosherine"
+            class="corner-logo-img"
+            data-fallback-img
+            width="110"
+            height="36"
+          >
+          <span class="corner-wordmark" data-fallback-text>NEOSHERINE</span>
+        </a>
+      </div>
     </div>
+
+    <nav class="site-nav" id="cambrook-navigation" aria-label="Cambrook Navigation">
+      <div class="container drawer-inner">
+        <p class="drawer-eyebrow">Cambrook &middot; Neosherine Portfolio</p>
+        <ul class="nav-list">
+          <li><a href="#about-cambrook" class="nav-link">What Cambrook Represents</a></li>
+          <li><a href="#catalog" class="nav-link">Product Catalog</a></li>
+          <li><a href="./vitasta.html" class="nav-link">Vitasta Subpage</a></li>
+          <li><a href="./index.html" class="nav-link">Neosherine Home</a></li>
+          <li><a href="./index.html#contact" class="nav-link">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main id="main-content">
-    <!-- Brand Hero -->
-    <section class="hero-section hero-section--brand">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <p class="eyebrow">A Neosherine Brand</p>
-          <h1 class="hero-title">CAMBROOK</h1>
-          <p class="hero-subtitle-serif">Refined Pantry Provisions &amp; Culinary Essentials</p>
-          <p class="hero-lead">
-            Cambrook represents carefully selected natural provisions—bringing together honey, dry fruits, saffron, and premium spices under a calm, contemporary identity.
-          </p>
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-gold">Browse Product Catalog</a>
-            <a href="#about-cambrook" class="btn btn-outline">What Cambrook Represents</a>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="hero-frame hero-frame--cambrook">
-            <div class="hero-frame-inner">
-              <img
-                src="./assets/images/cambrook-hero.jpg"
-                alt="Cambrook editorial brand presentation"
-                class="cover-img"
-                data-fallback-img
-                width="480"
-                height="600"
-              >
-              <div class="editorial-fallback" data-fallback-text aria-hidden="true">
-                <div class="editorial-arch">
-                  <span class="editorial-monogram">C</span>
-                  <span class="gold-hairline"></span>
-                  <span class="editorial-caption">CAMBROOK</span>
-                  <span class="editorial-subcaption">BRAND CATALOG</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- Brand Intro & Representation -->
+    <section class="subpage-hero" id="about-cambrook">
+      <div class="container narrow-container reveal">
+        <p class="eyebrow">Neosherine Brand &middot; Luxury Pantry</p>
+        <h1 class="luxury-display-title">CAMBROOK</h1>
+        <p class="luxury-lead">
+          Cambrook represents a richer, luxury-leaning culinary collection within Neosherine India Private Limited—bringing together honey variants, saffron, dry fruits, and a broad spice range in an informational catalog showcase.
+        </p>
       </div>
     </section>
 
-    <!-- Brand Explanation: What Cambrook Does & Represents -->
-    <section class="section section-white" id="about-cambrook" aria-labelledby="cambrook-about-heading">
+    <!-- Catalog Showcase: Honey (3 bottles + sizes), Saffron (range + sizes), Dry Fruits (varieties + sizes), Spices (40-50 range + sizes) -->
+    <section class="catalog-section" id="catalog" aria-labelledby="cambrook-catalog-heading">
       <div class="container">
-        <div class="intro-split reveal">
-          <div class="intro-heading-col">
-            <p class="eyebrow">The Brand</p>
-            <h2 class="section-title" id="cambrook-about-heading">What Cambrook Makes &amp; Represents</h2>
-            <div class="gold-divider-left" aria-hidden="true"></div>
-          </div>
-          <div class="intro-copy-col">
-            <p class="section-body">
-              Operating within the Neosherine India Private Limited portfolio, Cambrook is devoted to timeless pantry categories that anchor everyday hospitality and thoughtful kitchens.
-            </p>
-            <p class="section-body">
-              This digital showcase presents our confirmed product areas—Honey, Dry Fruits, Saffron, and Premium Spices—as an informational catalog for visitors and trade partners to explore what the brand stands for.
-            </p>
-            <!-- EDITABLE PLACEHOLDER: Add verified Cambrook brand narrative details when finalized -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Non-Commerce Product Catalog -->
-    <section class="section section-ivory" id="catalog" aria-labelledby="cambrook-catalog-heading">
-      <div class="container">
-        <div class="section-header-centered reveal">
-          <p class="eyebrow">Official Brand Catalog</p>
-          <h2 class="section-title" id="cambrook-catalog-heading">Cambrook Product Categories</h2>
-          <p class="section-subtitle">
-            Filter by category below or open any entry to view presentation notes. This website is a brand showcase and catalog only—no online orders or payments are processed here.
+        <div class="stage-header reveal">
+          <p class="eyebrow">Product Catalog &middot; Informational Only</p>
+          <h2 class="stage-heading" id="cambrook-catalog-heading">Cambrook Collection</h2>
+          <p class="stage-subcopy">
+            Browse categories and placeholder entries below. Pack sizes, photos, and final product names can be updated directly as assets are added.
           </p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="catalog-filters reveal" role="tablist" aria-label="Filter Cambrook catalog categories" data-filter-group>
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Categories</button>
-          <button type="button" class="filter-btn" data-filter="honey" aria-pressed="false">Honey</button>
-          <button type="button" class="filter-btn" data-filter="dry-fruits" aria-pressed="false">Dry Fruits</button>
+        <div class="catalog-filters reveal" role="tablist" aria-label="Filter Cambrook catalog" data-filter-group>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="honey" aria-pressed="false">Honey (3)</button>
           <button type="button" class="filter-btn" data-filter="saffron" aria-pressed="false">Saffron</button>
-          <button type="button" class="filter-btn" data-filter="spices" aria-pressed="false">Premium Spices</button>
+          <button type="button" class="filter-btn" data-filter="dry-fruits" aria-pressed="false">Dry Fruits</button>
+          <button type="button" class="filter-btn" data-filter="spices" aria-pressed="false">Spices (40–50 Range)</button>
         </div>
 
-        <!-- Catalog Grid -->
-        <div class="catalog-grid" data-catalog-grid>
-          <!-- Catalog Item 1: Honey -->
-          <article class="catalog-card reveal" data-category="honey">
-            <div class="catalog-media">
-              <img
-                src="./assets/images/cambrook-honey.jpg"
-                alt="Cambrook Honey presentation"
-                class="cover-img"
-                loading="lazy"
-                data-fallback-img
-                width="560"
-                height="400"
-              >
-              <div class="slot-fallback" data-fallback-text aria-hidden="true">
-                <span class="slot-numeral">I</span>
-                <span class="gold-hairline"></span>
-                <span class="slot-title">Honey</span>
-                <span class="slot-hint">assets/images/cambrook-honey.jpg</span>
+        <div class="catalog-cards-grid" data-catalog-grid>
+          <!-- 1. HONEY — 3 Honey Bottles & Sizes -->
+          <article class="lux-catalog-card reveal" data-category="honey">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-honey-1.jpg" alt="Cambrook Honey Bottle 01" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">H·01</span>
+                <span class="fallback-hint">assets/images/cambrook-honey-1.jpg</span>
               </div>
             </div>
-            <div class="catalog-body">
-              <span class="catalog-kicker">Category 01 &middot; Cambrook</span>
-              <h3 class="catalog-title">Honey</h3>
-              <p class="catalog-desc">
-                Selected honey offerings presented under the Cambrook label for table and culinary appreciation.
-              </p>
-              <div class="catalog-footer">
-                <span class="catalog-status">Pack specifications: [To be updated]</span>
-                <button
-                  type="button"
-                  class="catalog-detail-trigger"
-                  data-modal-open
-                  data-modal-kicker="Cambrook Catalog · Category 01"
-                  data-modal-title="Honey"
-                  data-modal-desc="Selected honey offerings curated under the Cambrook label for everyday table and culinary presentation. Official SKU names, net weights, and final packaging photography will be published here once confirmed."
-                  data-modal-meta="Brand: Cambrook (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Variants: [Editable Placeholder]"
-                >
-                  View Details &rarr;
-                </button>
-              </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Honey &middot; Bottle 01 of 03</span>
+              <h3 class="lux-title">[Honey Type 01 — Editable]</h3>
+              <p class="lux-desc">[Description for first honey bottle. Replace with confirmed variety details.]</p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Size 1] &middot; [Size 2] &middot; [Size 3]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Honey (Bottle 01 of 03)"
+                data-modal-title="[Honey Type 01 — Editable]"
+                data-modal-desc="[Detailed presentation notes for Honey Bottle 01. Informational catalog view only.]"
+                data-modal-meta="Available Sizes: [Size 1] / [Size 2] / [Size 3] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
             </div>
           </article>
 
-          <!-- Catalog Item 2: Dry Fruits -->
-          <article class="catalog-card reveal" data-category="dry-fruits">
-            <div class="catalog-media">
-              <img
-                src="./assets/images/cambrook-dry-fruits.jpg"
-                alt="Cambrook Dry Fruits presentation"
-                class="cover-img"
-                loading="lazy"
-                data-fallback-img
-                width="560"
-                height="400"
-              >
-              <div class="slot-fallback" data-fallback-text aria-hidden="true">
-                <span class="slot-numeral">II</span>
-                <span class="gold-hairline"></span>
-                <span class="slot-title">Dry Fruits</span>
-                <span class="slot-hint">assets/images/cambrook-dry-fruits.jpg</span>
+          <article class="lux-catalog-card reveal" data-category="honey">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-honey-2.jpg" alt="Cambrook Honey Bottle 02" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">H·02</span>
+                <span class="fallback-hint">assets/images/cambrook-honey-2.jpg</span>
               </div>
             </div>
-            <div class="catalog-body">
-              <span class="catalog-kicker">Category 02 &middot; Cambrook</span>
-              <h3 class="catalog-title">Dry Fruits</h3>
-              <p class="catalog-desc">
-                Carefully presented dry fruits forming an essential pillar of the Cambrook pantry assortment.
-              </p>
-              <div class="catalog-footer">
-                <span class="catalog-status">Pack specifications: [To be updated]</span>
-                <button
-                  type="button"
-                  class="catalog-detail-trigger"
-                  data-modal-open
-                  data-modal-kicker="Cambrook Catalog · Category 02"
-                  data-modal-title="Dry Fruits"
-                  data-modal-desc="Carefully presented dry fruits forming a core pillar of the Cambrook assortment. Specific varieties, packaging formats, and visual assets will be added here as official catalog specifications are finalized."
-                  data-modal-meta="Brand: Cambrook (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Variants: [Editable Placeholder]"
-                >
-                  View Details &rarr;
-                </button>
-              </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Honey &middot; Bottle 02 of 03</span>
+              <h3 class="lux-title">[Honey Type 02 — Editable]</h3>
+              <p class="lux-desc">[Description for second honey bottle. Replace with confirmed variety details.]</p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Size 1] &middot; [Size 2] &middot; [Size 3]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Honey (Bottle 02 of 03)"
+                data-modal-title="[Honey Type 02 — Editable]"
+                data-modal-desc="[Detailed presentation notes for Honey Bottle 02. Informational catalog view only.]"
+                data-modal-meta="Available Sizes: [Size 1] / [Size 2] / [Size 3] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
             </div>
           </article>
 
-          <!-- Catalog Item 3: Saffron -->
-          <article class="catalog-card reveal" data-category="saffron">
-            <div class="catalog-media">
-              <img
-                src="./assets/images/cambrook-saffron.jpg"
-                alt="Cambrook Saffron presentation"
-                class="cover-img"
-                loading="lazy"
-                data-fallback-img
-                width="560"
-                height="400"
-              >
-              <div class="slot-fallback" data-fallback-text aria-hidden="true">
-                <span class="slot-numeral">III</span>
-                <span class="gold-hairline"></span>
-                <span class="slot-title">Saffron</span>
-                <span class="slot-hint">assets/images/cambrook-saffron.jpg</span>
+          <article class="lux-catalog-card reveal" data-category="honey">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-honey-3.jpg" alt="Cambrook Honey Bottle 03" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">H·03</span>
+                <span class="fallback-hint">assets/images/cambrook-honey-3.jpg</span>
               </div>
             </div>
-            <div class="catalog-body">
-              <span class="catalog-kicker">Category 03 &middot; Cambrook</span>
-              <h3 class="catalog-title">Saffron</h3>
-              <p class="catalog-desc">
-                Fine saffron threads curated with protective presentation and quiet visual restraint.
-              </p>
-              <div class="catalog-footer">
-                <span class="catalog-status">Pack specifications: [To be updated]</span>
-                <button
-                  type="button"
-                  class="catalog-detail-trigger"
-                  data-modal-open
-                  data-modal-kicker="Cambrook Catalog · Category 03"
-                  data-modal-title="Saffron"
-                  data-modal-desc="Fine saffron curated under the Cambrook label with protective presentation and understated visual design. Final pack formats and imagery will be updated upon confirmation."
-                  data-modal-meta="Brand: Cambrook (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Variants: [Editable Placeholder]"
-                >
-                  View Details &rarr;
-                </button>
-              </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Honey &middot; Bottle 03 of 03</span>
+              <h3 class="lux-title">[Honey Type 03 — Editable]</h3>
+              <p class="lux-desc">[Description for third honey bottle. Replace with confirmed variety details.]</p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Size 1] &middot; [Size 2] &middot; [Size 3]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Honey (Bottle 03 of 03)"
+                data-modal-title="[Honey Type 03 — Editable]"
+                data-modal-desc="[Detailed presentation notes for Honey Bottle 03. Informational catalog view only.]"
+                data-modal-meta="Available Sizes: [Size 1] / [Size 2] / [Size 3] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
             </div>
           </article>
 
-          <!-- Catalog Item 4: Premium Spices -->
-          <article class="catalog-card reveal" data-category="spices">
-            <div class="catalog-media">
-              <img
-                src="./assets/images/cambrook-spices.jpg"
-                alt="Cambrook Premium Spices presentation"
-                class="cover-img"
-                loading="lazy"
-                data-fallback-img
-                width="560"
-                height="400"
-              >
-              <div class="slot-fallback" data-fallback-text aria-hidden="true">
-                <span class="slot-numeral">IV</span>
-                <span class="gold-hairline"></span>
-                <span class="slot-title">Premium Spices</span>
-                <span class="slot-hint">assets/images/cambrook-spices.jpg</span>
+          <!-- 2. SAFFRON — Range & Sizes -->
+          <article class="lux-catalog-card reveal" data-category="saffron">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-saffron.jpg" alt="Cambrook Saffron Range" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">SF</span>
+                <span class="fallback-hint">assets/images/cambrook-saffron.jpg</span>
               </div>
             </div>
-            <div class="catalog-body">
-              <span class="catalog-kicker">Category 04 &middot; Cambrook</span>
-              <h3 class="catalog-title">Premium Spices</h3>
-              <p class="catalog-desc">
-                Aromatic culinary spices selected to complement the broader Cambrook pantry collection.
-              </p>
-              <div class="catalog-footer">
-                <span class="catalog-status">Pack specifications: [To be updated]</span>
-                <button
-                  type="button"
-                  class="catalog-detail-trigger"
-                  data-modal-open
-                  data-modal-kicker="Cambrook Catalog · Category 04"
-                  data-modal-title="Premium Spices"
-                  data-modal-desc="Aromatic culinary spices selected to complement the wider Cambrook collection. Individual spice names, packaging formats, and product photography will be added when officially published."
-                  data-modal-meta="Brand: Cambrook (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Variants: [Editable Placeholder]"
-                >
-                  View Details &rarr;
-                </button>
-              </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Saffron &middot; Signature Range</span>
+              <h3 class="lux-title">[Saffron Range — Editable]</h3>
+              <p class="lux-desc">[Outline the Cambrook saffron range and formats once confirmed.]</p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Weight / Size A] &middot; [Weight / Size B]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Saffron Range"
+                data-modal-title="[Saffron Range — Editable]"
+                data-modal-desc="[Presentation notes for Cambrook saffron range and packaging sizes.]"
+                data-modal-meta="Sizes: [Weight / Size A] / [Weight / Size B] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
             </div>
           </article>
-        </div>
 
-        <!-- Trade / Catalog Note Banner -->
-        <div class="catalog-banner reveal">
-          <div>
-            <span class="eyebrow">Brand &amp; Trade Enquiries</span>
-            <p>
-              Interested in learning more about the Cambrook catalog or corporate representation? Reach out through Neosherine India Private Limited.
-            </p>
-          </div>
-          <a href="./index.html#contact" class="btn btn-outline">Corporate Contact</a>
+          <!-- 3. DRY FRUITS — Varieties & Sizes -->
+          <article class="lux-catalog-card reveal" data-category="dry-fruits">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-dry-fruits.jpg" alt="Cambrook Dry Fruits Collection" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">DF</span>
+                <span class="fallback-hint">assets/images/cambrook-dry-fruits.jpg</span>
+              </div>
+            </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Dry Fruits &middot; Assorted Varieties</span>
+              <h3 class="lux-title">[Dry Fruits Collection — Editable]</h3>
+              <p class="lux-desc">[List or describe the Cambrook dry fruit varieties and pack options.]</p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Pack Size 1] &middot; [Pack Size 2] &middot; [Pack Size 3]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Dry Fruits Collection"
+                data-modal-title="[Dry Fruits Collection — Editable]"
+                data-modal-desc="[Presentation notes for Cambrook dry fruit selections and pack sizes.]"
+                data-modal-meta="Sizes: [Pack Size 1] / [Pack Size 2] / [Pack Size 3] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. SPICES — 40–50 Range & Sizes -->
+          <article class="lux-catalog-card reveal" data-category="spices">
+            <div class="lux-card-media">
+              <img src="./assets/images/cambrook-spices.jpg" alt="Cambrook Spices Range" class="cover-img" loading="lazy" data-fallback-img>
+              <div class="lux-media-fallback" data-fallback-text aria-hidden="true">
+                <span class="fallback-numeral">40–50</span>
+                <span class="fallback-hint">assets/images/cambrook-spices.jpg</span>
+              </div>
+            </div>
+            <div class="lux-card-body">
+              <span class="lux-kicker">Spices &middot; 40–50 Spice Portfolio</span>
+              <h3 class="lux-title">[Cambrook Spices (40–50 Range) — Editable]</h3>
+              <p class="lux-desc">
+                Structured for your 40–50 spice assortment—add individual spice names, individual photos, and pack sizes as you upload them.
+              </p>
+              <p class="lux-sizes"><strong>Sizes:</strong> [Spice Pack Size A] &middot; [Spice Pack Size B]</p>
+              <button
+                type="button"
+                class="lux-inspect-btn"
+                data-modal-open
+                data-modal-kicker="Cambrook &middot; Spices Range (40–50)"
+                data-modal-title="[Cambrook Spices (40–50 Range) — Editable]"
+                data-modal-desc="Use this structure to document each spice in your 40–50 item range along with its photography and available pack sizes."
+                data-modal-meta="Sizes: [Spice Pack Size A] / [Spice Pack Size B] — Editable Placeholder"
+              >
+                Inspect Entry &rarr;
+              </button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Catalog Detail Lightbox Modal (Accessible, Purely Informational — Zero Commerce) -->
+  <!-- Catalog Detail Modal -->
   <div class="catalog-modal" id="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="catalog-modal-backdrop" data-modal-close></div>
     <div class="catalog-modal-panel" role="document">
-      <button type="button" class="modal-close-btn" data-modal-close aria-label="Close catalog details">&times;</button>
+      <button type="button" class="modal-close-btn" data-modal-close aria-label="Close details">&times;</button>
       <p class="eyebrow" id="modal-kicker"></p>
       <h3 class="modal-title" id="modal-title"></h3>
-      <div class="gold-divider-left" aria-hidden="true"></div>
       <p class="modal-desc" id="modal-desc"></p>
       <p class="modal-meta" id="modal-meta"></p>
       <div class="modal-actions">
-        <a href="./index.html#contact" class="btn btn-gold">Corporate Enquiry</a>
-        <button type="button" class="btn btn-outline" data-modal-close>Return to Catalog</button>
+        <a href="./index.html#contact" class="btn btn-gold">Corporate Contact</a>
+        <button type="button" class="btn btn-outline" data-modal-close>Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Cambrook Footer -->
+  <!-- Subpage Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#top" class="brand-wordmark">
-            <span class="wordmark-primary">CAMBROOK</span>
-            <span class="wordmark-sub">A NEOSHERINE INDIA PRIVATE LIMITED BRAND</span>
-          </a>
-          <p class="footer-tagline">
-            Official digital brand showcase and product catalog.
-          </p>
+      <div class="footer-grid">
+        <div class="footer-identity">
+          <a href="#top" class="footer-wordmark">CAMBROOK</a>
+          <p class="footer-entity">Neosherine India Private Limited</p>
+          <p class="footer-note">Informational brand catalog showcase.</p>
         </div>
-
-        <nav class="footer-nav" aria-label="Cambrook Footer Navigation">
-          <div class="footer-col">
-            <span class="footer-heading">Cambrook</span>
-            <ul>
-              <li><a href="#about-cambrook">About Cambrook</a></li>
-              <li><a href="#catalog">Product Catalog</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <span class="footer-heading">Neosherine House</span>
-            <ul>
-              <li><a href="./index.html">Neosherine Home</a></li>
-              <li><a href="./vitasta.html">Explore Vitasta</a></li>
-              <li><a href="./index.html#contact">Contact</a></li>
-            </ul>
-          </div>
+        <nav class="footer-nav-col" aria-label="Cambrook Footer Links">
+          <span class="footer-col-title">Cambrook</span>
+          <ul>
+            <li><a href="#about-cambrook">About Cambrook</a></li>
+            <li><a href="#catalog">Product Catalog</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav-col" aria-label="House Navigation">
+          <span class="footer-col-title">Neosherine House</span>
+          <ul>
+            <li><a href="./index.html">Neosherine Home</a></li>
+            <li><a href="./vitasta.html">Vitasta</a></li>
+            <li><a href="./index.html#contact">Contact Us</a></li>
+          </ul>
         </nav>
       </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">
-          &copy; <span data-current-year>2026</span> Neosherine India Private Limited. All rights reserved.
-        </p>
+      <div class="footer-base">
+        <p class="copyright">&copy; <span data-current-year>2026</span> Neosherine India Private Limited.</p>
       </div>
     </div>
   </footer>
