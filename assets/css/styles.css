@@ -1436,4 +1436,126 @@ p {
   .footer-directory {
     gap: 2.75rem;
   }
+   /* ==========================================================================
+   The House Charter (house.html) — Seamless Pure White Editorial Styles
+   ========================================================================== */
+
+.nav-item-link[aria-current="page"] .nav-item-title {
+  color: var(--gold);
+}
+
+.charter-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.charter-article {
+  background-color: var(--white);
+}
+
+.charter-roman {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+.charter-article-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+.charter-article-copy {
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--ink-body);
+  max-width: 48ch;
+  margin-bottom: 0;
+}
+
+.charter-ledger-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.charter-ledger-lead {
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--ink-body);
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+}
+
+.charter-ledger-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.ledger-entry dt {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+}
+
+.ledger-entry dd {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.charter-epilogue-flow {
+  text-align: center;
+}
+
+.charter-statement {
+  margin: 0 auto 1.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--black);
+  max-width: 34ch;
+}
+
+.charter-attribution {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.75rem;
+}
+
+.charter-passage-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem 3rem;
+}
+
+@media (max-width: 900px) {
+  .charter-articles-grid,
+  .charter-ledger-layout {
+    grid-template-columns: 1fr;
+  }
 }
