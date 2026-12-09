@@ -12,18 +12,25 @@
   <meta property="og:description" content="Parent house to Cambrook and Vitasta. Built on product quality, quiet discipline, and lasting trust.">
   <meta property="og:url" content="https://zaryaindustries.github.io/neosherine-india/">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FAFCFF'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23BDA054'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F6FA'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%23B89B54'%3EN%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@1&family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
 <body data-page="home" class="page-home">
+  <!-- Ambient Crystalline Light Field -->
+  <div class="ice-ambient-field" aria-hidden="true">
+    <span class="ice-orb ice-orb--one"></span>
+    <span class="ice-orb ice-orb--two"></span>
+    <span class="ice-orb ice-orb--three"></span>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Frosted Ice-White Header: Left Toggle | Centered Wide Contour-Backlit Logo | Right Balance -->
+  <!-- Frosted Ice-White Header: Left Toggle | Wide 3D Backlit Architectural Logo | Right Balance -->
   <header class="site-header" id="top" data-header>
     <div class="container header-grid">
       <div class="header-left">
@@ -41,18 +48,21 @@
       </div>
 
       <div class="header-center">
-        <a href="./index.html" class="brand-lockup brand-backlit" aria-label="Neosherine India Private Limited — Home">
-          <img
-            src="./assets/images/neosherine-wide-backlit.png.PNG"
-            alt="Neosherine India Private Limited"
-            class="brand-logo-img"
-            data-fallback-img
-            width="420"
-            height="105"
-          >
-          <span class="brand-wordmark" data-fallback-text>
-            <span class="wordmark-primary">NEOSHERINE INDIA</span>
-            <span class="wordmark-sub">PRIVATE LIMITED</span>
+        <a href="./index.html" class="brand-lockup" id="brand-lockup" aria-label="Neosherine India Private Limited — Home">
+          <span class="brand-stage-3d">
+            <span class="backlight-wall-bloom" aria-hidden="true"></span>
+            <img
+              src="./assets/images/neosherine-3d-backlit-header.png.PNG"
+              alt="Neosherine India Private Limited"
+              class="brand-logo-img"
+              data-fallback-img
+              width="480"
+              height="120"
+            >
+            <span class="brand-wordmark" data-fallback-text>
+              <span class="wordmark-primary">NEOSHERINE INDIA</span>
+              <span class="wordmark-sub">PRIVATE LIMITED</span>
+            </span>
           </span>
         </a>
       </div>
@@ -60,11 +70,11 @@
       <div class="header-right" aria-hidden="true"></div>
     </div>
 
-    <!-- Frosted Ice-White Drawer Navigation -->
+    <!-- Spacious Frosted Glass Drawer Navigation -->
     <nav class="site-nav" id="primary-navigation" aria-label="Primary Navigation">
       <div class="container drawer-layout">
         <div class="drawer-nav-column">
-          <p class="drawer-eyebrow">Index &middot; Neosherine</p>
+          <p class="drawer-eyebrow">Directory &middot; Neosherine</p>
           <ul class="nav-list">
             <li style="--i: 1;">
               <a
@@ -72,12 +82,12 @@
                 class="nav-item-link nav-link"
                 data-preview-kicker="01 &middot; Dedicated Page"
                 data-preview-title="The House Charter"
-                data-preview-body="Step beyond the front page into how Neosherine governs sourcing, packaging discipline, and long-term brand stewardship."
+                data-preview-body="Step inside how Neosherine governs sourcing discipline, packaging integrity, and long-term brand stewardship."
               >
                 <span class="nav-item-num">01</span>
                 <span class="nav-item-copy">
                   <span class="nav-item-title">The House Charter</span>
-                  <span class="nav-item-sub">How we build &amp; our long-term charter</span>
+                  <span class="nav-item-sub">Governance, sourcing &amp; long-term vision</span>
                 </span>
                 <span class="nav-item-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -89,7 +99,7 @@
                 class="nav-item-link nav-link"
                 data-preview-kicker="02 &middot; Elevated Pantry"
                 data-preview-title="Cambrook"
-                data-preview-body="Explore Cambrook's curated honey varieties, saffron range, dry fruits, and 40–50 spice collection."
+                data-preview-body="Explore three signature honey bottles, curated saffron, selected dry fruits, and a 40–50 spice portfolio."
               >
                 <span class="nav-item-num">02</span>
                 <span class="nav-item-copy">
@@ -106,7 +116,7 @@
                 class="nav-item-link nav-link"
                 data-preview-kicker="03 &middot; Everyday FMCG"
                 data-preview-title="Vitasta"
-                data-preview-body="Discover Vitasta's everyday household food staples designed for honest, reliable daily kitchens."
+                data-preview-body="Explore everyday food staples built for daily kitchens, consistent quality, and honest household formats."
               >
                 <span class="nav-item-num">03</span>
                 <span class="nav-item-copy">
@@ -122,8 +132,8 @@
                 href="#house-chronicle"
                 class="nav-item-link nav-link"
                 data-preview-kicker="04 &middot; About Neosherine"
-                data-preview-title="The House Chronicle"
-                data-preview-body="Our word on product integrity, quiet craftsmanship, and the lasting satisfaction of every household we serve."
+                data-preview-title="The Chronicle"
+                data-preview-body="Our word on uncompromising product quality and the lasting satisfaction of every household we serve."
               >
                 <span class="nav-item-num">04</span>
                 <span class="nav-item-copy">
@@ -140,12 +150,12 @@
                 class="nav-item-link nav-link"
                 data-preview-kicker="05 &middot; Direct Desk"
                 data-preview-title="Correspondence"
-                data-preview-body="Reach Neosherine India Private Limited directly by official corporate email for trade or catalog inquiries."
+                data-preview-body="Reach Neosherine India Private Limited directly by official corporate email."
               >
                 <span class="nav-item-num">05</span>
                 <span class="nav-item-copy">
                   <span class="nav-item-title">Correspondence</span>
-                  <span class="nav-item-sub">Official email &amp; office desk</span>
+                  <span class="nav-item-sub">Official corporate email &amp; office</span>
                 </span>
                 <span class="nav-item-arrow" aria-hidden="true">&rarr;</span>
               </a>
@@ -154,11 +164,11 @@
         </div>
 
         <aside class="drawer-preview-column" aria-live="polite">
-          <div class="drawer-preview-card" id="drawer-preview">
+          <div class="drawer-preview-card glass-surface" id="drawer-preview">
             <span class="preview-kicker" data-preview-target="kicker">Neosherine India Private Limited</span>
             <h2 class="preview-title" data-preview-target="title">Quiet Standards, Built to Last</h2>
             <p class="preview-body" data-preview-target="body">
-              Select any destination to explore the charter, the two consumer houses, or direct correspondence.
+              Select a destination to explore the house charter, our two consumer brands, or direct corporate correspondence.
             </p>
             <span class="preview-gold-rule" aria-hidden="true"></span>
           </div>
@@ -168,186 +178,164 @@
   </header>
 
   <main id="main-content" class="continuous-canvas">
-    <!-- 1. House Statement: Identity, Discipline & Future Direction -->
+    <!-- 1. Opening House Vision -->
     <section class="canvas-flow opening-flow" id="house-vision" aria-labelledby="vision-heading">
       <div class="container narrow-container reveal">
         <p class="eyebrow">Neosherine India Private Limited</p>
         <h1 class="display-headline" id="vision-heading">
           Quiet in Our Words.<br>
-          <span class="gold-italic">Uncompromising in Our Work.</span>
+          <span class="gold-accent">Uncompromising in Our Work.</span>
         </h1>
         <p class="editorial-lead">
-          Neosherine India Private Limited is built around a single conviction: enduring consumer houses do not need to announce themselves—they prove themselves every time a seal is broken at home. We shape and steward distinct brands across the Indian food and pantry landscape with discipline in sourcing, clarity in form, and restraint in everything that carries our name.
+          Neosherine India Private Limited is guided by a clear conviction: enduring houses do not need to announce themselves—they prove themselves every time a seal is broken at home. We build and steward distinct brands across the Indian food and pantry landscape with discipline in sourcing, clarity in form, and quiet restraint in everything that carries our name.
         </p>
         <p class="editorial-sublead">
-          Our direction forward is deliberate—expanding Cambrook and Vitasta into lasting household benchmarks, strengthening supply integrity from origin to table, and building a multi-generational house measured solely by the trust of the people who return to us.
+          Looking ahead, our direction is deliberate—shaping Cambrook and Vitasta into lasting household benchmarks, deepening supply integrity from origin to table, and measuring our progress solely by the trust of the people who return to us.
         </p>
       </div>
     </section>
 
-    <!-- 2. Brand Hero Portals (Entry Point 1 of 2 to Cambrook & Vitasta) -->
-    <section class="canvas-flow portals-flow" id="brand-portals" aria-labelledby="portals-heading">
+    <!-- 2. Unified Brand Showcases (Strictly ONE Section — Hero Visual + Single Integrated Catalog Link Per Brand) -->
+    <section class="canvas-flow houses-flow" id="houses" aria-labelledby="houses-heading">
       <div class="container">
         <div class="flow-intro reveal">
-          <p class="eyebrow">The Two Houses</p>
-          <h2 class="section-headline" id="portals-heading">Cambrook &amp; Vitasta</h2>
+          <p class="eyebrow">The Portfolio</p>
+          <h2 class="section-headline" id="houses-heading">Cambrook &amp; Vitasta</h2>
         </div>
 
-        <div class="hero-portals-stack">
-          <!-- Hero Portal 1: CAMBROOK -->
-          <a href="./cambrook.html" class="brand-hero-portal reveal" aria-label="Enter Cambrook">
-            <div class="hero-portal-visual">
-              <img
-                src="./assets/images/discover-cambrook.jpg"
-                alt="Cambrook editorial showcase"
-                class="cover-img portal-photo"
-                data-fallback-img
-                width="1400"
-                height="680"
-              >
-              <div class="portal-frost-fallback" data-fallback-text aria-hidden="true">
+        <div class="houses-stack">
+          <!-- HOUSE 01: CAMBROOK -->
+          <article class="house-showcase glass-surface reveal">
+            <a href="./cambrook.html" class="house-hero-link" aria-label="Enter Cambrook">
+              <div class="house-hero-frame">
                 <img
-                  src="./assets/images/cambrook-logo.png"
-                  alt=""
-                  class="fallback-brand-logo"
+                  src="./assets/images/discover-cambrook.jpg"
+                  alt="Cambrook showcase"
+                  class="cover-img house-hero-photo"
                   data-fallback-img
+                  width="1400"
+                  height="680"
                 >
-                <span class="fallback-serif-mark" data-fallback-text>CAMBROOK</span>
-              </div>
-            </div>
-            <div class="hero-portal-caption">
-              <div class="caption-left">
-                <span class="portal-num">01</span>
-                <div>
-                  <h3 class="portal-brand-name">CAMBROOK</h3>
-                  <p class="portal-brand-note">Curated honey, saffron, dry fruits, and a 40–50 spice repertoire shaped with quiet care.</p>
+                <div class="house-hero-fallback" data-fallback-text aria-hidden="true">
+                  <img
+                    src="./assets/images/cambrook-logo.png"
+                    alt=""
+                    class="fallback-brand-logo"
+                    data-fallback-img
+                  >
+                  <span class="fallback-serif-mark" data-fallback-text>CAMBROOK</span>
                 </div>
               </div>
-              <span class="portal-enter-cue">
-                Enter <span class="cue-arrow" aria-hidden="true">&rarr;</span>
-              </span>
-            </div>
-          </a>
-
-          <!-- Hero Portal 2: VITASTA -->
-          <a href="./vitasta.html" class="brand-hero-portal reveal" aria-label="Enter Vitasta">
-            <div class="hero-portal-visual">
-              <img
-                src="./assets/images/discover-vitasta.jpg"
-                alt="Vitasta editorial showcase"
-                class="cover-img portal-photo"
-                data-fallback-img
-                width="1400"
-                height="680"
-              >
-              <div class="portal-frost-fallback" data-fallback-text aria-hidden="true">
-                <img
-                  src="./assets/images/vitasta-logo.png"
-                  alt=""
-                  class="fallback-brand-logo"
-                  data-fallback-img
-                >
-                <span class="fallback-serif-mark" data-fallback-text>VITASTA</span>
-              </div>
-            </div>
-            <div class="hero-portal-caption">
-              <div class="caption-left">
-                <span class="portal-num">02</span>
-                <div>
-                  <h3 class="portal-brand-name">VITASTA</h3>
-                  <p class="portal-brand-note">Everyday food essentials crafted for daily kitchens, dependable quality, and honest value.</p>
-                </div>
-              </div>
-              <span class="portal-enter-cue">
-                Enter <span class="cue-arrow" aria-hidden="true">&rarr;</span>
-              </span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Catalog Index (Entry Point 2 of 2 to Cambrook & Vitasta — Strictly Only Two Paths Total) -->
-    <section class="canvas-flow catalog-overview-flow" id="catalog-index" aria-labelledby="catalog-index-heading">
-      <div class="container">
-        <div class="flow-intro reveal">
-          <p class="eyebrow">Catalog Index</p>
-          <h2 class="section-headline" id="catalog-index-heading">What Each House Curates</h2>
-        </div>
-
-        <div class="catalog-index-grid">
-          <article class="catalog-index-card reveal">
-            <span class="index-tag">Cambrook &middot; Elevated Pantry</span>
-            <h3 class="index-title">Curated Provisions</h3>
-            <p class="index-description">
-              An unhurried culinary collection built around purity and presentation—spanning three signature honey bottles, a curated saffron range, selected dry fruits, and a 40–50 spice portfolio across multiple pack sizes.
-            </p>
-            <ul class="index-spec-list">
-              <li><span>Honey</span><span>3 Varieties &middot; Multiple Sizes</span></li>
-              <li><span>Saffron</span><span>Signature Range &middot; Graded Formats</span></li>
-              <li><span>Dry Fruits</span><span>Selected Assortment &middot; Pack Sizes</span></li>
-              <li><span>Spices</span><span>40–50 Spice Collection</span></li>
-            </ul>
-            <a href="./cambrook.html#catalog" class="minimal-gold-link">
-              View Cambrook Catalog <span class="cue-arrow" aria-hidden="true">&rarr;</span>
             </a>
+
+            <div class="house-details-grid">
+              <div class="house-summary-col">
+                <span class="house-meta-tag">01 &middot; Elevated Pantry</span>
+                <h3 class="house-name">CAMBROOK</h3>
+                <p class="house-description">
+                  An unhurried culinary house built around purity and presentation—bringing together curated honey varieties, saffron, dry fruits, and a comprehensive spice collection where the ingredients speak first.
+                </p>
+              </div>
+
+              <div class="house-catalog-col">
+                <ul class="house-spec-list">
+                  <li><span>Honey</span><span>3 Varieties &middot; Multiple Sizes</span></li>
+                  <li><span>Saffron</span><span>Signature Range &middot; Graded Formats</span></li>
+                  <li><span>Dry Fruits</span><span>Selected Assortment &middot; Pack Sizes</span></li>
+                  <li><span>Spices</span><span>40–50 Spice Portfolio</span></li>
+                </ul>
+                <a href="./cambrook.html#catalog" class="catalog-action-link">
+                  Explore Cambrook Catalog <span class="cue-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="catalog-index-card reveal">
-            <span class="index-tag">Vitasta &middot; Everyday FMCG</span>
-            <h3 class="index-title">Daily Kitchen Staples</h3>
-            <p class="index-description">
-              Designed for everyday households and familiar cooking routines—bringing dependable quality, clean packaging, and practical pack sizes to regular food essentials under the Neosherine house.
-            </p>
-            <ul class="index-spec-list">
-              <li><span>Category</span><span>Everyday Food FMCG</span></li>
-              <li><span>Formats</span><span>Practical Household Pack Sizes</span></li>
-              <li><span>Standard</span><span>Consistent Quality Control</span></li>
-              <li><span>Catalog</span><span>Informational Brand Reference</span></li>
-            </ul>
-            <a href="./vitasta.html#catalog" class="minimal-gold-link">
-              View Vitasta Catalog <span class="cue-arrow" aria-hidden="true">&rarr;</span>
+          <!-- HOUSE 02: VITASTA -->
+          <article class="house-showcase glass-surface reveal">
+            <a href="./vitasta.html" class="house-hero-link" aria-label="Enter Vitasta">
+              <div class="house-hero-frame">
+                <img
+                  src="./assets/images/discover-vitasta.jpg"
+                  alt="Vitasta showcase"
+                  class="cover-img house-hero-photo"
+                  data-fallback-img
+                  width="1400"
+                  height="680"
+                >
+                <div class="house-hero-fallback" data-fallback-text aria-hidden="true">
+                  <img
+                    src="./assets/images/vitasta-logo.png"
+                    alt=""
+                    class="fallback-brand-logo"
+                    data-fallback-img
+                  >
+                  <span class="fallback-serif-mark" data-fallback-text>VITASTA</span>
+                </div>
+              </div>
             </a>
+
+            <div class="house-details-grid">
+              <div class="house-summary-col">
+                <span class="house-meta-tag">02 &middot; Everyday Food FMCG</span>
+                <h3 class="house-name">VITASTA</h3>
+                <p class="house-description">
+                  Created for daily kitchens and familiar household routines—delivering dependable quality, honest packaging, and practical everyday food formats under the Neosherine house.
+                </p>
+              </div>
+
+              <div class="house-catalog-col">
+                <ul class="house-spec-list">
+                  <li><span>Focus</span><span>Everyday Food FMCG</span></li>
+                  <li><span>Formats</span><span>Practical Household Pack Sizes</span></li>
+                  <li><span>Standard</span><span>Consistent Quality Assurance</span></li>
+                  <li><span>Reference</span><span>Informational Digital Catalog</span></li>
+                </ul>
+                <a href="./vitasta.html#catalog" class="catalog-action-link">
+                  Explore Vitasta Catalog <span class="cue-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. House Chronicle — About Neosherine (Quality & Customer Satisfaction) -->
+    <!-- 3. House Chronicle — About Neosherine -->
     <section class="canvas-flow chronicle-flow" id="house-chronicle" aria-labelledby="chronicle-heading">
-      <div class="container narrow-container">
-        <div class="chronicle-header reveal">
+      <div class="container">
+        <div class="chronicle-header narrow-container reveal">
           <p class="eyebrow">House Chronicle &middot; About Neosherine</p>
           <h2 class="section-headline" id="chronicle-heading">
-            The Standard Behind <span class="gold-italic">Every Seal</span>
+            The Standard Behind <span class="gold-accent">Every Seal</span>
           </h2>
           <p class="chronicle-lead">
-            Every decision at Neosherine begins and ends with the household that brings our product into its kitchen. Before anything carries our name, it is judged by a quiet set of standards—how faithfully it was sourced, how cleanly it was handled, and whether it earns genuine satisfaction at the table.
+            Every decision at Neosherine begins and ends with the household that brings our product into its kitchen. Before anything carries our name, it is judged by a quiet standard—how faithfully it was sourced, how cleanly it was packed, and whether it earns lasting satisfaction at the table.
           </p>
         </div>
 
         <div class="chronicle-pillars">
-          <article class="chronicle-pillar reveal">
+          <article class="chronicle-pillar glass-surface reveal">
             <span class="pillar-numeral">I</span>
             <h3 class="pillar-title">Quality Without Compromise</h3>
             <p class="pillar-copy">
-              Quality is not an added layer of presentation—it is the baseline. From raw ingredient selection to final pack integrity, every batch is held to consistent scrutiny so nothing reaches a shelf unless we stand behind it completely.
+              Quality is never an afterthought—it is the baseline. From raw ingredient selection to final pack integrity, every batch is held to strict scrutiny so nothing reaches a shelf unless we stand behind it completely.
             </p>
           </article>
 
-          <article class="chronicle-pillar reveal">
+          <article class="chronicle-pillar glass-surface reveal">
             <span class="pillar-numeral">II</span>
             <h3 class="pillar-title">Satisfaction That Lasts</h3>
             <p class="pillar-copy">
-              A first purchase is an introduction; a repeat purchase is trust. We measure our work by the quiet satisfaction of families, chefs, and buyers who experience consistency every single time they open a Cambrook or Vitasta pack.
+              A first purchase is an introduction; a repeat purchase is trust. We measure our work by the quiet satisfaction of families and buyers who experience the exact same consistency every time they open Cambrook or Vitasta.
             </p>
           </article>
 
-          <article class="chronicle-pillar reveal">
+          <article class="chronicle-pillar glass-surface reveal">
             <span class="pillar-numeral">III</span>
-            <h3 class="pillar-title">Stewardship for Tomorrow</h3>
+            <h3 class="pillar-title">Patient Stewardship</h3>
             <p class="pillar-copy">
-              We build patiently. By protecting the distinct identity of each brand and respecting the craft behind every product, Neosherine is shaping a house meant to endure with clarity, dignity, and purpose.
+              We build for the long horizon. By protecting the distinct identity of each brand and respecting the craft behind every product, Neosherine is shaping a house meant to endure with clarity and grace.
             </p>
           </article>
         </div>
@@ -355,58 +343,73 @@
     </section>
   </main>
 
-  <!-- 5. Correspondence (Email Only) & Proper Footer Navigation Bar -->
+  <!-- 4. Bottom Correspondence (Email Only) & Spacious Architectural Footer Navigation -->
   <footer class="site-footer" id="correspondence">
     <div class="container">
-      <div class="correspondence-panel reveal">
-        <div class="correspondence-intro">
+      <div class="correspondence-card glass-surface reveal">
+        <div class="correspondence-copy">
           <p class="eyebrow">Correspondence &middot; Contact Us</p>
           <h2 class="correspondence-title">Neosherine India Private Limited</h2>
           <p class="correspondence-note">
-            All official corporate inquiries, catalog requests, distribution discussions, and trade correspondence are handled directly by email through our corporate desk. We read and respond to every message with care.
+            Official corporate inquiries, catalog information, and trade correspondence are handled directly by email through our corporate desk.
           </p>
         </div>
 
-        <div class="correspondence-details">
-          <div class="correspondence-item">
-            <span class="correspondence-label">Official Corporate Email</span>
+        <div class="correspondence-desk">
+          <div class="desk-block">
+            <span class="desk-label">Official Email</span>
             <!-- EDITABLE: Replace contact@neosherine.com with your confirmed corporate email -->
-            <a href="mailto:contact@neosherine.com" class="correspondence-email">
+            <a href="mailto:contact@neosherine.com" class="desk-email">
               contact@neosherine.com
             </a>
-            <p class="correspondence-meta">Direct desk for corporate, retail &amp; brand correspondence</p>
           </div>
 
-          <div class="correspondence-item">
-            <span class="correspondence-label">Registered Entity</span>
-            <p class="correspondence-office">Neosherine India Private Limited</p>
-            <!-- EDITABLE: Replace with your exact city/office address when ready -->
-            <p class="correspondence-meta">Registered Office, India</p>
+          <div class="desk-block">
+            <span class="desk-label">Registered Office</span>
+            <!-- EDITABLE: Replace with your exact registered office address -->
+            <p class="desk-office">Neosherine India Private Limited &middot; India</p>
           </div>
         </div>
       </div>
 
-      <!-- Proper Frosted Footer Navigation Bar -->
-      <nav class="footer-nav-bar" aria-label="Footer Navigation">
-        <a href="#top" class="footer-signature">NEOSHERINE</a>
+      <!-- Spacious Multi-Column Footer Navigation -->
+      <div class="footer-directory glass-surface">
+        <div class="footer-col footer-col--brand">
+          <a href="#top" class="footer-signature">NEOSHERINE</a>
+          <p class="footer-entity">Neosherine India Private Limited</p>
+          <p class="footer-subnote">
+            Informational brand showcase and digital catalog reference.
+          </p>
+        </div>
 
-        <ul class="footer-nav-links">
-          <li><a href="./house.html">The House Charter</a></li>
-          <li><a href="./cambrook.html">Cambrook</a></li>
-          <li><a href="./vitasta.html">Vitasta</a></li>
-          <li><a href="#house-chronicle">The Chronicle</a></li>
-          <li><a href="#correspondence">Correspondence</a></li>
-        </ul>
+        <nav class="footer-col" aria-label="House Navigation">
+          <span class="footer-col-heading">House</span>
+          <ul class="footer-col-list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./house.html">The House Charter</a></li>
+            <li><a href="#house-chronicle">The Chronicle</a></li>
+          </ul>
+        </nav>
 
-        <a href="#top" class="footer-top-link" aria-label="Return to top of page">
-          Top <span aria-hidden="true">&uarr;</span>
-        </a>
-      </nav>
+        <nav class="footer-col" aria-label="Brand Catalogs">
+          <span class="footer-col-heading">Brands</span>
+          <ul class="footer-col-list">
+            <li><a href="./cambrook.html">Cambrook</a></li>
+            <li><a href="./vitasta.html">Vitasta</a></li>
+          </ul>
+        </nav>
 
-      <div class="footer-legal-bar">
-        <p class="footer-disclaimer">
-          Informational brand showcase &amp; digital catalog reference.
-        </p>
+        <nav class="footer-col" aria-label="Direct Desk">
+          <span class="footer-col-heading">Desk</span>
+          <ul class="footer-col-list">
+            <li><a href="#correspondence">Correspondence</a></li>
+            <li><a href="mailto:contact@neosherine.com">Email Desk</a></li>
+            <li><a href="#top">Return to Top &uarr;</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
         <p class="copyright">
           &copy; <span data-current-year>2026</span> Neosherine India Private Limited. All rights reserved.
         </p>
@@ -416,8 +419,35 @@
 
   <script src="./assets/js/main.js"></script>
   <script>
-    /* Drawer live editorial preview & safe progressive scroll reveal */
+    /* 3D Backlight Parallax, Drawer Live Preview & Guaranteed Safe Scroll Reveal */
     (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* 1. Subtle 3D Backlight Tilt on Desktop Hover */
+      const headerEl = document.querySelector(".site-header");
+      const lockupEl = document.getElementById("brand-lockup");
+
+      if (!reducedMotion && headerEl && lockupEl && window.matchMedia("(pointer: fine)").matches) {
+        headerEl.addEventListener("mousemove", (event) => {
+          const rect = headerEl.getBoundingClientRect();
+          const relX = (event.clientX - rect.left) / rect.width - 0.5;
+          const relY = (event.clientY - rect.top) / rect.height - 0.5;
+
+          lockupEl.style.setProperty("--tilt-y", (relX * 5.2).toFixed(2) + "deg");
+          lockupEl.style.setProperty("--tilt-x", (-relY * 4.2).toFixed(2) + "deg");
+          lockupEl.style.setProperty("--glow-x", (-relX * 16).toFixed(1) + "px");
+          lockupEl.style.setProperty("--glow-y", (-relY * 10).toFixed(1) + "px");
+        });
+
+        headerEl.addEventListener("mouseleave", () => {
+          lockupEl.style.setProperty("--tilt-x", "0deg");
+          lockupEl.style.setProperty("--tilt-y", "0deg");
+          lockupEl.style.setProperty("--glow-x", "0px");
+          lockupEl.style.setProperty("--glow-y", "0px");
+        });
+      }
+
+      /* 2. Drawer Live Preview Swap */
       const previewCard = document.getElementById("drawer-preview");
       if (previewCard) {
         const kickerEl = previewCard.querySelector('[data-preview-target="kicker"]');
@@ -446,10 +476,8 @@
         });
       }
 
-      /* Safe progressive reveal — zero stuck opacity: 0 elements */
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      /* 3. Safe Progressive Scroll Reveal (Zero Stuck Opacity) */
       const revealEls = document.querySelectorAll(".reveal");
-
       if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
         const observer = new IntersectionObserver(
           (entries) => {
