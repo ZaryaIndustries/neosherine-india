@@ -1,8 +1,9 @@
 /* ==========================================================================
-   NEOSHERINE INDIA PRIVATE LIMITED — SINGLE-COLOR PURE WHITE & 3D BACKLIT SYSTEM
+   NEOSHERINE INDIA PRIVATE LIMITED — UNIFIED PURE WHITE & 3D BACKLIT SYSTEM
    Surface: 100% Seamless Brightest White (#FFFFFF) — Zero Color Shifts, Zero Dividers
    Ink: Deepest Obsidian (#08080A) | Accents: Restrained Champagne Gold (#B89644)
    Typography: Baskervville (Regular + True Italic) + Jost (400 / 500 / 600)
+   Covers: index.html, house.html, cambrook.html, vitasta.html
    ========================================================================== */
 
 :root {
@@ -20,6 +21,7 @@
   --header-h: 112px;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Live 3D Backlight Parallax Variables (Updated by main.js on Desktop) */
   --rx: 0deg;
   --ry: 0deg;
   --gx: 0px;
@@ -130,7 +132,7 @@ p {
 }
 
 /* ==========================================================================
-   Header: Pure White | Left Toggle | True Code-Driven 3D Backlit Architectural Logo
+   Header: Pure White | Left Toggle | True Code-Driven 3D Backlit Lockup
    ========================================================================== */
 
 .site-header {
@@ -175,7 +177,7 @@ p {
   justify-content: flex-end;
 }
 
-/* Minimal Architectural Left Toggle */
+/* Architectural Left Toggle Button */
 .nav-toggle {
   display: inline-flex;
   flex-direction: column;
@@ -264,6 +266,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
+  isolation: isolate;
 }
 
 .emblem-backlight {
@@ -288,7 +291,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* Eliminates any flattened white background from iOS while preserving 100% black & gold */
+  /* Keeps black & gold razor-sharp while eliminating any flattened white square */
   mix-blend-mode: multiply;
   transition: transform 0.55s var(--ease-lux);
 }
@@ -389,7 +392,7 @@ p {
   }
 }
 
-/* Ambient 3D Architectural Motion on Touch / Mobile Devices */
+/* Ambient 3D Architectural Perspective Motion on Touch / Mobile Devices */
 @media (hover: none), (pointer: coarse) {
   .brand-stage-3d {
     animation: mobileStage3D 8.5s ease-in-out infinite;
@@ -538,6 +541,10 @@ p {
   transition: transform 0.42s var(--ease-lux), opacity 0.35s ease;
 }
 
+.nav-item-link[aria-current="page"] .nav-item-title {
+  color: var(--gold);
+}
+
 .nav-item-link:hover,
 .nav-item-link:focus-visible {
   padding-left: 0.75rem;
@@ -672,7 +679,7 @@ p {
 }
 
 /* ==========================================================================
-   Unified Brand Showcases (Sculptural 3D Lifted Visuals, Seamless White Flow)
+   Homepage Portfolio: Unified Brand Showcases (Sculptural 3D Lifted Visuals)
    ========================================================================== */
 
 .houses-stack {
@@ -696,7 +703,6 @@ p {
   aspect-ratio: 21 / 10;
   background-color: var(--white);
   overflow: hidden;
-  /* Pure 3D physical elevation off the white wall without any border or box color */
   box-shadow:
     0 28px 64px rgba(8, 8, 10, 0.075),
     0 6px 18px rgba(184, 150, 68, 0.08);
@@ -864,7 +870,7 @@ p {
 }
 
 /* ==========================================================================
-   House Chronicle — Seamless Pure White Editorial Pillars
+   Homepage: House Chronicle — Seamless Pure White Editorial Pillars
    ========================================================================== */
 
 .chronicle-header {
@@ -916,6 +922,119 @@ p {
   line-height: 1.86;
   color: var(--ink-body);
   margin-bottom: 0;
+}
+
+/* ==========================================================================
+   The House Charter (house.html) — Seamless Pure White Editorial Layout
+   ========================================================================== */
+
+.charter-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.charter-article {
+  background-color: var(--white);
+}
+
+.charter-roman {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+.charter-article-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+.charter-article-copy {
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--ink-body);
+  max-width: 48ch;
+  margin-bottom: 0;
+}
+
+.charter-ledger-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.charter-ledger-lead {
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--ink-body);
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+}
+
+.charter-ledger-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.ledger-entry dt {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+}
+
+.ledger-entry dd {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.charter-epilogue-flow {
+  text-align: center;
+}
+
+.charter-statement {
+  margin: 0 auto 1.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--black);
+  max-width: 34ch;
+}
+
+.charter-attribution {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.75rem;
+}
+
+.charter-passage-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem 3rem;
 }
 
 /* ==========================================================================
@@ -1385,13 +1504,20 @@ p {
   }
 }
 
+@media (max-width: 900px) {
+  .charter-articles-grid,
+  .charter-ledger-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --header-h: 88px;
   }
 
   .site-header .container {
-    padding-inline: 1rem;
+    padding-inline: 0.95rem;
   }
 
   .header-grid,
@@ -1401,22 +1527,22 @@ p {
   }
 
   .brand-stage-3d {
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .brand-emblem-wrap {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 
   .wm-main {
-    font-size: 0.84rem;
-    letter-spacing: 0.15em;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
   }
 
   .wm-sub {
-    font-size: 0.52rem;
-    letter-spacing: 0.26em;
+    font-size: 0.5rem;
+    letter-spacing: 0.25em;
   }
 
   .wm-bar {
@@ -1436,126 +1562,25 @@ p {
   .footer-directory {
     gap: 2.75rem;
   }
-   /* ==========================================================================
-   The House Charter (house.html) — Seamless Pure White Editorial Styles
-   ========================================================================== */
-
-.nav-item-link[aria-current="page"] .nav-item-title {
-  color: var(--gold);
 }
 
-.charter-articles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5.5rem);
-}
+@media (max-width: 380px) {
+  .brand-emblem-wrap {
+    width: 34px;
+    height: 34px;
+  }
 
-.charter-article {
-  background-color: var(--white);
-}
+  .wm-main {
+    font-size: 0.74rem;
+    letter-spacing: 0.11em;
+  }
 
-.charter-roman {
-  display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  color: var(--gold);
-  margin-bottom: 0.85rem;
-}
+  .wm-sub {
+    font-size: 0.46rem;
+    letter-spacing: 0.2em;
+  }
 
-.charter-article-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
-  font-weight: 400;
-  line-height: 1.24;
-  color: var(--black);
-  margin-bottom: 1rem;
-}
-
-.charter-article-copy {
-  font-size: 0.96rem;
-  font-weight: 400;
-  line-height: 1.9;
-  color: var(--ink-body);
-  max-width: 48ch;
-  margin-bottom: 0;
-}
-
-.charter-ledger-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
-}
-
-.charter-ledger-lead {
-  font-size: 0.98rem;
-  font-weight: 400;
-  line-height: 1.9;
-  color: var(--ink-body);
-  max-width: 44ch;
-  margin: 1.5rem 0 0;
-}
-
-.charter-ledger-list {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-}
-
-.ledger-entry dt {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.55rem;
-}
-
-.ledger-entry dd {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 400;
-  line-height: 1.85;
-  color: var(--ink-body);
-}
-
-.charter-epilogue-flow {
-  text-align: center;
-}
-
-.charter-statement {
-  margin: 0 auto 1.35rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
-  font-weight: 400;
-  line-height: 1.42;
-  color: var(--black);
-  max-width: 34ch;
-}
-
-.charter-attribution {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 2.75rem;
-}
-
-.charter-passage-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.75rem 3rem;
-}
-
-@media (max-width: 900px) {
-  .charter-articles-grid,
-  .charter-ledger-layout {
-    grid-template-columns: 1fr;
+  .wm-bar {
+    width: 10px;
   }
 }
