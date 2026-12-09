@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitasta | Brand Showcase &amp; Product Catalog — Neosherine India</title>
+  <meta name="description" content="Explore Vitasta, an independent consumer brand under Neosherine India Private Limited. View the Vitasta brand overview and catalog showcase.">
+  <link rel="canonical" href="https://zaryaindustries.github.io/neosherine-india/vitasta.html">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vitasta — Brand Showcase &amp; Catalog">
+  <meta property="og:description" content="Discover Vitasta, an independent brand destination within the Neosherine India Private Limited house.">
+  <meta property="og:url" content="https://zaryaindustries.github.io/neosherine-india/vitasta.html">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFFFFF' stroke='%23C5A46D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%232B2620'%3EV%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body data-page="vitasta" class="theme-vitasta">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Vitasta Header -->
+  <header class="site-header" id="top" data-header>
+    <div class="container header-inner">
+      <div class="brand-header-cluster">
+        <a href="./index.html" class="parent-back-link" aria-label="Return to Neosherine parent homepage">
+          &larr; Neosherine
+        </a>
+        <span class="header-pipe" aria-hidden="true">|</span>
+        <a href="#top" class="brand-lockup" aria-label="Vitasta — Top of page">
+          <img
+            src="./assets/images/vitasta-logo.png"
+            alt="Vitasta"
+            class="brand-logo-img brand-logo-img--sub"
+            data-fallback-img
+            width="130"
+            height="34"
+          >
+          <span class="brand-wordmark" data-fallback-text>
+            <span class="wordmark-primary">VITASTA</span>
+          </span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="vitasta-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="vitasta-navigation" aria-label="Vitasta Navigation">
+        <ul class="nav-list">
+          <li><a href="#about-vitasta" class="nav-link">About Vitasta</a></li>
+          <li><a href="#catalog" class="nav-link">Product Catalog</a></li>
+          <li><a href="./cambrook.html" class="nav-link">Cambrook</a></li>
+          <li><a href="./index.html#discover-brands" class="nav-link">All Brands</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Vitasta Brand Hero -->
+    <section class="hero-section hero-section--brand">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">A Neosherine Brand</p>
+          <h1 class="hero-title">VITASTA</h1>
+          <!-- EDITABLE PLACEHOLDER: Replace once official Vitasta tagline is finalized -->
+          <p class="hero-subtitle-serif">[Vitasta Brand Positioning Statement — Editable Placeholder]</p>
+          <p class="hero-lead">
+            Vitasta is an independent consumer brand operating within the Neosherine India Private Limited house. Its dedicated brand narrative and product catalog will be showcased here as verified range details are published.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-gold">View Catalog Structure</a>
+            <a href="#about-vitasta" class="btn btn-outline">About Vitasta</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame hero-frame--vitasta">
+            <div class="hero-frame-inner">
+              <img
+                src="./assets/images/vitasta-hero.jpg"
+                alt="Vitasta editorial brand presentation"
+                class="cover-img"
+                data-fallback-img
+                width="480"
+                height="600"
+              >
+              <div class="editorial-fallback" data-fallback-text aria-hidden="true">
+                <div class="editorial-arch editorial-arch--square">
+                  <span class="editorial-monogram">V</span>
+                  <span class="gold-hairline"></span>
+                  <span class="editorial-caption">VITASTA</span>
+                  <span class="editorial-subcaption">BRAND CATALOG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Explanation -->
+    <section class="section section-white" id="about-vitasta" aria-labelledby="vitasta-about-heading">
+      <div class="container">
+        <div class="intro-split reveal">
+          <div class="intro-heading-col">
+            <p class="eyebrow">The Brand</p>
+            <h2 class="section-title" id="vitasta-about-heading">What Vitasta Makes &amp; Represents</h2>
+            <div class="gold-divider-left" aria-hidden="true"></div>
+          </div>
+          <div class="intro-copy-col">
+            <p class="section-body">
+              Vitasta holds a distinct position inside the Neosherine portfolio, designed to communicate its own product story and brand values without overlapping with sibling labels.
+            </p>
+            <!-- EDITABLE PLACEHOLDER: Replace with confirmed Vitasta brand introduction -->
+            <div class="editable-box">
+              <span class="editable-badge">Editable Brand Copy Placeholder</span>
+              <p>
+                [Insert verified description of what Vitasta creates, represents, and offers once finalized by Neosherine India Private Limited.]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitasta Modular Digital Catalog (Editable Placeholder Structure) -->
+    <section class="section section-ivory" id="catalog" aria-labelledby="vitasta-catalog-heading">
+      <div class="container">
+        <div class="section-header-centered reveal">
+          <p class="eyebrow">Official Brand Catalog</p>
+          <h2 class="section-title" id="vitasta-catalog-heading">Vitasta Product Showcase</h2>
+          <p class="section-subtitle">
+            Structured with modular catalog cards and interactive detail views ready for confirmed Vitasta product categories and photography. Informational brand catalog only—no sales or payments.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs (Update data-filter labels when Vitasta categories are confirmed) -->
+        <div class="catalog-filters reveal" role="tablist" aria-label="Filter Vitasta catalog slots" data-filter-group>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Offerings</button>
+          <button type="button" class="filter-btn" data-filter="slot-1" aria-pressed="false">[Category 01]</button>
+          <button type="button" class="filter-btn" data-filter="slot-2" aria-pressed="false">[Category 02]</button>
+          <button type="button" class="filter-btn" data-filter="slot-3" aria-pressed="false">[Category 03]</button>
+        </div>
+
+        <div class="catalog-grid catalog-grid--three" data-catalog-grid>
+          <!-- Editable Slot 1 -->
+          <article class="catalog-card catalog-card--placeholder reveal" data-category="slot-1">
+            <div class="catalog-media">
+              <img
+                src="./assets/images/vitasta-category-1.jpg"
+                alt="Vitasta category 1 visual"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="480"
+                height="360"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">01</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">[Vitasta Visual 01]</span>
+                <span class="slot-hint">assets/images/vitasta-category-1.jpg</span>
+              </div>
+            </div>
+            <div class="catalog-body">
+              <span class="catalog-kicker">Editable Slot 01 &middot; Vitasta</span>
+              <h3 class="catalog-title">[Vitasta Category 01]</h3>
+              <p class="catalog-desc">
+                [Editable placeholder for confirmed Vitasta product category description and brand story.]
+              </p>
+              <div class="catalog-footer">
+                <span class="catalog-status">Awaiting confirmed details</span>
+                <button
+                  type="button"
+                  class="catalog-detail-trigger"
+                  data-modal-open
+                  data-modal-kicker="Vitasta Catalog · Editable Slot 01"
+                  data-modal-title="[Vitasta Category 01]"
+                  data-modal-desc="Placeholder entry ready for confirmed Vitasta category information, presentation notes, and product range overview."
+                  data-modal-meta="Brand: Vitasta (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Status: Editable Placeholder"
+                >
+                  Preview View &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Editable Slot 2 -->
+          <article class="catalog-card catalog-card--placeholder reveal" data-category="slot-2">
+            <div class="catalog-media">
+              <img
+                src="./assets/images/vitasta-category-2.jpg"
+                alt="Vitasta category 2 visual"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="480"
+                height="360"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">02</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">[Vitasta Visual 02]</span>
+                <span class="slot-hint">assets/images/vitasta-category-2.jpg</span>
+              </div>
+            </div>
+            <div class="catalog-body">
+              <span class="catalog-kicker">Editable Slot 02 &middot; Vitasta</span>
+              <h3 class="catalog-title">[Vitasta Category 02]</h3>
+              <p class="catalog-desc">
+                [Editable placeholder for confirmed Vitasta product category description and brand story.]
+              </p>
+              <div class="catalog-footer">
+                <span class="catalog-status">Awaiting confirmed details</span>
+                <button
+                  type="button"
+                  class="catalog-detail-trigger"
+                  data-modal-open
+                  data-modal-kicker="Vitasta Catalog · Editable Slot 02"
+                  data-modal-title="[Vitasta Category 02]"
+                  data-modal-desc="Placeholder entry ready for confirmed Vitasta category information, presentation notes, and product range overview."
+                  data-modal-meta="Brand: Vitasta (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Status: Editable Placeholder"
+                >
+                  Preview View &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Editable Slot 3 -->
+          <article class="catalog-card catalog-card--placeholder reveal" data-category="slot-3">
+            <div class="catalog-media">
+              <img
+                src="./assets/images/vitasta-category-3.jpg"
+                alt="Vitasta category 3 visual"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="480"
+                height="360"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">03</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">[Vitasta Visual 03]</span>
+                <span class="slot-hint">assets/images/vitasta-category-3.jpg</span>
+              </div>
+            </div>
+            <div class="catalog-body">
+              <span class="catalog-kicker">Editable Slot 03 &middot; Vitasta</span>
+              <h3 class="catalog-title">[Vitasta Category 03]</h3>
+              <p class="catalog-desc">
+                [Editable placeholder for confirmed Vitasta product category description and brand story.]
+              </p>
+              <div class="catalog-footer">
+                <span class="catalog-status">Awaiting confirmed details</span>
+                <button
+                  type="button"
+                  class="catalog-detail-trigger"
+                  data-modal-open
+                  data-modal-kicker="Vitasta Catalog · Editable Slot 03"
+                  data-modal-title="[Vitasta Category 03]"
+                  data-modal-desc="Placeholder entry ready for confirmed Vitasta category information, presentation notes, and product range overview."
+                  data-modal-meta="Brand: Vitasta (Neosherine India Private Limited) | Catalog Type: Informational Showcase | Status: Editable Placeholder"
+                >
+                  Preview View &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="catalog-banner reveal">
+          <div>
+            <span class="eyebrow">Brand &amp; Trade Enquiries</span>
+            <p>
+              For official updates or corporate enquiries regarding Vitasta, please contact Neosherine India Private Limited.
+            </p>
+          </div>
+          <a href="./index.html#contact" class="btn btn-outline">Corporate Contact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Catalog Detail Lightbox Modal -->
+  <div class="catalog-modal" id="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="catalog-modal-backdrop" data-modal-close></div>
+    <div class="catalog-modal-panel" role="document">
+      <button type="button" class="modal-close-btn" data-modal-close aria-label="Close catalog details">&times;</button>
+      <p class="eyebrow" id="modal-kicker"></p>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="gold-divider-left" aria-hidden="true"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <p class="modal-meta" id="modal-meta"></p>
+      <div class="modal-actions">
+        <a href="./index.html#contact" class="btn btn-gold">Corporate Enquiry</a>
+        <button type="button" class="btn btn-outline" data-modal-close>Return to Catalog</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vitasta Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand-wordmark">
+            <span class="wordmark-primary">VITASTA</span>
+            <span class="wordmark-sub">A NEOSHERINE INDIA PRIVATE LIMITED BRAND</span>
+          </a>
+          <p class="footer-tagline">
+            Official digital brand showcase and product catalog.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Vitasta Footer Navigation">
+          <div class="footer-col">
+            <span class="footer-heading">Vitasta</span>
+            <ul>
+              <li><a href="#about-vitasta">About Vitasta</a></li>
+              <li><a href="#catalog">Product Catalog</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <span class="footer-heading">Neosherine House</span>
+            <ul>
+              <li><a href="./index.html">Neosherine Home</a></li>
+              <li><a href="./cambrook.html">Discover Cambrook</a></li>
+              <li><a href="./index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span data-current-year>2026</span> Neosherine India Private Limited. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
