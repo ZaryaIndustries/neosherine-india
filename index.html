@@ -1,479 +1,387 @@
-
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Neosherine India Private Limited</title>
-
-<meta name="description" content="Neosherine India Private Limited, parent company of Cambrook and Vitasta.">
-
-<style>
-
-:root{--bg:#f4f2ec;--ink:#20241f;--green:#344b3e;--muted:#77796f;--line:#d9d6cc;--serif:Georgia,'Times New Roman',serif}
-
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-
-a{color:inherit;text-decoration:none}
-
-button{font:inherit}
-
-.wrap{width:88%;max-width:1240px;margin:auto}
-
-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,242,236,.96);backdrop-filter:blur(12px);z-index:10}
-
-.logo{display:flex;align-items:center;gap:12px}
-
-.logo-mark{width:39px;height:39px;border:1px solid;display:grid;place-items:center;font:30px var(--serif)}
-
-.logo-name{font-size:12px;letter-spacing:2px;font-weight:bold}
-
-.logo-name small{display:block;font-size:8px;font-weight:normal;letter-spacing:1.8px;margin-top:5px}
-
-nav{display:flex;gap:25px;align-items:center}
-
-nav a{font-size:10px;letter-spacing:1px}
-
-nav a:hover,.link:hover{color:#9b8050}
-
-.menu{display:none;background:none;border:1px solid var(--line);padding:10px}
-
-.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
-
-h1,h2,h3,p{margin-top:0}
-
-h1,h2,h3{font-family:var(--serif);font-weight:normal}
-
-.hero{min-height:610px;display:flex;align-items:center;position:relative;background:radial-gradient(ellipse at 85% 48%,#dcdacd,transparent 38%),linear-gradient(120deg,#f4f2ec,#e8e5db)}
-
-.hero-content{padding:100px 0;max-width:900px}
-
-.hero h1{font-size:clamp(55px,9vw,112px);line-height:.96;letter-spacing:-4px;margin:28px 0}
-
-.hero h1 em,.section-title em{font-weight:normal;color:var(--green)}
-
-.copy{font-size:14px;line-height:1.9;color:#686b62;max-width:520px}
-
-.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:32px}
-
-.btn{display:inline-block;background:var(--green);color:white;padding:16px 20px;font-size:10px;letter-spacing:1px;border:1px solid var(--green)}
-
-.btn:hover{background:#26392e}
-
-.link{font-size:11px;border-bottom:1px solid;padding-bottom:7px}
-
-.hero-foot{position:absolute;right:6%;bottom:28px;font-size:9px;letter-spacing:2px;color:var(--muted)}
-
-section{padding:95px 0}
-
-.section-title{font-size:clamp(38px,5.5vw,68px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 25px}
-
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px}
-
-.intro p{font-size:13px;line-height:1.9;color:var(--muted)}
-
-.big-n{font:100px/.9 var(--serif);color:#d4d0c5;margin-bottom:25px}
-
-.brands{background:#fffefa}
-
-.heading-row{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
-
-.heading-row>p{max-width:350px;font-size:13px;line-height:1.8;color:var(--muted)}
-
-.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-
-.brand-art{height:370px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#f6f1e6}
-
-.cambrook-art{background:radial-gradient(ellipse at center,#68735a,#344536 60%,#202c24)}
-
-.vitasta-art{background:radial-gradient(ellipse at center,#9b805f,#6b5039 60%,#352c23)}
-
-.brand-art:before,.brand-art:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:250px;height:250px}
-
-.brand-art:after{width:210px;height:210px}
-
-.brand-art strong{font:clamp(28px,4vw,48px) var(--serif);letter-spacing:5px;z-index:1}
-
-.art-note{position:absolute;bottom:22px;left:22px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
-
-.brand-meta{display:flex;justify-content:space-between;align-items:center;padding:23px 0 10px}
-
-.brand-meta h3{font-size:38px;margin:8px 0 0}
-
-.arrow{border:1px solid var(--line);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px}
-
-.brand-card:hover .arrow{background:var(--green);color:white}
-
-.brand-desc{font-size:12px;line-height:1.8;color:var(--muted);max-width:430px}
-
-.discover{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px}
-
-.capabilities{background:#e8e6dd}
-
-.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d0cdc2;margin-top:40px}
-
-.cap{background:#e8e6dd;padding:28px;min-height:185px}
-
-.cap-number{color:#a68c5c;font:28px var(--serif)}
-
-.cap h3{font-size:25px;margin:24px 0 10px}
-
-.cap p{font-size:12px;line-height:1.8;color:var(--muted)}
-
-.catalogue{background:#fffefa}
-
-.catalogue:nth-of-type(even){background:#eeece5}
-
-.catalogue-head{display:flex;justify-content:space-between;align-items:end;gap:25px}
-
-.catalogue-head p{max-width:400px;font-size:13px;line-height:1.8;color:var(--muted)}
-
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
-
-.tab{background:transparent;border:1px solid var(--line);padding:11px 15px;font-size:11px;cursor:pointer}
-
-.tab.active,.tab:hover{background:var(--green);color:white;border-color:var(--green)}
-
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-
-.product[hidden]{display:none}
-
-.product-photo{aspect-ratio:4/4.6;background:#eeece5;display:grid;place-items:center;position:relative;overflow:hidden}
-
-.product-photo:before{content:"";position:absolute;width:42%;height:63%;border:1px solid #c8c4b9;background:linear-gradient(130deg,#ffffff85,transparent)}
-
-.product-photo span{z-index:1;font:15px var(--serif);color:#65675d}
-
-.product-category{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);display:block;margin-top:16px}
-
-.product h3{font-size:23px;margin:8px 0}
-
-.product p{font-size:11px;line-height:1.8;color:var(--muted)}
-
-.notice{padding:25px;border:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--muted)}
-
-.statement{text-align:center}
-
-.statement h2{font-size:clamp(40px,6vw,72px);line-height:1.1;max-width:850px;margin:22px auto}
-
-.statement p{max-width:550px;margin:0 auto 30px;font-size:13px;line-height:1.9;color:var(--muted)}
-
-.contact{background:var(--green);color:#f5f2e9}
-
-.contact .eyebrow{color:#c5c9bf}
-
-.contact .section-title em{color:#d7c69f}
-
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
-
-.contact .copy{color:#d8dbd2}
-
-.contact-details{border-top:1px solid #ffffff45;padding-top:22px;margin-top:30px;font-size:12px;line-height:2;color:#e1e2d9}
-
-footer{background:#202923;color:#f5f2e9;padding:38px 6%}
-
-.footer-top,.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px}
-
-.footer-bottom{border-top:1px solid #ffffff30;margin-top:30px;padding-top:18px;font-size:10px;color:#c3c7bd}
-
-.footer-note{font-size:11px;color:#c3c7bd}
-
-footer .logo-mark{border-color:#e0e1d9}
-
-@media(max-width:760px){
-
- header{height:72px}
-
- .menu{display:block}
-
- nav{display:none;position:absolute;top:71px;left:0;right:0;background:var(--bg);padding:25px 6%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:22px}
-
- nav.open{display:flex}
-
- .hero{min-height:570px}
-
- .hero-content{padding:75px 0}
-
- .hero h1{letter-spacing:-2px}
-
- section{padding:70px 0}
-
- .intro,.brand-grid,.contact-grid{grid-template-columns:1fr;gap:35px}
-
- .heading-row,.catalogue-head{display:block}
-
- .heading-row>p{margin-top:20px}
-
- .brand-art{height:300px}
-
- .cap-grid{grid-template-columns:1fr}
-
- .cap{min-height:auto}
-
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
-
- .footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}
-
-}
-
-@media(max-width:390px){.products{grid-template-columns:1fr}.wrap{width:90%}}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neosherine India Private Limited | Corporate Brand House</title>
+  <meta name="description" content="Neosherine India Private Limited is the corporate parent house uniting Cambrook and Vitasta. Explore our corporate identity and dedicated brand catalogs.">
+  <link rel="canonical" href="https://zaryaindustries.github.io/neosherine-india/">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Neosherine India Private Limited">
+  <meta property="og:description" content="A luminous corporate brand house connecting Cambrook and Vitasta.">
+  <meta property="og:url" content="https://zaryaindustries.github.io/neosherine-india/">
+
+  <!-- Inline White & Gold SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFFFFF' stroke='%23C5A46D' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%232B2620'%3EN%3C/text%3E%3C/svg%3E">
+
+  <!-- Editorial & Utility Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
-
-<body>
-
-<header>
-
-<a class="logo" href="#home"><span class="logo-mark">N</span><span class="logo-name">NEOSHERINE<small>INDIA PRIVATE LIMITED</small></span></a>
-
-<button class="menu" id="menu" aria-expanded="false">MENU ＋</button>
-
-<nav id="nav">
-
-<a href="#about">ABOUT US</a>
-
-<a href="#what-we-do">WHAT WE DO</a>
-
-<a href="#brands">OUR BRANDS</a>
-
-<a href="#cambrook">CAMBROOK</a>
-
-<a href="#vitasta">VITASTA</a>
-
-<a href="#contact">CONTACT</a>
-
-</nav>
-
-</header>
-
-<main>
-
-<section class="hero" id="home">
-
-<div class="wrap hero-content">
-
-<p class="eyebrow">A house of independent brands</p>
-
-<h1>Built on trust.<br><em>Made with purpose.</em></h1>
-
-<p class="copy">Neosherine India Private Limited is the parent company behind Cambrook and Vitasta. Explore our brands, their products, and the work that brings them to market.</p>
-
-<div class="actions"><a class="btn" href="#brands">EXPLORE OUR BRANDS ↗</a><a class="link" href="#about">DISCOVER NEOSHERINE ↓</a></div>
-
-</div>
-
-<div class="hero-foot">NEOSHERINE INDIA · CORPORATE PROFILE</div>
-
-</section>
-
-<section id="about">
-
-<div class="wrap intro">
-
-<div><p class="eyebrow">01 — The parent company</p><h2 class="section-title">A shared foundation.<br>Distinct identities.</h2></div>
-
-<div><div class="big-n">N.</div><p>Neosherine India Private Limited brings together brands with their own identities, audiences and product ranges. Our role is to provide a shared foundation for developing, presenting and growing these businesses.</p><p>Through Cambrook and Vitasta, we present a diverse product portfolio while building long-term relationships with customers and business partners.</p></div>
-
-</div>
-
-</section>
-
-<section class="brands" id="brands">
-
-<div class="wrap">
-
-<div class="heading-row"><div><p class="eyebrow">02 — Our portfolio</p><h2 class="section-title">Meet our brands.</h2></div><p>Two individual brand experiences, brought together under Neosherine India Private Limited.</p></div>
-
-<div class="brand-grid">
-
-<a class="brand-card" href="#cambrook">
-
-<div class="brand-art cambrook-art"><strong>CAMBROOK</strong><span class="art-note">Honey · Dry fruits · Saffron · Spices</span></div>
-
-<div class="brand-meta"><div><p class="eyebrow">Food & pantry</p><h3>Cambrook</h3></div><span class="arrow">↗</span></div>
-
-<p class="brand-desc">Honey, dry fruits, saffron and premium spices. Explore the Cambrook range and its product categories.</p><div class="discover">DISCOVER CAMBROOK <span>→</span></div>
-
-</a>
-
-<a class="brand-card" href="#vitasta">
-
-<div class="brand-art vitasta-art"><strong>VITASTA</strong><span class="art-note">A diverse product portfolio</span></div>
-
-<div class="brand-meta"><div><p class="eyebrow">Multiple categories</p><h3>Vitasta</h3></div><span class="arrow">↗</span></div>
-
-<p class="brand-desc">Discover Vitasta's products across multiple categories. Catalogue details will be added from the verified product list.</p><div class="discover">DISCOVER VITASTA <span>→</span></div>
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="capabilities" id="what-we-do">
-
-<div class="wrap">
-
-<p class="eyebrow">03 — What we do</p>
-
-<h2 class="section-title">From product to<br>presentation.</h2>
-
-<p class="copy">Our company brings together brand development, product presentation and business relationships across its portfolio. These details can be refined to reflect your exact manufacturing, sourcing and distribution capabilities.</p>
-
-<div class="cap-grid">
-
-<article class="cap"><span class="cap-number">01</span><h3>Brand development</h3><p>Building distinct brand identities and presenting products through cohesive catalogues.</p></article>
-
-<article class="cap"><span class="cap-number">02</span><h3>Product portfolio</h3><p>Organising and showcasing products across the categories served by our brands.</p></article>
-
-<article class="cap"><span class="cap-number">03</span><h3>Business relationships</h3><p>Creating a clear point of contact for customers, suppliers and business partners.</p></article>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="catalogue" id="cambrook">
-
-<div class="wrap">
-
-<div class="catalogue-head"><div><p class="eyebrow">Brand catalogue · 01</p><h2 class="section-title">Cambrook</h2></div><p>Explore the categories below. Real product photographs and verified product details can be added later.</p></div>
-
-<div class="tabs" id="cambrook-tabs">
-
-<button class="tab active" data-cat="all">All products</button>
-
-<button class="tab" data-cat="Honey">Honey</button>
-
-<button class="tab" data-cat="Dry fruits">Dry fruits</button>
-
-<button class="tab" data-cat="Saffron">Saffron</button>
-
-<button class="tab" data-cat="Premium spices">Premium spices</button>
-
-</div>
-
-<div class="products" id="cambrook-products">
-
-<article class="product" data-category="Honey"><div class="product-photo"><span>Product photograph</span></div><span class="product-category">Honey</span><h3>Honey collection</h3><p>Product description to be added from verified information.</p></article>
-
-<article class="product" data-category="Dry fruits"><div class="product-photo"><span>Product photograph</span></div><span class="product-category">Dry fruits</span><h3>Dry fruits collection</h3><p>Product description to be added from verified information.</p></article>
-
-<article class="product" data-category="Saffron"><div class="product-photo"><span>Product photograph</span></div><span class="product-category">Saffron</span><h3>Saffron collection</h3><p>Product description to be added from verified information.</p></article>
-
-<article class="product" data-category="Premium spices"><div class="product-photo"><span>Product photograph</span></div><span class="product-category">Premium spices</span><h3>Premium spices collection</h3><p>Product description to be added from verified information.</p></article>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="catalogue" id="vitasta">
-
-<div class="wrap">
-
-<div class="catalogue-head"><div><p class="eyebrow">Brand catalogue · 02</p><h2 class="section-title">Vitasta</h2></div><p>A catalogue ready for your full Vitasta portfolio. Actual categories and products will be added when you provide the list and photographs.</p></div>
-
-<div class="notice">Vitasta's catalogue is ready to be populated. No product names or specifications have been invented.</div>
-
-</div>
-
-</section>
-
-<section class="statement">
-
-<div class="wrap"><p class="eyebrow">The Neosherine approach</p><h2>Different brands.<br><em>One shared foundation.</em></h2><p>Learn more about our portfolio or contact us to discuss a business enquiry, product range or potential collaboration.</p><a class="btn" href="#contact">GET IN TOUCH ↗</a></div>
-
-</section>
-
-<section class="contact" id="contact">
-
-<div class="wrap contact-grid">
-
-<div><p class="eyebrow">04 — Contact</p><h2 class="section-title">Let's start a<br><em>conversation.</em></h2><p class="copy">For business enquiries about Neosherine India Private Limited, Cambrook or Vitasta, contact us using the official business details.</p></div>
-
-<div><p class="eyebrow">Business enquiries</p><p class="copy">Official contact information will be published once the email address, telephone number and business address are confirmed.</p><div class="contact-details">NEOSHERINE INDIA PRIVATE LIMITED<br>Parent company of Cambrook and Vitasta<br>Official contact details to be added</div></div>
-
-</div>
-
-</section>
-
-</main>
-
-<footer>
-
-<div class="footer-top"><a class="logo" href="#home"><span class="logo-mark">N</span><span class="logo-name">NEOSHERINE<small>INDIA PRIVATE LIMITED</small></span></a><p class="footer-note">Parent company of Cambrook and Vitasta.</p></div>
-
-<div class="footer-bottom"><span>© <span id="year"></span> Neosherine India Private Limited</span><span>Corporate profile · Product catalogues</span></div>
-
-</footer>
-
-<script>
-
-const menu=document.getElementById('menu');
-
-const nav=document.getElementById('nav');
-
-menu.addEventListener('click',()=>{
-
- const open=nav.classList.toggle('open');
-
- menu.setAttribute('aria-expanded',String(open));
-
- menu.textContent=open?'CLOSE −':'MENU ＋';
-
-});
-
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-
- nav.classList.remove('open');
-
- menu.setAttribute('aria-expanded','false');
-
- menu.textContent='MENU ＋';
-
-}));
-
-document.querySelectorAll('#cambrook-tabs .tab').forEach(button=>{
-
- button.addEventListener('click',()=>{
-
-  document.querySelectorAll('#cambrook-tabs .tab').forEach(b=>b.classList.remove('active'));
-
-  button.classList.add('active');
-
-  const cat=button.dataset.cat;
-
-  document.querySelectorAll('#cambrook-products .product').forEach(card=>{
-
-   card.hidden=cat!=='all'&&card.dataset.category!==cat;
-
-  });
-
- });
-
-});
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-</script>
-
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top" data-header>
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Neosherine India Private Limited — Home">
+        <!-- Drop your official logo at ./assets/images/neosherine-logo.png; auto-falls back to refined wordmark -->
+        <img
+          src="./assets/images/neosherine-logo.png"
+          alt="Neosherine India Private Limited"
+          class="brand-logo-img"
+          data-fallback-img
+          width="160"
+          height="42"
+        >
+        <span class="brand-wordmark" data-fallback-text>
+          <span class="wordmark-primary">NEOSHERINE</span>
+          <span class="wordmark-sub">INDIA PRIVATE LIMITED</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#what-we-do" class="nav-link">What We Do</a></li>
+          <li><a href="#discover-brands" class="nav-link">Brands</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Luminous White & Gold Hero -->
+    <section class="hero-section hero-section--home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">The House of Neosherine</p>
+          <h1 class="hero-title">Distinct Brands.<br><span class="text-gold-italic">A Shared Standard.</span></h1>
+          <p class="hero-lead">
+            Neosherine India Private Limited is the parent corporate house uniting independent consumer brands—shaped by disciplined presentation, thoughtful curation, and enduring brand clarity.
+          </p>
+          <div class="hero-actions">
+            <a href="#discover-brands" class="btn btn-gold">Discover Our Brands</a>
+            <a href="#what-we-do" class="btn btn-outline">What We Do</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <div class="hero-frame-inner">
+              <!-- Drop a corporate editorial photo at ./assets/images/neosherine-hero.jpg -->
+              <img
+                src="./assets/images/neosherine-hero.jpg"
+                alt="Architectural light and warm ivory studio composition representing Neosherine"
+                class="cover-img"
+                data-fallback-img
+                width="480"
+                height="600"
+              >
+              <div class="editorial-fallback" data-fallback-text aria-hidden="true">
+                <div class="editorial-arch">
+                  <span class="editorial-monogram">N</span>
+                  <span class="gold-hairline"></span>
+                  <span class="editorial-caption">NEOSHERINE</span>
+                  <span class="editorial-subcaption">INDIA PRIVATE LIMITED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Description of Neosherine, What We Do & Corporate Visual Trio -->
+    <section class="section section-white" id="what-we-do" aria-labelledby="what-we-do-heading">
+      <div class="container">
+        <div class="intro-split reveal">
+          <div class="intro-heading-col">
+            <p class="eyebrow">What We Do</p>
+            <h2 class="section-title" id="what-we-do-heading">Building &amp; Guiding Distinct Brand Houses</h2>
+            <div class="gold-divider-left" aria-hidden="true"></div>
+          </div>
+          <div class="intro-copy-col">
+            <p class="section-body">
+              Neosherine India Private Limited operates as a parent brand house dedicated to developing, positioning, and stewarding distinct consumer labels. Rather than blending diverse identities into one marketplace, we give each brand its own focused narrative, visual language, and dedicated catalog presence.
+            </p>
+            <p class="section-body">
+              Our role spans brand architecture, packaging presentation, and long-term commercial stewardship—ensuring every label within the Neosherine portfolio represents consistency, refinement, and clarity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Corporate Visual Trio (Editorial Brand-House Pictures — Strictly Zero Individual Products) -->
+        <div class="editorial-trio" aria-label="Neosherine corporate house photography">
+          <figure class="editorial-figure reveal">
+            <div class="editorial-photo-slot">
+              <img
+                src="./assets/images/house-story-1.jpg"
+                alt="Editorial representation of Neosherine brand stewardship"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="420"
+                height="500"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">01</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">Brand Architecture</span>
+                <span class="slot-hint">assets/images/house-story-1.jpg</span>
+              </div>
+            </div>
+            <figcaption class="editorial-figcaption">
+              <strong>Brand Stewardship</strong> — Defining clear, independent identities under one corporate standard.
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-figure editorial-figure--offset reveal">
+            <div class="editorial-photo-slot">
+              <img
+                src="./assets/images/house-story-2.jpg"
+                alt="Editorial representation of Neosherine design and presentation standards"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="420"
+                height="500"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">02</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">Design &amp; Presentation</span>
+                <span class="slot-hint">assets/images/house-story-2.jpg</span>
+              </div>
+            </div>
+            <figcaption class="editorial-figcaption">
+              <strong>Thoughtful Craft</strong> — Elevating everyday consumer categories through considered presentation.
+            </figcaption>
+          </figure>
+
+          <figure class="editorial-figure reveal">
+            <div class="editorial-photo-slot">
+              <img
+                src="./assets/images/house-story-3.jpg"
+                alt="Editorial representation of Neosherine corporate vision"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="420"
+                height="500"
+              >
+              <div class="slot-fallback" data-fallback-text aria-hidden="true">
+                <span class="slot-numeral">03</span>
+                <span class="gold-hairline"></span>
+                <span class="slot-title">Commercial Clarity</span>
+                <span class="slot-hint">assets/images/house-story-3.jpg</span>
+              </div>
+            </div>
+            <figcaption class="editorial-figcaption">
+              <strong>Enduring Focus</strong> — Supporting each label with structured governance and long-term direction.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Two Discover Hero Pictures (Vitasta & Cambrook — Strictly Zero Products on Homepage) -->
+    <section class="section section-ivory" id="discover-brands" aria-labelledby="discover-heading">
+      <div class="container">
+        <div class="section-header-centered reveal">
+          <p class="eyebrow">Our Brand Portfolio</p>
+          <h2 class="section-title" id="discover-heading">Discover Our Brands</h2>
+          <p class="section-subtitle">
+            Enter either brand destination below to explore its story, identity, and dedicated product catalog.
+          </p>
+        </div>
+
+        <div class="discover-grid">
+          <!-- Discover Hero 1: CAMBROOK -->
+          <a href="./cambrook.html" class="discover-panel discover-panel--cambrook reveal" aria-label="Discover Cambrook — Open Cambrook brand page and catalog">
+            <div class="discover-media">
+              <img
+                src="./assets/images/discover-cambrook.jpg"
+                alt="Cambrook editorial brand visual"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="640"
+                height="480"
+              >
+              <div class="discover-fallback discover-fallback--cambrook" data-fallback-text aria-hidden="true">
+                <div class="discover-emblem-frame">
+                  <span class="discover-monogram">C</span>
+                  <span class="gold-hairline"></span>
+                  <span class="discover-fallback-label">CAMBROOK HERO VISUAL</span>
+                </div>
+              </div>
+              <span class="discover-badge">Brand 01</span>
+            </div>
+
+            <div class="discover-body">
+              <span class="discover-kicker">Dedicated Brand Catalog</span>
+              <h3 class="discover-title">CAMBROOK</h3>
+              <p class="discover-desc">
+                Refined pantry essentials and natural provisions curated with understated visual elegance.
+              </p>
+              <span class="discover-cta">
+                <span>Discover Cambrook</span>
+                <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Discover Hero 2: VITASTA -->
+          <a href="./vitasta.html" class="discover-panel discover-panel--vitasta reveal" aria-label="Explore Vitasta — Open Vitasta brand page and catalog">
+            <div class="discover-media">
+              <img
+                src="./assets/images/discover-vitasta.jpg"
+                alt="Vitasta editorial brand visual"
+                class="cover-img"
+                loading="lazy"
+                data-fallback-img
+                width="640"
+                height="480"
+              >
+              <div class="discover-fallback discover-fallback--vitasta" data-fallback-text aria-hidden="true">
+                <div class="discover-emblem-frame">
+                  <span class="discover-monogram">V</span>
+                  <span class="gold-hairline"></span>
+                  <span class="discover-fallback-label">VITASTA HERO VISUAL</span>
+                </div>
+              </div>
+              <span class="discover-badge">Brand 02</span>
+            </div>
+
+            <div class="discover-body">
+              <span class="discover-kicker">Dedicated Brand Catalog</span>
+              <h3 class="discover-title">VITASTA</h3>
+              <p class="discover-desc">
+                An independent brand destination within the Neosherine house, crafted with its own distinctive voice.
+              </p>
+              <span class="discover-cta">
+                <span>Explore Vitasta</span>
+                <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: About Neosherine -->
+    <section class="section section-white" id="about" aria-labelledby="about-heading">
+      <div class="container narrow-container reveal">
+        <div class="section-header-centered">
+          <p class="eyebrow">Corporate Overview</p>
+          <h2 class="section-title" id="about-heading">Neosherine India Private Limited</h2>
+          <div class="gold-divider" aria-hidden="true"></div>
+          <p class="section-body">
+            As the parent entity connecting Cambrook and Vitasta, Neosherine India Private Limited maintains clear separation between its corporate identity and each individual brand catalog. Visitors, trade partners, and collaborators can explore each brand in depth through its dedicated page.
+          </p>
+          <!-- EDITABLE PLACEHOLDER: Insert additional verified corporate statement if desired -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Corporate Contact -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-intro">
+            <p class="eyebrow">Corporate Correspondence</p>
+            <h2 class="section-title" id="contact-heading">Contact Neosherine</h2>
+            <p class="section-body">
+              For corporate enquiries, catalog information, or business correspondence regarding Neosherine India Private Limited, Cambrook, or Vitasta.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-cell">
+              <span class="contact-label">Corporate Entity</span>
+              <p class="contact-value">Neosherine India Private Limited</p>
+            </div>
+            <div class="contact-cell">
+              <span class="contact-label">Email</span>
+              <!-- EDITABLE PLACEHOLDER -->
+              <p class="contact-value is-placeholder">[Official Corporate Email Address]</p>
+            </div>
+            <div class="contact-cell">
+              <span class="contact-label">Telephone</span>
+              <!-- EDITABLE PLACEHOLDER -->
+              <p class="contact-value is-placeholder">[Official Corporate Telephone Number]</p>
+            </div>
+            <div class="contact-cell">
+              <span class="contact-label">Registered Office</span>
+              <!-- EDITABLE PLACEHOLDER -->
+              <p class="contact-value is-placeholder">[Registered Office Address, India]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand-wordmark">
+            <span class="wordmark-primary">NEOSHERINE</span>
+            <span class="wordmark-sub">INDIA PRIVATE LIMITED</span>
+          </a>
+          <p class="footer-tagline">
+            Corporate parent house connecting Cambrook and Vitasta. Digital brand &amp; product catalog showcase.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <div class="footer-col">
+            <span class="footer-heading">Corporate</span>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#what-we-do">What We Do</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <span class="footer-heading">Brand Catalogs</span>
+            <ul>
+              <li><a href="./cambrook.html">Cambrook</a></li>
+              <li><a href="./vitasta.html">Vitasta</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span data-current-year>2026</span> Neosherine India Private Limited. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
 </body>
-
 </html>
