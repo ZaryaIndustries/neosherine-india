@@ -1,230 +1,207 @@
 /* ==========================================================================
-   NEOSHERINE INDIA PRIVATE LIMITED — UNIFIED INTERACTION ENGINE
+   NEOSHERINE INDIA — HEADER CURTAIN CONTROLLER & CATALOG RENDERER
    ========================================================================== */
 
-(function () {
-  "use strict";
+(() => {
+  /* 1. CURTAIN DROPDOWN TOGGLE MENU */
+  const toggleBtn = document.getElementById("neoMenuToggle");
+  const drawer = document.getElementById("neoNavDrawer");
+  const backdrop = document.getElementById("neoDrawerBackdrop");
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  /* 1. Sticky Header Elevation */
-  const header = document.querySelector("[data-header]");
-  if (header) {
-    const syncHeaderState = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-    syncHeaderState();
-    window.addEventListener("scroll", syncHeaderState, { passive: true });
-  }
-
-  /* 2. Full-Viewport Opaque Toggle Menu + Scroll Lock + Live Preview */
-  const navToggle = document.querySelector(".nav-toggle");
-  const primaryNav = document.getElementById("primary-navigation");
-
-  if (navToggle && primaryNav) {
-    const setNavState = (isOpen) => {
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-      navToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-      primaryNav.classList.toggle("is-open", isOpen);
-      document.body.classList.toggle("is-nav-open", isOpen);
+  if (toggleBtn && drawer && backdrop) {
+    const setMenu = (open) => {
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      backdrop.classList.toggle("is-open", open);
     };
 
-    navToggle.addEventListener("click", () => {
-      const currentlyOpen = navToggle.getAttribute("aria-expanded") === "true";
-      setNavState(!currentlyOpen);
+    toggleBtn.addEventListener("click", () => {
+      setMenu(toggleBtn.getAttribute("aria-expanded") !== "true");
     });
 
-    primaryNav.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", () => setNavState(false));
-    });
+    backdrop.addEventListener("click", () => setMenu(false));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
-        setNavState(false);
-        navToggle.focus();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggleBtn.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggleBtn.focus();
       }
     });
-
-    /* Desktop Live Editorial Preview inside Drawer */
-    const previewCard = document.getElementById("drawer-preview");
-    if (previewCard) {
-      const kickerEl = previewCard.querySelector('[data-preview-target="kicker"]');
-      const titleEl = previewCard.querySelector('[data-preview-target="title"]');
-      const bodyEl = previewCard.querySelector('[data-preview-target="body"]');
-
-      const updatePreview = (link) => {
-        const kicker = link.getAttribute("data-preview-kicker");
-        const title = link.getAttribute("data-preview-title");
-        const body = link.getAttribute("data-preview-body");
-        if (!kicker || !title || !body) return;
-
-        previewCard.classList.add("is-swapping");
-        window.setTimeout(() => {
-          kickerEl.textContent = kicker;
-          titleEl.textContent = title;
-          bodyEl.textContent = body;
-          previewCard.classList.remove("is-swapping");
-        }, 105);
-      };
-
-      primaryNav.querySelectorAll(".nav-item-link").forEach((link) => {
-        link.addEventListener("mouseenter", () => updatePreview(link));
-        link.addEventListener("focus", () => updatePreview(link));
-      });
-    }
   }
 
-  /* 3. Interactive 3D Backlight Parallax on Header & Brand Hero Frames (Desktop) */
-  if (!reducedMotion && finePointer) {
-    const lockup = document.getElementById("brand-lockup");
-    if (header && lockup) {
-      header.addEventListener("mousemove", (event) => {
-        const rect = header.getBoundingClientRect();
-        const relX = (event.clientX - rect.left) / rect.width - 0.5;
-        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+  /* 2. SHARED PRODUCT CARD FACTORY (WITH LUXURY FALLBACK IF IMAGE MISSING) */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-        lockup.style.setProperty("--ry", (relX * 8).toFixed(2) + "deg");
-        lockup.style.setProperty("--rx", (-relY * 6.5).toFixed(2) + "deg");
-        lockup.style.setProperty("--gx", (-relX * 10).toFixed(1) + "px");
-        lockup.style.setProperty("--gy", (-relY * 6).toFixed(1) + "px");
-      });
+  function createCardHTML(item, brandLabel, defaultWeight, badgeText) {
+    const weightLabel = item.weights ? item.weights.join(" · ") : (item.weight || defaultWeight || "");
+    const badge = item.badge || badgeText || "";
 
-      header.addEventListener("mouseleave", () => {
-        lockup.style.setProperty("--rx", "0deg");
-        lockup.style.setProperty("--ry", "0deg");
-        lockup.style.setProperty("--gx", "0px");
-        lockup.style.setProperty("--gy", "0px");
-      });
-    }
+    const pillsHTML = item.weights
+      ? `<div class="weight-pills" role="group" aria-label="Pack sizes">
+          ${item.weights
+            .map(
+              (w, i) =>
+                `<button type="button" class="weight-pill ${i === 0 ? "is-selected" : ""}">${escapeHtml(w)}</button>`
+            )
+            .join("")}
+        </div>`
+      : `<div class="format-note">Net Weight: ${escapeHtml(weightLabel)}</div>`;
 
-    document.querySelectorAll(".tilt-3d").forEach((frame) => {
-      frame.addEventListener("mousemove", (event) => {
-        const rect = frame.getBoundingClientRect();
-        const relX = (event.clientX - rect.left) / rect.width - 0.5;
-        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+    return `
+      <article class="product-card">
+        <div class="product-media">
+          <div class="product-placeholder" aria-hidden="true">
+            <span class="product-placeholder-brand">${escapeHtml(brandLabel)}</span>
+            <span class="product-placeholder-name">${escapeHtml(item.name)}</span>
+            <span class="product-placeholder-weight">${escapeHtml(weightLabel)}</span>
+          </div>
+          <img
+            src="${escapeHtml(item.img)}"
+            alt="${escapeHtml(brandLabel)} ${escapeHtml(item.name)}"
+            loading="lazy"
+            decoding="async"
+            onerror="this.style.display='none'"
+          >
+          ${badge ? `<span class="product-badge">${escapeHtml(badge)}</span>` : ""}
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span>${escapeHtml(brandLabel)}</span>
+            <span>${escapeHtml(item.weights ? item.weights[0] : weightLabel)}</span>
+          </div>
+          <h3 class="product-name">${escapeHtml(item.name)}</h3>
+          <p class="product-desc">${escapeHtml(item.desc)}</p>
+          ${pillsHTML}
+        </div>
+      </article>
+    `;
+  }
 
-        frame.style.setProperty("--card-ry", (relX * 3.8).toFixed(2) + "deg");
-        frame.style.setProperty("--card-rx", (-relY * 3.2).toFixed(2) + "deg");
-      });
-
-      frame.addEventListener("mouseleave", () => {
-        frame.style.setProperty("--card-rx", "0deg");
-        frame.style.setProperty("--card-ry", "0deg");
+  function bindWeightPills(root) {
+    root.querySelectorAll(".weight-pills").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".weight-pill");
+        if (!btn) return;
+        group.querySelectorAll(".weight-pill").forEach((b) => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        const metaWeight = group.closest(".product-body")?.querySelector(".product-meta span:last-child");
+        if (metaWeight) metaWeight.textContent = btn.textContent;
       });
     });
   }
 
-  /* 4. Race-Condition-Proof Image Fallback Handler */
-  document.querySelectorAll("img[data-fallback-img]").forEach((img) => {
-    const parent = img.parentElement;
-    const fallback = parent ? parent.querySelector(":scope > [data-fallback-text]") : null;
+  function mountTabbedCollection(tabsElId, gridElId, groups, brandLabel) {
+    const tabsEl = document.getElementById(tabsElId);
+    const gridEl = document.getElementById(gridElId);
+    if (!tabsEl || !gridEl || !Array.isArray(groups)) return;
 
-    const showImage = () => {
-      img.classList.remove("is-hidden");
-      if (fallback) fallback.classList.add("is-hidden");
-    };
-
-    const showFallback = () => {
-      img.classList.add("is-hidden");
-      if (fallback) fallback.classList.remove("is-hidden");
-    };
-
-    img.addEventListener("load", showImage);
-    img.addEventListener("error", showFallback);
-
-    if (img.complete) {
-      if (img.naturalWidth > 0) {
-        showImage();
-      } else {
-        showFallback();
-      }
+    function renderGroup(groupId) {
+      const group = groups.find((g) => g.id === groupId) || groups[0];
+      tabsEl.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.group === group.id;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      gridEl.innerHTML = group.items
+        .map((item) => createCardHTML(item, brandLabel, group.weight, group.badge))
+        .join("");
+      bindWeightPills(gridEl);
     }
-  });
 
-  /* 5. Safe 3D Progressive Scroll Reveal (Guaranteed Zero Stuck Opacity) */
-  const revealEls = document.querySelectorAll(".reveal");
-  if (!reducedMotion && "IntersectionObserver" in window && revealEls.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    tabsEl.innerHTML = groups
+      .map(
+        (g, idx) =>
+          `<button type="button" class="tab-btn ${idx === 0 ? "is-active" : ""}" role="tab" aria-selected="${
+            idx === 0 ? "true" : "false"
+          }" data-group="${escapeHtml(g.id)}">${escapeHtml(g.label)}<span class="tab-count">(${g.items.length})</span></button>`
+      )
+      .join("");
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (btn) renderGroup(btn.dataset.group);
+    });
+
+    renderGroup(groups[0].id);
+  }
+
+  /* 3. MOUNT CAMBROOK CATALOG (IF ON CAMBROOK.HTML) */
+  const data = window.NEOSHERINE_CATALOG;
+  if (data) {
+    const honeyGrid = document.getElementById("cambrookHoneyGrid");
+    if (honeyGrid) {
+      honeyGrid.innerHTML = data.cambrook.honey
+        .map((item) => createCardHTML(item, "Cambrook Apiary"))
+        .join("");
+      bindWeightPills(honeyGrid);
+    }
+
+    mountTabbedCollection(
+      "cambrookConfectioneryTabs",
+      "cambrookConfectioneryGrid",
+      data.cambrook.confectionery,
+      "Cambrook"
     );
 
-    revealEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.92) {
-        el.classList.add("reveal-ready");
-        observer.observe(el);
-      } else {
-        el.classList.add("is-revealed");
+    mountTabbedCollection(
+      "cambrookSpicesTabs",
+      "cambrookSpicesGrid",
+      data.cambrook.spices,
+      "Cambrook"
+    );
+
+    /* 4. MOUNT VITASTA CATALOG (IF ON VITASTA.HTML) */
+    const vitastaEssentials = document.getElementById("vitastaEssentialsGrid");
+    if (vitastaEssentials) {
+      vitastaEssentials.innerHTML = data.vitasta.essentials
+        .map((item) => createCardHTML(item, "Vitasta"))
+        .join("");
+      bindWeightPills(vitastaEssentials);
+    }
+
+    mountTabbedCollection(
+      "vitastaFormatsTabs",
+      "vitastaFormatsGrid",
+      data.vitasta.multiFormatSpices,
+      "Vitasta"
+    );
+
+    mountTabbedCollection(
+      "vitastaBoxesTabs",
+      "vitastaBoxesGrid",
+      data.vitasta.boxRange50g,
+      "Vitasta"
+    );
+  }
+
+  /* 5. TRADE & CONCIERGE ENQUIRY ROUTER (MAILTO FALLBACK) */
+  document.querySelectorAll(".js-enquiry-form").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const desk = form.dataset.desk || "Neosherine India Trade Desk";
+      const email = form.dataset.email || "enquiries@neosherineindia.com";
+      const lines = [];
+      fd.forEach((val, key) => {
+        if (String(val).trim()) lines.push(`${key}: ${val}`);
+      });
+
+      const subject = encodeURIComponent(`[${desk}] New Enquiry`);
+      const body = encodeURIComponent(lines.join("\n"));
+      const status = form.querySelector(".form-status");
+      if (status) {
+        status.textContent = "Opening your email draft with enquiry details...";
       }
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     });
-
-    window.setTimeout(() => {
-      revealEls.forEach((el) => el.classList.add("is-revealed"));
-    }, 1500);
-  }
-
-  /* 6. Current Year Stamp */
-  const yearNow = String(new Date().getFullYear());
-  document.querySelectorAll("[data-current-year]").forEach((el) => {
-    el.textContent = yearNow;
   });
-
-  /* 7. Subpage Catalog Filter & Modal Support (cambrook.html / vitasta.html) */
-  const filterButtons = document.querySelectorAll("[data-filter]");
-  const catalogCards = document.querySelectorAll("[data-category]");
-
-  if (filterButtons.length && catalogCards.length) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-filter");
-        filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-        catalogCards.forEach((card) => {
-          const match = target === "all" || card.getAttribute("data-category") === target;
-          card.classList.toggle("is-hidden", !match);
-        });
-      });
-    });
-  }
-
-  const modal = document.querySelector("[data-catalog-modal]");
-  if (modal) {
-    const modalTitle = modal.querySelector("[data-modal-title]");
-    const modalDesc = modal.querySelector("[data-modal-desc]");
-    const modalMeta = modal.querySelector("[data-modal-meta]");
-
-    const closeModal = () => {
-      modal.hidden = true;
-      document.body.classList.remove("is-modal-open");
-    };
-
-    document.querySelectorAll("[data-inspect-item]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        if (modalTitle) modalTitle.textContent = trigger.getAttribute("data-title") || "";
-        if (modalDesc) modalDesc.textContent = trigger.getAttribute("data-desc") || "";
-        if (modalMeta) modalMeta.textContent = trigger.getAttribute("data-meta") || "";
-        modal.hidden = false;
-        document.body.classList.add("is-modal-open");
-      });
-    });
-
-    modal.querySelectorAll("[data-modal-close]").forEach((el) => {
-      el.addEventListener("click", closeModal);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !modal.hidden) closeModal();
-    });
-  }
 })();
