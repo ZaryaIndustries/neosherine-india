@@ -4,50 +4,290 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neosherine India Private Limited — House of Cambrook &amp; Vitasta</title>
-  <meta name="description" content="Neosherine India Private Limited — Parent house behind Cambrook Reserve Gourmet and Vitasta Culinary Essentials.">
+  <meta name="description" content="Neosherine India Private Limited — Parent house behind Cambrook and Vitasta.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --white:#fff;--ice:#fcfcfd;--obsidian:#0a0a0a;--ink:#161616;--muted:#5e5e5e;--subtle:#8c8c8c;
+      --gold:#c5a059;--gold-line:rgba(197,160,89,.42);--line:#eaeaea;--line-strong:#d6d6d6;
+      --hdr:92px;--hdr-m:74px;--max:1240px;
+      --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+      --sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+      --led-core:rgba(204,212,222,.68);--led-mid:rgba(220,224,228,.52);
+      --led-edge:rgba(176,185,198,.34);--led-depth:rgba(20,26,36,.14);
+      --neo-logo-mask:none;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--white)}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit}
+    button{font-family:inherit}
+    .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(22px,4.5vw,56px)}
+    .is-hidden{display:none!important}
+
+    /* 1. PRISTINE WHITE HEADER & FROSTED ICE-WHITE BACKLIT LOGO (10s CYCLE) */
+    .neo-header-wrap{position:sticky;top:0;z-index:1000;width:100%;background:var(--white)}
+    .neo-header{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--hdr);padding:0 clamp(18px,4vw,48px);background:var(--white);border-bottom:1px solid var(--line)}
+    .neo-header-left{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+    .neo-header-right{display:flex;align-items:center;justify-content:flex-end;min-width:0}
+    .neo-parent-return{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle);text-decoration:none;white-space:nowrap;transition:color .22s ease}
+    .neo-parent-return:hover{color:var(--obsidian)}
+    .neo-logo-link{display:inline-flex;align-items:center;justify-content:center;justify-self:center;text-align:center;padding:6px 10px;text-decoration:none}
+    .neo-logo-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:0;contain:layout style}
+    .neo-logo-img{position:relative;z-index:2;height:46px;width:auto;max-width:min(370px,56vw);object-fit:contain;user-select:none;-webkit-user-drag:none}
+    .neo-logo-text-fallback{display:none;font-family:var(--serif);font-size:clamp(16px,2.2vw,22px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--obsidian);white-space:nowrap;line-height:1.1}
+    .neo-logo-stage.is-text-fallback .neo-logo-text-fallback{display:inline-block}
+    .neo-logo-stage.is-text-fallback .neo-logo-img{display:none}
+    .neo-logo-stage--illuminated.has-alpha-mask .neo-logo-img{will-change:filter;animation:neoLogoRimLight 10s ease-in-out infinite}
+    .neo-logo-stage--illuminated.has-alpha-mask::before,
+    .neo-logo-stage--illuminated.has-alpha-mask::after{
+      content:"";position:absolute;z-index:1;pointer-events:none;opacity:0;will-change:opacity;
+      -webkit-mask-image:var(--neo-logo-mask);mask-image:var(--neo-logo-mask);
+      -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+      animation:neoBackplateSwitch 10s ease-in-out infinite;
+    }
+    .neo-logo-stage--illuminated.has-alpha-mask::before{inset:-4px;background:linear-gradient(180deg,rgba(222,227,234,.88),rgba(210,215,220,.76) 55%,rgba(190,198,210,.68));-webkit-mask-size:calc(100% - 8px) calc(100% - 8px);mask-size:calc(100% - 8px) calc(100% - 8px);filter:blur(5px)}
+    .neo-logo-stage--illuminated.has-alpha-mask::after{inset:-2px;background:rgba(235,238,242,.92);-webkit-mask-size:calc(100% - 4px) calc(100% - 4px);mask-size:calc(100% - 4px) calc(100% - 4px);filter:blur(2.5px)}
+    .neo-logo-stage--illuminated.is-opaque-fallback .neo-logo-img{mix-blend-mode:multiply}
+    .neo-logo-stage--illuminated.is-text-fallback .neo-logo-text-fallback{animation:neoTextRimLight 10s ease-in-out infinite}
+    @keyframes neoBackplateSwitch{0%,14%{opacity:0}36%,58%{opacity:.94}82%,100%{opacity:0}}
+    @keyframes neoLogoRimLight{
+      0%,14%,82%,100%{filter:drop-shadow(0 0 0 rgba(204,212,222,0)) drop-shadow(0 0 0 rgba(220,224,228,0)) drop-shadow(0 0 0 rgba(20,26,36,0))}
+      36%,58%{filter:drop-shadow(0 0 2px var(--led-core)) drop-shadow(0 0 6px var(--led-mid)) drop-shadow(0 1px 10px var(--led-edge)) drop-shadow(0 1px 2px var(--led-depth))}
+    }
+    @keyframes neoTextRimLight{0%,14%,82%,100%{text-shadow:none}36%,58%{text-shadow:0 0 4px var(--led-core),0 0 11px var(--led-mid),0 1px 2px var(--led-depth)}}
+
+    /* Minimal 2-Line Left Toggle (= -> x) & Curtain Menu */
+    .neo-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;background:transparent;border:0;cursor:pointer}
+    .neo-burger{position:relative;width:22px;height:10px}
+    .neo-burger span{position:absolute;left:0;width:100%;height:1.35px;background:var(--obsidian);transition:transform .32s cubic-bezier(.22,1,.36,1),top .32s ease}
+    .neo-burger span:nth-child(1){top:1px}
+    .neo-burger span:nth-child(2){top:8px}
+    .neo-menu-toggle[aria-expanded="true"] .neo-burger span:nth-child(1){top:4.5px;transform:rotate(45deg)}
+    .neo-menu-toggle[aria-expanded="true"] .neo-burger span:nth-child(2){top:4.5px;transform:rotate(-45deg)}
+    .neo-drawer-backdrop{position:fixed;inset:var(--hdr) 0 0 0;z-index:1;background:rgba(10,10,10,.16);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+    .neo-drawer-backdrop.is-open{opacity:1;visibility:visible}
+    .neo-drawer-clip{position:absolute;top:100%;left:0;right:0;z-index:2;overflow:hidden;pointer-events:none}
+    .neo-drawer{width:100%;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 22px 42px -12px rgba(15,20,28,.08);transform:translateY(-102%);transition:transform .42s cubic-bezier(.22,1,.36,1);pointer-events:auto;will-change:transform}
+    .neo-drawer.is-open{transform:translateY(0)}
+    .neo-drawer-inner{max-width:var(--max);margin:0 auto}
+    .neo-drawer-utility{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,4vw,48px);border-bottom:1px solid var(--line)}
+    .neo-drawer-cta{display:inline-block;padding:13px 26px;background:var(--obsidian);color:var(--white);border:1px solid var(--obsidian);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .25s ease,color .25s ease}
+    .neo-drawer-cta:hover{background:var(--white);color:var(--obsidian)}
+    .neo-drawer-icons{display:flex;align-items:center;gap:22px}
+    .neo-icon-link{display:inline-flex;color:var(--obsidian);opacity:.82;transition:opacity .2s ease}
+    .neo-icon-link:hover{opacity:1}
+    .neo-icon-link svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+    .neo-nav-list{list-style:none;margin:0;padding:0}
+    .neo-nav-item{border-bottom:1px solid var(--line)}
+    .neo-nav-item:last-child{border-bottom:0}
+    .neo-nav-link{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,48px);color:var(--ink);font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);text-decoration:none;transition:color .2s ease,padding-left .25s ease}
+    .neo-nav-link:hover{color:var(--obsidian);padding-left:calc(clamp(20px,4vw,48px) + 6px)}
+    .neo-nav-meta{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle)}
+
+    /* 2. TYPOGRAPHY & CONTROLS */
+    .eyebrow{margin:0 0 14px;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+    .display-title{margin:0 0 22px;font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,66px);line-height:1.08;letter-spacing:-.015em;color:var(--obsidian);text-shadow:0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(15,20,30,.04)}
+    .section-title{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.8vw,44px);line-height:1.14;letter-spacing:-.01em;color:var(--obsidian)}
+    .section-lead{margin:0;max-width:620px;font-size:14.5px;color:var(--muted)}
+    .gold-rule{display:block;width:48px;height:1px;background:var(--gold);margin-bottom:22px}
+    .gold-rule--center{margin-left:auto;margin-right:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 28px;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:var(--white);color:var(--obsidian);border:1px solid var(--obsidian);transition:all .26s ease}
+    .btn:hover{background:var(--obsidian);color:var(--white)}
+    .btn-subtle{border-color:var(--line-strong);color:var(--ink)}
+    .btn-subtle:hover{background:var(--white);color:var(--obsidian);border-color:var(--gold);box-shadow:0 10px 26px -14px rgba(15,23,38,.14)}
+    .band{background:var(--white);padding:clamp(68px,8.5vw,120px) 0;border-bottom:1px solid var(--line)}
+    .band--last{border-bottom:0}
+    .section-head{margin-bottom:clamp(36px,5vw,56px);text-align:center}
+    .section-head .gold-rule,.section-head .section-lead{margin-left:auto;margin-right:auto}
+
+    /* 3. HOMEPAGE — FROSTED OPENING, 50/50 PORTAL, 4-PILLAR CHARTER */
+    .opening{position:relative;background:var(--white);padding:clamp(82px,11vw,148px) 0 clamp(72px,9vw,124px);border-bottom:1px solid var(--line);text-align:center}
+    .opening::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(235,240,246,.42),rgba(255,255,255,0) 72%);pointer-events:none}
+    .opening-inner{position:relative;z-index:2;max-width:780px;margin:0 auto}
+    .opening-sub{margin:0 auto 42px;max-width:580px;font-size:15.5px;line-height:1.8;color:var(--muted)}
+    .opening-actions{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:14px}
+
+    .portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+    .portal-house{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px);background:var(--white);transition:background .35s ease}
+    .portal-house:first-child{border-right:1px solid var(--line)}
+    .portal-house:hover{background:var(--ice)}
+    .portal-emblem{width:100%;height:168px;display:flex;align-items:center;justify-content:center;margin-bottom:32px;padding:20px;background:var(--white);border:1px solid var(--line);box-shadow:0 18px 36px -26px rgba(15,23,40,.14);transition:border-color .3s ease,box-shadow .3s ease}
+    .portal-house:hover .portal-emblem{border-color:var(--gold-line);box-shadow:0 22px 44px -26px rgba(15,23,40,.18)}
+    .portal-emblem img{max-height:124px;max-width:82%;width:auto;object-fit:contain}
+    .portal-emblem-fallback{display:none;font-family:var(--serif);font-size:36px;letter-spacing:.18em;text-transform:uppercase;color:var(--obsidian)}
+    .portal-emblem.is-fallback .portal-emblem-fallback{display:block}
+    .portal-emblem.is-fallback img{display:none}
+    .portal-house h3{margin:0 0 12px;font-family:var(--serif);font-size:36px;font-weight:400;line-height:1.12;color:var(--obsidian)}
+    .portal-house p{margin:0 0 28px;font-size:14.5px;color:var(--muted)}
+    .portal-ledger{width:100%;list-style:none;margin:0 0 36px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px;font-size:13px}
+    .portal-ledger li{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+    .portal-ledger span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);white-space:nowrap}
+    .portal-ledger strong{font-weight:500;color:var(--ink);text-align:right}
+    .portal-action{margin-top:auto}
+
+    .charter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+    .charter-item{padding:38px 28px 38px 0;border-right:1px solid var(--line)}
+    .charter-item:not(:first-child){padding-left:28px}
+    .charter-item:last-child{border-right:0;padding-right:0}
+    .charter-num{display:block;margin-bottom:18px;font-family:var(--serif);font-size:26px;color:var(--gold);line-height:1}
+    .charter-item h3{margin:0 0 12px;font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.24;color:var(--obsidian)}
+    .charter-item p{margin:0;font-size:13.8px;color:var(--muted)}
+
+    /* 4. BRAND FLAGSHIP VIEWS & PRODUCT GALLERY */
+    .brand-hero{background:var(--white);padding:clamp(64px,8vw,112px) 0 clamp(52px,6vw,84px);border-bottom:1px solid var(--line);text-align:center}
+    .brand-hero .section-lead{margin-left:auto;margin-right:auto}
+    .brand-breadcrumb{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+    .brand-breadcrumb:hover{color:var(--obsidian)}
+    .brand-quick-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+    .jump-chip{padding:8px 16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);background:var(--white);color:var(--ink);transition:border-color .22s ease,color .22s ease}
+    .jump-chip:hover{border-color:var(--obsidian);color:var(--obsidian)}
+
+    .spotlight{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,5vw,76px);align-items:center}
+    .spotlight-media{position:relative;aspect-ratio:4/3;background:var(--ice);border:1px solid var(--line);overflow:hidden}
+    .spotlight-media img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover}
+    .spec-table{width:100%;border-collapse:collapse;margin:28px 0 34px;border-top:1px solid var(--line)}
+    .spec-table tr{border-bottom:1px solid var(--line)}
+    .spec-table th{text-align:left;padding:13px 16px 13px 0;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle);width:34%}
+    .spec-table td{padding:13px 0;font-size:14px;color:var(--ink)}
+
+    .tabs-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+    .tab-btn{padding:12px 2px 14px;background:transparent;border:0;border-bottom:1.5px solid transparent;margin-bottom:-1px;color:var(--subtle);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:color .22s ease,border-color .22s ease}
+    .tab-btn:hover{color:var(--obsidian)}
+    .tab-btn.is-active{color:var(--obsidian);border-bottom-color:var(--gold)}
+    .tab-count{opacity:.65;margin-left:5px}
+
+    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+    .product-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+    .product-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);transition:border-color .28s ease,box-shadow .28s ease}
+    .product-card:hover{border-color:var(--gold-line);box-shadow:0 20px 40px -30px rgba(15,23,40,.16)}
+    .product-media{position:relative;aspect-ratio:4/5;background:var(--ice);overflow:hidden;border-bottom:1px solid var(--line)}
+    .product-media img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+    .product-card:hover .product-media img{transform:scale(1.025)}
+    .product-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:linear-gradient(165deg,#fff,#f6f7f9)}
+    .product-placeholder-brand{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+    .product-placeholder-name{font-family:var(--serif);font-size:22px;color:var(--obsidian);line-height:1.2;margin-bottom:12px}
+    .product-placeholder-weight{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--subtle);border-top:1px solid var(--gold-line);padding-top:8px}
+    .product-badge{position:absolute;top:12px;left:12px;z-index:3;padding:5px 10px;background:rgba(255,255,255,.94);color:var(--obsidian);border:1px solid var(--line-strong);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+    .product-body{padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1;background:var(--white)}
+    .product-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+    .product-meta-sep{opacity:.45}
+    .product-name{margin:0 0 8px;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.2;color:var(--obsidian)}
+    .product-desc{margin:0 0 16px;font-size:13.5px;line-height:1.58;color:var(--muted);flex:1}
+    .weight-pills{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+    .weight-pill{padding:5px 10px;border:1px solid var(--line-strong);background:var(--white);font-size:10.5px;letter-spacing:.08em;color:var(--ink);cursor:pointer;transition:all .2s ease}
+    .weight-pill.is-selected,.weight-pill:hover{border-color:var(--obsidian);background:var(--obsidian);color:var(--white)}
+    .format-note{width:100%;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
+
+    /* 5. MINIMALIST BOTTOM NAVIGATION & FOOTER (INSPIRED BY ZARYA LAYOUT) */
+    .neo-footer{background:var(--white);color:var(--ink);border-top:1px solid var(--line);padding:clamp(60px,8vw,96px) 0 clamp(44px,6vw,64px)}
+    .footer-shell{max-width:720px;margin:0 auto}
+    .footer-masthead{text-align:center;margin-bottom:44px}
+    .footer-logo-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none}
+    .footer-logo-img{height:36px;width:auto;max-width:min(280px,68vw);object-fit:contain;mix-blend-mode:multiply}
+    .footer-brand-name{display:none;margin:0;font-family:var(--serif);font-size:clamp(20px,2.4vw,25px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--obsidian)}
+    .footer-logo-wrap.is-fallback .footer-brand-name{display:block}
+    .footer-logo-wrap.is-fallback .footer-logo-img{display:none}
+    .footer-nav-rows{display:grid;gap:18px;margin-bottom:48px}
+    .footer-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px}
+    .footer-row li:nth-child(1){text-align:left}
+    .footer-row li:nth-child(2){text-align:center}
+    .footer-row li:nth-child(3){text-align:right}
+    .footer-row--primary a{font-size:clamp(14px,1.8vw,15.5px);color:var(--obsidian);text-decoration:none;transition:color .2s ease}
+    .footer-row--primary a:hover{color:var(--gold)}
+    .footer-row--secondary a,.footer-row--secondary button{background:transparent;border:0;padding:0;font-size:clamp(12.5px,1.6vw,13.5px);color:var(--subtle);text-decoration:none;cursor:pointer;transition:color .2s ease}
+    .footer-row--secondary a:hover,.footer-row--secondary button:hover{color:var(--obsidian)}
+    .footer-privacy-panel{display:none;margin:-20px 0 32px;padding:18px 20px;border:1px solid var(--line);background:var(--ice);font-size:12.5px;line-height:1.65;color:var(--muted)}
+    .footer-privacy-panel.is-open{display:block}
+    .footer-letters{margin-bottom:42px}
+    .footer-letters-label{margin:0 0 12px;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+    .footer-letters-copy{margin:0 0 26px;font-size:14.5px;line-height:1.68;color:var(--muted);max-width:560px}
+    .footer-subscribe-form{display:grid;gap:14px}
+    .footer-email-input{width:100%;height:52px;padding:0 18px;background:var(--white);border:1px solid #dcdcdc;border-radius:2px;color:var(--obsidian);font-family:var(--sans);font-size:14px;transition:border-color .22s ease}
+    .footer-email-input::placeholder{color:#8f8f8f}
+    .footer-email-input:focus{outline:none;border-color:var(--obsidian)}
+    .footer-subscribe-btn{width:100%;height:52px;background:var(--white);border:1px solid var(--gold);border-radius:2px;color:var(--obsidian);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:all .25s ease}
+    .footer-subscribe-btn:hover{background:var(--obsidian);border-color:var(--obsidian);color:var(--white)}
+    .footer-consent{display:flex;align-items:flex-start;gap:12px;margin-top:6px;font-size:12.5px;line-height:1.55;color:var(--muted);cursor:pointer}
+    .footer-consent input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;border:1px solid #cfcfcf;border-radius:3px;background:var(--white);cursor:pointer;position:relative;transition:all .18s ease}
+    .footer-consent input[type="checkbox"]:checked{background:var(--obsidian);border-color:var(--obsidian)}
+    .footer-consent input[type="checkbox"]:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid var(--white);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+    .footer-inline-link{background:transparent;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .footer-form-note{margin:4px 0 0;font-size:12px;letter-spacing:.06em;color:var(--gold);min-height:18px}
+    .footer-divider{border:0;border-top:1px solid var(--line);margin:0 0 28px}
+    .footer-accordion{border:1px solid #dcdcdc;border-radius:2px;background:var(--white);margin-bottom:36px;transition:border-color .22s ease}
+    .footer-accordion.is-open{border-color:var(--gold-line)}
+    .footer-accordion-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:transparent;border:0;color:var(--ink);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+    .footer-accordion-plus{font-size:18px;font-weight:300;line-height:1;color:var(--obsidian);transition:transform .25s ease}
+    .footer-accordion.is-open .footer-accordion-plus{transform:rotate(45deg)}
+    .footer-accordion-panel{display:none;padding:0 20px 20px;border-top:1px solid var(--line)}
+    .footer-accordion.is-open .footer-accordion-panel{display:block}
+    .footer-contact-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;font-size:13.5px}
+    .footer-contact-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+    .footer-contact-list li:last-child{padding-bottom:0;border-bottom:0}
+    .footer-contact-label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle)}
+    .footer-contact-list a{color:var(--obsidian);text-decoration:none;border-bottom:1px solid var(--gold-line)}
+    .footer-contact-list a:hover{border-color:var(--obsidian)}
+    .footer-colophon{display:grid;gap:12px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--subtle);line-height:1.7}
+    .footer-colophon p{margin:0}
+
+    /* 6. RESPONSIVE & REDUCED MOTION */
+    @media(max-width:1024px){
+      .charter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .charter-item{padding:30px 20px;border-bottom:1px solid var(--line)}
+      .charter-item:nth-child(2n){border-right:0}
+      .product-grid--4{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:768px){
+      .neo-header{height:var(--hdr-m);padding:0 16px}
+      .neo-drawer-backdrop{inset:var(--hdr-m) 0 0 0}
+      .neo-logo-img{height:34px;max-width:54vw}
+      .neo-parent-return{font-size:9.5px;letter-spacing:.12em}
+      .portal-grid,.spotlight{grid-template-columns:1fr}
+      .spotlight>div:last-child{text-align:center}
+      .spotlight>div:last-child .gold-rule,.spotlight>div:last-child .section-lead{margin-left:auto;margin-right:auto}
+      .portal-house:first-child{border-right:0;border-bottom:1px solid var(--line)}
+      .charter-grid{grid-template-columns:1fr}
+      .charter-item{border-right:0;padding:26px 0}
+      .charter-item:not(:first-child){padding-left:0}
+      .product-grid,.product-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .product-body{padding:14px}
+      .product-name{font-size:18px}
+    }
+    @media(max-width:480px){
+      .product-grid,.product-grid--4{grid-template-columns:1fr}
+      .footer-row{gap:8px}
+      .footer-row--primary a{font-size:13.5px}
+      .footer-row--secondary a,.footer-row--secondary button{font-size:12px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .neo-logo-stage--illuminated::before,.neo-logo-stage--illuminated::after,.neo-logo-stage--illuminated .neo-logo-img,.neo-logo-stage--illuminated .neo-logo-text-fallback{animation:none!important}
+      .neo-logo-stage--illuminated::before,.neo-logo-stage--illuminated::after{opacity:0}
+      .neo-drawer,.neo-drawer-backdrop,.neo-burger span{transition-duration:.01ms!important}
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ILLUMINATED STOREFRONT HEADER & CURTAIN MENU -->
+  <!-- HEADER & CURTAIN DROPDOWN MENU -->
   <div class="neo-header-wrap">
     <header class="neo-header" role="banner">
       <div class="neo-header-left">
-        <a href="#enquiries" class="neo-utility-pill" aria-label="Neosherine India">
-          <span>India</span>
-          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
-            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-        </a>
+        <button type="button" id="neoMenuToggle" class="neo-menu-toggle" aria-expanded="false" aria-controls="neoNavDrawer" aria-label="Open navigation menu">
+          <span class="neo-burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
-
-      <a href="index.html" class="neo-logo-link" aria-label="Neosherine India Private Limited — Home">
-        <span class="neo-logo-stage neo-logo-stage--illuminated">
-          <img
-            src="assets/neosherine-logo-transparent.png"
-            alt="Neosherine India Private Limited"
-            class="neo-logo-img"
-            decoding="async"
-          >
+      <a href="#home" id="headerLogoLink" class="neo-logo-link" aria-label="Neosherine India Private Limited — Home">
+        <span class="neo-logo-stage neo-logo-stage--illuminated" id="neoLogoStage">
+          <img id="headerLogoImg" src="assets/neosherine-logo-transparent.png" alt="Neosherine India Private Limited" class="neo-logo-img" decoding="async">
+          <span id="headerLogoFallback" class="neo-logo-text-fallback">NEOSHERINE INDIA</span>
         </span>
       </a>
-
       <div class="neo-header-right">
-        <button
-          type="button"
-          id="neoMenuToggle"
-          class="neo-menu-toggle"
-          aria-expanded="false"
-          aria-controls="neoNavDrawer"
-          aria-label="Open navigation menu"
-        >
-          <span class="neo-burger" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-        </button>
+        <a href="#home" id="headerParentLink" class="neo-parent-return is-hidden" aria-label="Return to Neosherine India">&larr; Neosherine</a>
       </div>
     </header>
 
@@ -55,253 +295,705 @@
       <nav id="neoNavDrawer" class="neo-drawer" aria-label="Primary Navigation" aria-hidden="true">
         <div class="neo-drawer-inner">
           <div class="neo-drawer-utility">
-            <a href="#houses" class="neo-drawer-cta">Our Houses</a>
+            <a href="#houses" id="drawerCtaBtn" class="neo-drawer-cta">Our Houses</a>
             <div class="neo-drawer-icons">
-              <a href="cambrook.html" class="neo-icon-link" aria-label="Cambrook">
-                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20L16.2 16.2"/></svg>
+              <a href="#home" class="neo-icon-link" aria-label="Neosherine India Home">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
               </a>
-              <a href="#enquiries" class="neo-icon-link" aria-label="Trade Enquiries">
-                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7L12 13L21 7"/></svg>
-              </a>
-              <a href="vitasta.html" class="neo-icon-link" aria-label="Vitasta">
-                <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <a href="mailto:enquiries@neosherineindia.com" class="neo-icon-link" aria-label="Email Neosherine India">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
               </a>
             </div>
           </div>
-
-          <ul class="neo-nav-list">
-            <li class="neo-nav-item"><a href="#about" class="neo-nav-link"><span>About Neosherine</span></a></li>
-            <li class="neo-nav-item"><a href="cambrook.html" class="neo-nav-link"><span>Cambrook</span><span class="neo-nav-meta">Reserve Gourmet · 93 SKUs</span></a></li>
-            <li class="neo-nav-item"><a href="vitasta.html" class="neo-nav-link"><span>Vitasta</span><span class="neo-nav-meta">Culinary Authority · 53 SKUs</span></a></li>
-            <li class="neo-nav-item"><a href="#charter" class="neo-nav-link"><span>The House Charter</span></a></li>
-            <li class="neo-nav-item"><a href="#enquiries" class="neo-nav-link"><span>Trade &amp; Enquiries</span></a></li>
-          </ul>
+          <ul class="neo-nav-list" id="drawerNavList"></ul>
         </div>
       </nav>
     </div>
     <div id="neoDrawerBackdrop" class="neo-drawer-backdrop" aria-hidden="true"></div>
   </div>
 
-  <!-- EDITORIAL HERO BANNER (VIDEO-READY DROP-IN SLOT) -->
-  <section class="hero" id="about">
-    <!-- Future Hero Video Slot: Drop <video autoplay muted loop playsinline> here when ready -->
-    <div class="container">
-      <div class="hero-inner">
-        <span class="gold-rule"></span>
-        <p class="eyebrow">Neosherine India Private Limited</p>
-        <h1 class="hero-title">Two Distinct Houses. One Uncompromising Standard.</h1>
-        <p class="hero-sub">
-          Neosherine India builds and stewards food brands defined by origin discipline, engineered preservation, and verifiable purity—spanning reserve Kashmiri saffron and luxury seasonings under Cambrook to complete daily culinary staples under Vitasta.
-        </p>
-        <div class="hero-actions">
-          <a href="cambrook.html" class="btn btn-gold">Enter Cambrook</a>
-          <a href="vitasta.html" class="btn btn-outline-light">Enter Vitasta</a>
-        </div>
-
-        <div class="hero-metrics">
-          <div class="hero-metric">
-            <strong>02</strong>
-            <span>Sovereign Houses</span>
-          </div>
-          <div class="hero-metric">
-            <strong>146</strong>
-            <span>Curated Food SKUs</span>
-          </div>
-          <div class="hero-metric">
-            <strong>1g–10kg</strong>
-            <span>Retail to Trade Formats</span>
+  <!-- VIEW 1: NEOSHERINE INDIA (#home) -->
+  <main id="view-home" class="site-view">
+    <section class="opening" id="about">
+      <div class="container">
+        <div class="opening-inner">
+          <span class="gold-rule gold-rule--center"></span>
+          <p class="eyebrow">Neosherine India Private Limited</p>
+          <h1 class="display-title">Stewards of Origin, Purity &amp; Culinary Craft.</h1>
+          <p class="opening-sub">An Indian parent house dedicated to disciplined sourcing, raw unhurried quality, and quiet architectural presentation across two sovereign food houses: Cambrook and Vitasta.</p>
+          <div class="opening-actions">
+            <a href="#cambrook" class="btn">Enter Cambrook</a>
+            <a href="#vitasta" class="btn btn-subtle">Enter Vitasta</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EQUAL 50/50 DUAL HOUSES SHOWCASE -->
-  <section class="band" id="houses">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Our Portfolio</p>
-        <h2 class="section-title">Sovereign Brands Under One Roof</h2>
-        <p class="section-lead">
-          Each house operates with its own visual language, packaging architecture, and culinary purpose—united by Neosherine India's internal sourcing and quality charter.
-        </p>
-      </div>
+    <section class="band" id="houses">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Two Houses</p>
+          <h2 class="section-title">Independent Identities. One Standard.</h2>
+          <p class="section-lead">Select a house below to enter its dedicated catalog and pack-weight specifications.</p>
+        </div>
 
-      <div class="houses-grid">
-        <!-- HOUSE I: CAMBROOK -->
-        <article class="house-card house-card--dark">
-          <div class="house-card-media">
-            <img src="assets/cambrook_logo.jpeg" alt="Cambrook Logo">
-          </div>
-          <div class="house-card-body">
-            <p class="eyebrow">House I · Luxury Gourmet</p>
+        <div class="portal-grid">
+          <article class="portal-house">
+            <div class="portal-emblem">
+              <img src="assets/cambrook_logo.jpeg" data-fallbacks="assets/cambrook_logo.jpeg|assets/cambrook-logo.png|assets/cambrook.png|cambrook_logo.jpeg|cambrook.png|images/cambrook_logo.jpeg" alt="Cambrook" class="js-smart-img">
+              <span class="portal-emblem-fallback">CAMBROOK</span>
+            </div>
+            <p class="eyebrow">House I &middot; Reserve Gourmet</p>
             <h3>Cambrook</h3>
-            <p>
-              Our reserve culinary house dedicated to single-origin Kashmir saffron, raw monofloral honeys, luxury 200g confectionery &amp; mukhwas, and 68 curated 50g spices and international seasonings.
-            </p>
-            <ul class="house-specs">
-              <li><span>Flagship Reserve</span><strong>Kashmir Saffron (1 g) &amp; Raw Honeys</strong></li>
-              <li><span>Confectionery</span><strong>21 Luxury Candies, Jellies &amp; Saunf (200 g)</strong></li>
-              <li><span>Spice Atelier</span><strong>68 Indian &amp; World Seasonings (50 g)</strong></li>
+            <p>Single-origin Kashmir saffron, raw unprocessed monofloral honeys, luxury packaged confectionery &amp; mouth fresheners, and a curated atelier of 50 g Indian and international seasonings.</p>
+            <ul class="portal-ledger">
+              <li><span>Reserve Icons</span><strong>Kashmir Saffron (1 g) &amp; Raw Honey</strong></li>
+              <li><span>Confectionery</span><strong>21 Candies, Jellies &amp; Saunf (200 g)</strong></li>
+              <li><span>Spice Atelier</span><strong>68 Spices &amp; World Seasonings (50 g)</strong></li>
             </ul>
-            <div class="house-card-footer">
-              <a href="cambrook.html" class="btn btn-gold">Explore Cambrook Collection</a>
-            </div>
-          </div>
-        </article>
+            <div class="portal-action"><a href="#cambrook" class="btn">Explore Cambrook</a></div>
+          </article>
 
-        <!-- HOUSE II: VITASTA -->
-        <article class="house-card">
-          <div class="house-card-media">
-            <img src="assets/vitasta_logo.jpeg" alt="Vitasta Logo">
-          </div>
-          <div class="house-card-body">
-            <p class="eyebrow">House II · Culinary Authority</p>
+          <article class="portal-house">
+            <div class="portal-emblem">
+              <img src="assets/vitasta_logo.jpeg" data-fallbacks="assets/vitasta_logo.jpeg|assets/vitasta-logo.png|assets/vitasta.png|vitasta_logo.jpeg|vitasta.png|images/vitasta_logo.jpeg" alt="Vitasta" class="js-smart-img">
+              <span class="portal-emblem-fallback">VITASTA</span>
+            </div>
+            <p class="eyebrow">House II &middot; A Step Towards Purity</p>
             <h3>Vitasta</h3>
-            <p>
-              A step towards purity for modern kitchens and commercial partners—offering milled everyday staples and multi-format spices across 50g boxes, 500g packets, jars, container packs, and 5kg bulk.
-            </p>
-            <ul class="house-specs">
-              <li><span>Daily Staples</span><strong>Atta (up to 10 kg), Besan, Poha, Rawa &amp; Sooji</strong></li>
-              <li><span>Format Mastery</span><strong>50 g Boxes, 500 g Packs, Jars &amp; 5 kg Bulk</strong></li>
-              <li><span>Signature Boxes</span><strong>32 Everyday &amp; Regional Masalas (50 g)</strong></li>
+            <p>Precision-milled everyday grains and multi-format culinary spices built for discerning kitchens and dependable distribution—spanning 50 g signature boxes through 5 kg and 10 kg trade packs.</p>
+            <ul class="portal-ledger">
+              <li><span>Daily Staples</span><strong>Atta (500 g – 10 kg), Besan, Poha, Rawa, Sooji</strong></li>
+              <li><span>Multi-Format</span><strong>500 g Packs, Jars, Value Containers &amp; 5 kg Bulk</strong></li>
+              <li><span>Box Collection</span><strong>32 Everyday &amp; Regional Masalas (50 g)</strong></li>
             </ul>
-            <div class="house-card-footer">
-              <a href="vitasta.html" class="btn btn-dark">Explore Vitasta Range</a>
+            <div class="portal-action"><a href="#vitasta" class="btn">Explore Vitasta</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--last" id="charter">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">House Charter</p>
+          <h2 class="section-title">Four Principles of Stewardship</h2>
+          <p class="section-lead">The operational discipline governing every harvest selection, packaging format, and commercial relationship under Neosherine India.</p>
+        </div>
+        <div class="charter-grid">
+          <article class="charter-item"><span class="charter-num">01</span><h3>Provenance Without Shortcuts</h3><p>Every ingredient is selected for verifiable origin, clean grading, and natural aromatic integrity—never cosmetic colourants or artificial fillers.</p></article>
+          <article class="charter-item"><span class="charter-num">02</span><h3>One Bar Across Both Houses</h3><p>Whether reserved for gifting under Cambrook or milled for daily meals under Vitasta, every SKU meets the exact same internal purity standard.</p></article>
+          <article class="charter-item"><span class="charter-num">03</span><h3>Engineered Preservation</h3><p>From 1 g airtight saffron glass to 5 kg and 10 kg trade formats, packaging is engineered first to protect volatile aroma and shelf freshness.</p></article>
+          <article class="charter-item"><span class="charter-num">04</span><h3>Enduring Trade Discipline</h3><p>Exact net weights, batch consistency, and direct, transparent correspondence across boutique stockists, hospitality kitchens, and regional distributors.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: CAMBROOK (#cambrook · 93 SKUs) -->
+  <main id="view-cambrook" class="site-view is-hidden">
+    <section class="brand-hero">
+      <div class="container">
+        <a href="#home" class="brand-breadcrumb">&larr; Neosherine India Private Limited</a>
+        <span class="gold-rule gold-rule--center"></span>
+        <h1 class="display-title">Cambrook</h1>
+        <p class="section-lead">Reserve Kashmiri saffron, raw unprocessed monofloral honeys, luxury packaged confectionery &amp; mouth fresheners, and 68 curated Indian and world seasonings.</p>
+        <div class="brand-quick-jump">
+          <a href="#cb-saffron" class="jump-chip">Kashmir Saffron · 1 g</a>
+          <a href="#cb-honey" class="jump-chip">Raw Honey · 125g–500g</a>
+          <a href="#cb-confectionery" class="jump-chip">Confectionery &amp; Saunf · 200 g</a>
+          <a href="#cb-spices" class="jump-chip">Spices &amp; Seasonings · 50 g</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cb-saffron">
+      <div class="container">
+        <div class="spotlight">
+          <div class="spotlight-media">
+            <div class="product-placeholder" aria-hidden="true">
+              <span class="product-placeholder-brand">Cambrook Reserve</span>
+              <span class="product-placeholder-name">Kashmir Saffron</span>
+              <span class="product-placeholder-weight">1 g Glass Vessel</span>
             </div>
+            <img src="assets/products/cambrook/kashmir-saffron.jpg" data-fallbacks="assets/products/cambrook/kashmir-saffron.jpg|assets/products/cambrook/kashmir-saffron.png|assets/cambrook_saffron_honey.png|cambrook_saffron_honey.png" alt="Cambrook Kashmir Saffron 1 g" class="js-smart-img">
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- REBUILT 4-PILLAR HOUSE CHARTER -->
-  <section class="band band--alt" id="charter">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Institutional Discipline</p>
-        <h2 class="section-title">The House Charter</h2>
-        <p class="section-lead">
-          Four non-negotiable standards governing every harvest, pack weight, and commercial commitment across Neosherine India.
-        </p>
-      </div>
-
-      <div class="charter-grid">
-        <article class="charter-item">
-          <span class="charter-num">01</span>
-          <h3>Provenance Without Shortcuts</h3>
-          <p>Ingredients are selected for verifiable origin, clean grading, and natural aromatic potency rather than cosmetic processing or artificial fillers.</p>
-        </article>
-        <article class="charter-item">
-          <span class="charter-num">02</span>
-          <h3>One Standard, Two Houses</h3>
-          <p>Whether packaged for reserve gifting under Cambrook or daily cooking under Vitasta, every SKU passes the exact same internal purity benchmark.</p>
-        </article>
-        <article class="charter-item">
-          <span class="charter-num">03</span>
-          <h3>Engineered Preservation</h3>
-          <p>From airtight glass spice jars to heavy-duty 5kg and 10kg packs, every format is chosen first to lock aroma, freshness, and shelf integrity.</p>
-        </article>
-        <article class="charter-item">
-          <span class="charter-num">04</span>
-          <h3>Built for Long-Term Trade</h3>
-          <p>Transparent net weights, dependable batch consistency, and structured commercial pathways across retail, HoReCa, gifting, and regional distribution.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SPLIT COMMERCIAL DESKS -->
-  <section class="band band--dark" id="enquiries">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Commercial Pathways</p>
-        <h2 class="section-title">Direct Trade &amp; Concierge Desks</h2>
-        <p class="section-lead">
-          Select the commercial channel aligned with your requirement so your request routes straight to the right team.
-        </p>
-      </div>
-
-      <div class="desk-grid">
-        <!-- DESK 1: CAMBROOK -->
-        <div class="desk-card">
-          <p class="eyebrow">Cambrook Desk</p>
-          <h3>Gifting, HoReCa &amp; Export</h3>
-          <p>For bespoke corporate hampers, luxury hospitality supply, specialty gourmet stockists, and export enquiries.</p>
-          <form class="enquiry-form js-enquiry-form" data-desk="Cambrook Concierge &amp; HoReCa" data-email="enquiries@neosherineindia.com">
-            <input type="text" name="Name" placeholder="Full Name" required>
-            <input type="text" name="Company" placeholder="Company / Hotel / Boutique">
-            <select name="Interest" required>
-              <option value="">Select Enquiry Type</option>
-              <option>Corporate &amp; Bespoke Gifting</option>
-              <option>HoReCa / Chef Supply</option>
-              <option>Specialty Retail Stockist</option>
-              <option>International Export</option>
-            </select>
-            <textarea name="Message" rows="3" placeholder="Products of interest, approximate quantities, and city"></textarea>
-            <button type="submit" class="btn btn-gold">Submit Cambrook Enquiry</button>
-            <p class="form-status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <!-- DESK 2: VITASTA -->
-        <div class="desk-card">
-          <p class="eyebrow">Vitasta Trade Desk</p>
-          <h3>Distribution, Retail &amp; Bulk</h3>
-          <p>For Super Stockists, regional distributors, retail chains, and 5kg / 10kg commercial bulk supply partnerships.</p>
-          <form class="enquiry-form js-enquiry-form" data-desk="Vitasta Distribution &amp; Trade" data-email="enquiries@neosherineindia.com">
-            <input type="text" name="Name" placeholder="Full Name" required>
-            <input type="text" name="Company" placeholder="Firm / Distribution House" required>
-            <select name="Partnership Tier" required>
-              <option value="">Select Partnership Type</option>
-              <option>Super Stockist</option>
-              <option>Regional Distributor</option>
-              <option>Retail / Modern Trade</option>
-              <option>5 kg / 10 kg Bulk Institutional Supply</option>
-            </select>
-            <textarea name="Message" rows="3" placeholder="Territory covered, product categories, and contact number"></textarea>
-            <button type="submit" class="btn btn-outline-light">Submit Vitasta Trade Enquiry</button>
-            <p class="form-status" aria-live="polite"></p>
-          </form>
+          <div>
+            <span class="gold-rule"></span>
+            <p class="eyebrow">01 &middot; Reserve Icon</p>
+            <h2 class="section-title">Kashmir Saffron</h2>
+            <p class="section-lead">Hand-selected crimson stigmas curated for pure aromatic infusion across festive rice, milk sweets, and traditional kahwa.</p>
+            <table class="spec-table">
+              <tr><th>Origin</th><td>Kashmir, India</td></tr>
+              <tr><th>Net Weight</th><td>1 g Airtight Glass Vessel</td></tr>
+              <tr><th>Profile</th><td>Deep crimson threads, honeyed floral nose, vivid golden bloom</td></tr>
+              <tr><th>Infusion</th><td>Steep 6–8 strands in warm milk or water for 15 minutes prior to use</td></tr>
+            </table>
+            <a href="mailto:enquiries@neosherineindia.com?subject=Cambrook%20%E2%80%94%20Kashmir%20Saffron%20Enquiry" class="btn">Enquire via Email</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ANCHORED 3-COLUMN INSTITUTIONAL FOOTER -->
-  <footer class="neo-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-brand-name">NEOSHERINE INDIA PRIVATE LIMITED</p>
-          <p class="footer-copy">
-            Parent house curating Indian gourmet origins and everyday pantry standards across Cambrook and Vitasta.
-          </p>
+    <section class="band" id="cb-honey">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">02 &middot; Single-Flora Apiary</p>
+          <h2 class="section-title">Raw Unprocessed Honey</h2>
+          <p class="section-lead">Three monofloral harvests bottled across 125 g, 250 g, and 500 g formats. Select a weight on any jar to preview the pack specification.</p>
         </div>
-        <div class="footer-col">
-          <h4>Our Houses</h4>
-          <ul>
-            <li><a href="cambrook.html">Cambrook — Reserve Gourmet</a></li>
-            <li><a href="vitasta.html">Vitasta — Culinary Authority</a></li>
-            <li><a href="#charter">The House Charter</a></li>
+        <div class="product-grid" id="cambrookHoneyGrid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="cb-confectionery">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">03 &middot; Confectionery &amp; Mukhwas &middot; 200 g</p>
+          <h2 class="section-title">Luxury Packaged Candies &amp; Mouth Fresheners</h2>
+          <p class="section-lead">21 fruit candies, jellies, fruit shots, and royal saunf blends presented in uniform 200 g packaging.</p>
+        </div>
+        <div class="tabs-bar" id="cambrookConfectioneryTabs" role="tablist" aria-label="Confectionery Categories"></div>
+        <div class="product-grid product-grid--4" id="cambrookConfectioneryGrid"></div>
+      </div>
+    </section>
+
+    <section class="band band--last" id="cb-spices">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">04 &middot; The Spice Atelier &middot; 50 g</p>
+          <h2 class="section-title">Premium Packaged Spices &amp; Seasonings</h2>
+          <p class="section-lead">68 whole spices, traditional Indian masalas, tandoor blends, Indo-Chinese wok mixes, international herbs, and savoury seasonings—each sealed in 50 g jars.</p>
+        </div>
+        <div class="tabs-bar" id="cambrookSpicesTabs" role="tablist" aria-label="Spice Categories"></div>
+        <div class="product-grid product-grid--4" id="cambrookSpicesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 3: VITASTA (#vitasta · 53 SKUs) -->
+  <main id="view-vitasta" class="site-view is-hidden">
+    <section class="brand-hero">
+      <div class="container">
+        <a href="#home" class="brand-breadcrumb">&larr; Neosherine India Private Limited</a>
+        <span class="gold-rule gold-rule--center"></span>
+        <h1 class="display-title">Vitasta</h1>
+        <p class="eyebrow">A Step Towards Purity</p>
+        <p class="section-lead">Precision-milled everyday staples and multi-format spices engineered for clean home cooking, consistent shelf presence, and dependable commercial supply.</p>
+        <div class="brand-quick-jump">
+          <a href="#vt-essentials" class="jump-chip">Everyday Essentials · 7</a>
+          <a href="#vt-formats" class="jump-chip">Packets, Jars &amp; 5 kg Bulk · 14</a>
+          <a href="#vt-boxes" class="jump-chip">50 g Box Range · 32</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="vt-essentials">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">01 &middot; Everyday Essentials</p>
+          <h2 class="section-title">Daily Grains &amp; Flours</h2>
+          <p class="section-lead">Cleanly milled pantry staples in 500 g formats, alongside Vitasta Atta across 500 g, 5 kg, and 10 kg packs.</p>
+        </div>
+        <div class="product-grid product-grid--4" id="vitastaEssentialsGrid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="vt-formats">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">02 &middot; Multi-Format Architecture</p>
+          <h2 class="section-title">Packets, Jars, Value Containers &amp; 5 kg Bulk</h2>
+          <p class="section-lead">Select a packaging format below to view Vitasta's core spices across Classic 500 g Packets, 500 g Jars, 500 g Packs with a Free Reusable Container, and 5 kg Classic Bulk.</p>
+        </div>
+        <div class="tabs-bar" id="vitastaFormatsTabs" role="tablist" aria-label="Vitasta Spice Formats"></div>
+        <div class="product-grid" id="vitastaFormatsGrid"></div>
+      </div>
+    </section>
+
+    <section class="band band--last" id="vt-boxes">
+      <div class="container">
+        <div class="section-head">
+          <span class="gold-rule"></span>
+          <p class="eyebrow">03 &middot; Signature 50 g Box Range</p>
+          <h2 class="section-title">32 Culinary Masalas &amp; Pure Powders</h2>
+          <p class="section-lead">Uniform 50 g carton boxes crafted for fresh turnover across essential powders, everyday regional vegetarian masalas, and non-veg &amp; grill blends.</p>
+        </div>
+        <div class="tabs-bar" id="vitastaBoxesTabs" role="tablist" aria-label="50g Box Categories"></div>
+        <div class="product-grid product-grid--4" id="vitastaBoxesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMALIST EDITORIAL BOTTOM NAVIGATION & FOOTER -->
+  <footer class="neo-footer" id="contact">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-masthead">
+          <a href="#home" class="footer-logo-wrap" aria-label="Neosherine India Home">
+            <img src="assets/neosherine-logo-transparent.png" data-fallbacks="assets/neosherine-logo-transparent.png|assets/neosherine_logo.png|neosherine-logo-transparent.png|neosherine_logo.png|assets/logo.png|logo.png" alt="Neosherine India Private Limited" class="footer-logo-img js-smart-img" decoding="async">
+            <span class="footer-brand-name">Neosherine India</span>
+          </a>
+        </div>
+
+        <nav class="footer-nav-rows" aria-label="Bottom Navigation">
+          <ul class="footer-row footer-row--primary">
+            <li><a href="#cambrook">Cambrook</a></li>
+            <li><a href="#vitasta">Vitasta</a></li>
+            <li><a href="#home">The House</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Commercial</h4>
-          <ul>
-            <li><a href="#enquiries">Corporate Gifting &amp; HoReCa</a></li>
-            <li><a href="#enquiries">Distribution &amp; Bulk Trade</a></li>
-            <li><a href="mailto:enquiries@neosherineindia.com">enquiries@neosherineindia.com</a></li>
+          <ul class="footer-row footer-row--secondary">
+            <li><a href="#charter">House Charter</a></li>
+            <li><button type="button" id="footerPrivacyTrigger" aria-expanded="false" aria-controls="footerPrivacyPanel">Privacy Notice</button></li>
+            <li><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to Top</a></li>
           </ul>
+        </nav>
+
+        <div id="footerPrivacyPanel" class="footer-privacy-panel" aria-hidden="true">
+          Neosherine India Private Limited uses correspondence addresses solely to share occasional house announcements or respond to direct enquiries. We do not sell, rent, or share subscriber information with third parties, and you may opt out at any time by writing to enquiries@neosherineindia.com.
         </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Neosherine India Private Limited. All rights reserved.</span>
-        <span>India</span>
+
+        <section class="footer-letters" aria-label="Letters from the House">
+          <p class="footer-letters-label">Letters from the House</p>
+          <p class="footer-letters-copy">Occasional news of harvests, releases, and the house. No offers or promotions are promised.</p>
+          <form class="footer-subscribe-form" id="footerSubscribeForm" novalidate>
+            <input type="email" id="footerEmailInput" class="footer-email-input" placeholder="Email address" autocomplete="email" required>
+            <button type="submit" class="footer-subscribe-btn">Subscribe</button>
+            <label class="footer-consent">
+              <input type="checkbox" id="footerConsentCheck" required>
+              <span>I agree to receive emails from NEOSHERINE INDIA and have read the <button type="button" class="footer-inline-link js-open-privacy">privacy notice</button>. I can unsubscribe at any time.</span>
+            </label>
+            <p class="footer-form-note" id="footerFormNote" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <hr class="footer-divider">
+
+        <div class="footer-accordion" id="footerContactAccordion">
+          <button type="button" class="footer-accordion-btn" id="footerContactToggle" aria-expanded="false" aria-controls="footerContactPanel">
+            <span>Contact Us</span>
+            <span class="footer-accordion-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="footer-accordion-panel" id="footerContactPanel" aria-hidden="true">
+            <ul class="footer-contact-list">
+              <li><span class="footer-contact-label">General Enquiries</span><a href="mailto:enquiries@neosherineindia.com">enquiries@neosherineindia.com</a></li>
+              <li><span class="footer-contact-label">Cambrook</span><a href="mailto:enquiries@neosherineindia.com?subject=Cambrook%20Enquiry">Cambrook Correspondence</a></li>
+              <li><span class="footer-contact-label">Vitasta</span><a href="mailto:enquiries@neosherineindia.com?subject=Vitasta%20Enquiry">Vitasta Correspondence</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-colophon">
+          <p>&copy; 2026 Neosherine India Private Limited. All rights reserved.</p>
+          <p>House of Cambrook &amp; Vitasta</p>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="js/app.js" defer></script>
+  <script>
+    (() => {
+      const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const mapItems = (dir, list, suffix = "") => list.map(([name, desc, weights]) => ({
+        name, desc, weights,
+        img: `assets/products/${dir}/${slug(name)}${suffix}.jpg`
+      }));
+
+      /* 1. COMPLETE MASTER CATALOG — CAMBROOK (93 SKUs) & VITASTA (53 SKUs) */
+      const CATALOG = {
+        cambrook: {
+          honey: mapItems("cambrook", [
+            ["Sidr Honey", "Raw, unprocessed monofloral honey with deep amber body, caramel richness, and a lingering natural finish.", ["125 g", "250 g", "500 g"]],
+            ["Acacia Honey", "Delicate, clear Kashmiri blossom honey with gentle floral sweetness that pairs cleanly with tea and cheese.", ["125 g", "250 g", "500 g"]],
+            ["Mustard Honey", "Naturally creamy, pale-gold raw harvest honey prized for its smooth spreadable texture and mild warmth.", ["125 g", "250 g", "500 g"]]
+          ]),
+          confectionery: [
+            { id: "candies-fruit-sweets", label: "Candies & Fruit Sweets", weight: "200 g", items: mapItems("cambrook", [
+              ["Mix Fruit Candy", "Assorted orchard-fruit boiled sweets crafted for bright, clean sweetness after meals."],
+              ["Anardana Goli", "Tangy sun-dried pomegranate digestive pearls balanced with black salt and warming spices."],
+              ["Amla Candy", "Soft Indian gooseberry bites gently sweetened to preserve crisp tartness and natural bite."],
+              ["Aam Papad Shots", "Bite-sized ripe mango leather rolls finished with a subtle spiced-tangy edge."],
+              ["Mango Candy", "Rich tropical mango hard candies capturing the lush aroma of peak-season fruit."],
+              ["Khatta Meetha Candy", "Classic sweet-and-sour fruit drops balancing sharp citrus tang with mellow caramel notes."],
+              ["Paan Candy", "Aromatic betel-leaf, gulkand, and sweet fennel notes sealed into a crisp after-dinner confection."],
+              ["Dollar", "Traditional nostalgic sweet-spiced fruit discs crafted for clean, refreshing palate appeal."]
+            ])},
+            { id: "jellies-shots", label: "Jellies, Shots & Fruit Sweets", weight: "200 g", items: mapItems("cambrook", [
+              ["Fruit Jelly", "Tender assorted fruit-flavored jelly bites lightly dusted with fine crystalline sugar."],
+              ["Watermelon Jelly", "Juicy, refreshing melon-flavored soft jellies with a clean, crisp summer finish."],
+              ["Jelly Cube", "Neat square fruit jellies offering vibrant fruit character and a soft, delicate chew."],
+              ["Coconut Shots", "Toasted grated coconut bites bound in delicate sweetness for a rich, nutty finish."],
+              ["Fruit Balls", "Glossy miniature fruit confections delivering bright, layered citrus and berry notes."],
+              ["Orange Candy", "Zesty sweet orange drops bursting with bright citrus oil aroma and crisp finish."],
+              ["Imli Candy", "Bold tangy tamarind sweets balanced with jaggery warmth and a hint of black salt."],
+              ["Kashmiri Mix", "Aromatic royal medley blending sweet fennel, dried fruit accents, and fragrant botanicals."]
+            ])},
+            { id: "saunf-mukhwas", label: "Saunf & Mouth Fresheners", weight: "200 g", items: mapItems("cambrook", [
+              ["Madrasi Green Saunf", "Small-grain vibrant green fennel prized for its crisp bite and naturally sweet cooling aroma."],
+              ["Madrasi Saunf", "Fine-grade roasted fennel seeds selected for clean digestive freshness after rich meals."],
+              ["Navrangi Saunf", "Colorful sugar-coated fennel medley offering festive visual appeal and crisp sweetness."],
+              ["Shahi Saunf", "Regal after-meal mukhwas layered with aromatic fennel, sweet notes, and delicate spice."],
+              ["Zeera Goli", "Roasted cumin and tangy spice digestive tablets crafted for bold, savory post-meal relief."]
+            ])}
+          ],
+          spices: [
+            { id: "basic-whole-powders", label: "Basic, Whole & Powders", weight: "50 g", items: mapItems("cambrook", [
+              ["Cumin", "Aromatic whole cumin seeds yielding warm, earthy depth when tempered in hot oil or ghee."],
+              ["Black Salt", "Fine volcanic-mineral kala namak delivering signature savory tang to chaats, fruits, and coolers."],
+              ["Ajwain", "Pungent whole carom seeds prized for crisp flatbreads, savory batters, and light tempering."],
+              ["Red Onion Powder", "Concentrated dehydrated red onion milled fine for instant savory depth in rubs and gravies."],
+              ["Basil Seasoning", "Sweet aromatic dried basil blend crafted for tomato sauces, grilled vegetables, and bruschetta."],
+              ["Peri Peri Masala", "Fiery bird's-eye chili and citrus-garlic spice mix built for fries, wings, and grilled meats."],
+              ["Green Cardamom", "Plump, fragrant green pods delivering floral sweetness to biryani, chai, and fine desserts."],
+              ["Amchur Powder", "Sun-dried green mango powder adding clean fruity tartness without adding liquid to dry dishes."],
+              ["Garlic Powder", "Pure milled roasted-note garlic delivering smooth, even savory aroma across marinades and dips."],
+              ["Dry Pudina Powder", "Cool, bright dried mint leaves ideal for raitas, kebabs, biryanis, and summer drinks."],
+              ["Dalchini", "Sweet, woody whole cinnamon bark releasing warm aromatic oils in slow-simmered curries and teas."],
+              ["Cumin Powder", "Freshly milled earthy cumin powder engineered for instant warmth in dals, raitas, and curries."],
+              ["Red Chilli Flakes", "Crushed sun-cured red chilies balancing crisp visual heat with clean smoky fruitiness."],
+              ["Rai", "Small, sharp black mustard seeds crafted for fragrant South and West Indian tadka and pickles."],
+              ["Pink Salt", "Clean mineral-rich Himalayan pink salt crystals milled for everyday finishing and gentle seasoning."],
+              ["Kalonji", "Toasty, slightly peppery nigella seeds essential for naan crusts, pickles, and braised vegetables."],
+              ["Methi Dana", "Golden whole fenugreek seeds contributing subtle bitter-maple complexity to curries and pickles."],
+              ["Sea Salt", "Crisp, pure evaporated sea salt crystals for clean everyday seasoning and culinary finishing."],
+              ["Ginger Powder", "Warm, zesty dried ginger root powder tailored for masala chai, marinades, and winter baking."],
+              ["Green Chilli Powder", "Sharp, grassy green chili heat milled dry for vibrant spice without reddening pale gravies."],
+              ["Cloves", "Oil-rich whole clove buds bringing intense sweet-peppery depth to pulao, gravies, and spiced infusions."],
+              ["Black Pepper", "Bold, pungent whole peppercorns selected for crisp piperine heat and woody aromatic finish."],
+              ["Parsley", "Clean, herbaceous dried parsley leaves for bright finishing over soups, pastas, and garlic breads."],
+              ["Thyme Premium Spice", "Earthy Mediterranean dried thyme leaves tailored for roast poultry, stocks, and oven vegetables."]
+            ])},
+            { id: "traditional-indian", label: "Traditional Indian Masalas", weight: "50 g", items: mapItems("cambrook", [
+              ["Garam Masala", "Balanced royal finishing blend of warm whole spices roasted for layered aromatic depth."],
+              ["Nihari Masala", "Fragrant slow-braising spice blend featuring long pepper, fennel, and warm Mughlai aromatics."],
+              ["Curry Masala", "All-purpose aromatic masala crafted to build rich, well-rounded home and restaurant gravies."],
+              ["Meat Masala", "Deep, robust whole-spice blend formulated to tenderize and perfume slow-cooked mutton and lamb."],
+              ["Fish Curry Masala", "Bright, tangy coastal-inspired spice blend calibrated to lift delicate seafood without overpowering it."],
+              ["Egg Curry Masala", "Savory, warming onion-tomato companion masala bringing rich body to simmered egg curries."],
+              ["Sabji Masala", "Light, everyday vegetable blend enhancing seasonal stir-fries and dry sabzis with clean aroma."],
+              ["Shahi Paneer Masala", "Mild, velvety spice mix accented with sweet cardamom and warm aromatics for royal cottage-cheese gravies."],
+              ["Kitchen King Masala", "Versatile golden multi-spice blend designed to elevate paneer, lentil, and mixed-vegetable dishes."],
+              ["Chole Masala", "Tangy pomegranate-and-spice chickpea blend delivering dark, bold Punjabi dhaba character."],
+              ["Chaat Masala", "Zesty black-salt, dry-mango, and roasted-cumin sprinkler crafted for instant savory lift."],
+              ["Biryani Masala", "Fragrant long-grain rice blend infused with mace, cardamom, and warm bay-leaf aromatics."],
+              ["Kashmiri Pulao Masala", "Delicate sweet-aromatic spice blend designed to complement saffron, dry fruits, and basmati rice."],
+              ["Jaljeera Masala", "Cooling mint, cumin, and tangy citrus-spice blend for crisp chilled appetizers and digestive drinks."],
+              ["Pani Puri Masala", "Sharp, refreshing tangy-mint spice mix calibrated for authentic street-style spiced golgappa water."],
+              ["Indian Chai Masala", "Warming infusion of cardamom, dry ginger, cinnamon, and clove crafted for fragrant milk tea."]
+            ])},
+            { id: "chicken-non-veg", label: "Chicken & Non-Veg", weight: "50 g", items: mapItems("cambrook", [
+              ["Chicken Masala", "Classic savory-warm blend engineered for rich, glossy homestyle and restaurant chicken curries."],
+              ["Chicken Kebab Masala", "Smoky, finely milled aromatic marinade blend built for juicy seekh, reshmi, and skewer kebabs."],
+              ["Butter Chicken Masala", "Silky, mildly spiced fenugreek-and-cardamom blend tailored for rich tomato-butter makhani gravies."],
+              ["Chicken Tikka Masala", "Bold char-ready spice blend delivering tangy depth and vibrant color to grilled chicken tikkas."],
+              ["Tandoori Chicken Masala", "Authentic clay-oven style marinade blend combining smoky red chili, warming spices, and tang."],
+              ["Chilli 65 Masala", "Crisp, spicy South-Indian inspired fry seasoning with curry-leaf aroma and punchy chili heat."]
+            ])},
+            { id: "indo-chinese-asian", label: "Rice, Noodles & Asian", weight: "50 g", items: mapItems("cambrook", [
+              ["Schezwan Fried Rice Masala", "Bold garlicky red-chili wok seasoning delivering fiery Indo-Chinese fried rice in minutes."],
+              ["Fried Rice Masala", "Savory white-pepper and aromatic garlic seasoning crafted for crisp, restaurant-style wok rice."],
+              ["Sherwani Fried Rice Masala", "Signature richly spiced aromatic rice blend balancing savory wok warmth with fragrant spices."],
+              ["Hakka Noodle Masala", "Clean soy-pepper and garlic wok blend built for high-flame tossed Hakka noodles."],
+              ["Noodle Masala", "Zesty everyday savory seasoning designed to elevate stir-fried or brothy noodle bowls."],
+              ["Chowmein Masala", "Tangy street-wok spice mix bringing bold smoky-savory aroma to tossed vegetable or chicken chowmein."],
+              ["Manchurian Masala", "Ginger-garlic and umami spice blend formulated for glossy dry or gravy Manchurian sauces."],
+              ["Korean Kimchi Mix", "Tangy, umami-forward chili seasoning crafted for Korean-style noodles, rice bowls, and crisp snacks."],
+              ["Paneer Chilli Masala", "Peppery wok-sauce blend balancing spicy chili heat and garlicky tang for crisp paneer chilli."]
+            ])},
+            { id: "international-fusion", label: "International & Fusion", weight: "50 g", items: mapItems("cambrook", [
+              ["Barbeque Masala", "Smoky paprika, warm pepper, and gentle sweet-savory rub crafted for open grills and roasts."],
+              ["Cajun Spice Mix", "Louisiana-inspired blend of cayenne, smoked paprika, thyme, and garlic for bold crusting."],
+              ["Italian Seasoning", "Classic Mediterranean herb quartet of oregano, basil, thyme, and rosemary for sauces and roasts."],
+              ["Mexican Seasoning", "Zesty cumin, smoked chili, and oregano blend tailored for fajitas, bowls, and charred corn."],
+              ["Pizza Pasta Seasoning", "Aromatic oregano, chili flake, and savory garlic shaker engineered for baked pizzas and pastas."],
+              ["Pasta Masala", "Rich herbed tomato-and-spice blend crafted for vibrant creamy or red-sauce fusion pastas."],
+              ["Oregano Seasoning", "Pungent, sun-dried Mediterranean oregano leaves delivering warm peppery finish to Mediterranean plates."],
+              ["Rosemary Seasoning", "Pine-fresh aromatic rosemary needles ideal for roasted potatoes, focaccia, and grilled meats."],
+              ["Taco Nachos Spice Mix", "Bold smoky chili and toasted-cumin mix crafted for taco fillings, loaded nachos, and dips."]
+            ])},
+            { id: "cheese-creamy-savoury", label: "Cheese & Savoury", weight: "50 g", items: mapItems("cambrook", [
+              ["Tomato Cheese", "Tangy sun-ripened tomato paired with smooth cheesy savoriness for popcorn, fries, and makhana."],
+              ["Cheddar Cheese", "Rich, sharp cheddar-style dusting crafted to coat hot fries, wedges, nachos, and roasted nuts."],
+              ["Cream and Onion", "Velvety sour-cream and sweet spring-onion seasoning built for crisp snacks and baked dips."],
+              ["Butter Onion", "Warm caramelized-onion and rich buttery savory blend for gourmet popcorn and toasted bites."]
+            ])}
+          ]
+        },
+        vitasta: {
+          essentials: mapItems("vitasta", [
+            ["Atta", "Evenly milled whole wheat flour engineered for soft, puffed rotis that retain tenderness for hours.", ["500 g", "5 kg", "10 kg"]],
+            ["Daliya", "Clean, uniformly cracked whole wheat grains for nourishing savory khichdi and warm morning porridge.", ["500 g"]],
+            ["Besan", "Fine, aromatic chana dal flour milled for lump-free kadhi, crisp fritters, and traditional sweets.", ["500 g"]],
+            ["Poha", "Light, even flattened rice flakes that rinse cleanly without turning mushy for fluffy breakfast poha.", ["500 g"]],
+            ["Maida", "Silky, finely sifted refined wheat flour tailored for crisp samosas, soft naans, and smooth baking.", ["500 g"]],
+            ["Rawa", "Fine-grind wheat semolina ideal for golden halwa, soft idlis, and delicate crisp coatings.", ["500 g"]],
+            ["Sooji", "Granular coarse semolina calibrated for fluffy non-sticky upma, crisp uttapam, and festive sweets.", ["500 g"]]
+          ]),
+          multiFormatSpices: [
+            { id: "classic-packet-500g", label: "Classic Packet · 500 g", weight: "500 g Packet", items: mapItems("vitasta", [
+              ["Garam Masala (Classic)", "Aromatic family-pack finishing masala blending roasted warm spices for rich everyday gravies."],
+              ["Saunf Powder (Classic)", "Cool, sweet finely milled fennel powder essential to Kashmiri curries, pickles, and marinades."],
+              ["Coriander Powder (Classic)", "Fresh citrusy-warm milled coriander seeds providing clean body and aroma to daily sabzis."],
+              ["Turmeric Powder (Classic)", "Vibrant golden-yellow milled turmeric delivering pure earthy warmth and natural color."],
+              ["Red Chilli Powder (Classic)", "Balanced fiery heat and rich natural crimson color for crisp tempering and homestyle curries."]
+            ], "-500g")},
+            { id: "jar-500g", label: "Jar Packaging · 500 g", weight: "500 g Jar", items: mapItems("vitasta", [
+              ["Turmeric Powder", "High-purity golden turmeric sealed in a convenient kitchen-ready 500g rigid jar."],
+              ["Saunf Powder", "Freshly milled aromatic fennel powder packed in an airtight 500g jar to preserve sweet oils."],
+              ["Red Chilli Powder", "Vibrant, sharp red chili powder housed in a durable 500g jar for effortless daily scooping."]
+            ], "-jar-500g")},
+            { id: "free-container-500g", label: "Value Container · 500 g", weight: "500 g + Free Container", badge: "Includes Free Container", items: mapItems("vitasta", [
+              ["Saunf Powder", "500g aromatic milled fennel powder paired with a complimentary reusable kitchen storage container."],
+              ["Red Chilli Powder", "500g bold red chili powder paired with a complimentary reusable airtight storage container."],
+              ["Turmeric Powder", "500g vibrant golden turmeric powder paired with a complimentary reusable pantry container."]
+            ], "-container-500g")},
+            { id: "classic-bulk-5kg", label: "Classic Bulk · 5 kg", weight: "5 kg Bulk Pack", badge: "Trade & Bulk", items: mapItems("vitasta", [
+              ["Turmeric Powder (Classic)", "Consistent high-color 5kg commercial turmeric pack engineered for caterers, kitchens, and trade."],
+              ["Red Chilli Powder (Classic)", "Reliable heat and deep crimson color in a 5kg bulk format built for high-volume culinary kitchens."],
+              ["Coriander Powder (Classic)", "Freshly ground 5kg aromatic coriander bulk pack delivering steady batch quality for foodservice."]
+            ], "-bulk-5kg")}
+          ],
+          boxRange50g: [
+            { id: "essential-powders", label: "Essential Powders & Herbs", weight: "50 g Box", items: mapItems("vitasta", [
+              ["Coriander Powder", "Light, fragrant milled coriander seeds building clean base flavor in everyday dals and curries."],
+              ["Cumin Powder", "Warm, earthy ground cumin delivering instant roasted aroma to raitas, dals, and dry sabzis."],
+              ["Saunf Powder", "Fine sweet-aromatic fennel powder crafted for authentic Kashmiri gravies and balanced spice mixes."],
+              ["Black Pepper Powder", "Sharp, woody freshly ground black pepper offering clean pungency for soups, eggs, and curries."],
+              ["Cinnamon Powder", "Sweet, warm finely milled bark powder suited for biryanis, masala teas, and festive desserts."],
+              ["Ginger Powder", "Pure dried ginger root milled fine for instant zesty warmth across curries, teas, and marinades."],
+              ["Green Chilli Powder", "Crisp green-chili heat milled dry to spice dishes brightly without altering pale gravy color."],
+              ["Pudina Powder", "Refreshing sun-dried mint powder ready for yogurt dips, chutneys, biryanis, and summer coolers."],
+              ["Dry Mango Powder", "Tangy amchur powder providing bright fruity acidity to stuffed parathas, chaats, and dry vegetables."],
+              ["Kasuri Methi", "Fragrant shade-dried fenugreek leaves delivering unmistakable restaurant finish to dal makhani and paneer."]
+            ], "-50g")},
+            { id: "everyday-veg", label: "Everyday & Regional Veg", weight: "50 g Box", items: mapItems("vitasta", [
+              ["Garam Masala", "Balanced everyday finishing spice blend adding layered warmth to curries, dals, and vegetables."],
+              ["Kitchen King Masala", "All-round golden vegetable and paneer blend delivering rich homestyle aroma in a single spoon."],
+              ["Sabji Masala", "Gentle daily spice blend tailored to enhance seasonal dry vegetables and stir-fried greens."],
+              ["Chana Masala", "Tangy, robust chickpea blend balancing tart dry mango with warm roasted spices."],
+              ["Paneer Masala", "Aromatic, well-rounded spice mix engineered for rich tomato-cashew and homestyle paneer gravies."],
+              ["Biryani Masala", "Fragrant whole-spice blend layering cardamom, clove, and bay leaf aroma through festive rice."],
+              ["Kashmiri Pulao Masala", "Mild, sweet-aromatic spice mix crafted to perfume delicate fruit-and-nut basmati pulao."],
+              ["Chaat Masala", "Lively tangy-salty sprinkler bringing crisp savory zing to fresh fruits, salads, and snacks."],
+              ["Jaljeera Masala", "Cooling cumin, mint, and black-salt spice blend formulated for refreshing chilled digestive drinks."],
+              ["Pani Puri Masala", "Crisp tangy-mint blend crafted to season sharp, appetizing golgappa water effortlessly."],
+              ["Cardamom Masala", "Fragrant green-cardamom forward aromatic blend suited for royal gravies, teas, and milk sweets."]
+            ], "-50g")},
+            { id: "non-veg-grill", label: "Non-Veg & Grill Masalas", weight: "50 g Box", items: mapItems("vitasta", [
+              ["Nihari Masala", "Deep, fragrant slow-simmer spice blend built for tender, aromatic traditional Nihari gravies."],
+              ["Curry Masala", "Rich all-purpose savory curry blend calibrated for balanced color, body, and everyday warmth."],
+              ["Fish Curry Masala", "Zesty, aromatic blend designed to complement delicate fish cuts with bright savory balance."],
+              ["Butter Chicken Masala", "Smooth, aromatic tomato-makhani spice mix delivering mild warmth and restaurant richness."],
+              ["Egg Curry Masala", "Savory onion-tomato gravy companion blend tailored for flavorful homestyle simmered egg curries."],
+              ["Chicken Kebab Masala", "Smoky aromatic dry-marinade blend crafted for tender pan-seared or skewered chicken kebabs."],
+              ["Tandoori Chicken Masala", "Classic smoky-tangy yogurt marinade blend built for charred oven, grill, or tawa tandoori."],
+              ["Barbeque Masala", "Bold smoky-peppery grill seasoning tailored for roasted meats, skewers, and charred vegetables."],
+              ["Chicken Tikka Masala", "Vibrant tangy-spiced tikka blend built for juicy marinated bites and rich restaurant gravies."],
+              ["Meat Masala", "Full-bodied whole-spice blend engineered to deepen the flavor of slow-braised mutton curries."],
+              ["Chicken Masala", "Balanced signature spice blend delivering fragrant, deeply savory homestyle chicken curry."]
+            ], "-50g")}
+          ]
+        }
+      };
+
+      /* 2. LOGO RESOLVER & FROSTED ICE-WHITE BACKLIGHT ENGINE */
+      const LOGOS = {
+        home: ["assets/neosherine-logo-transparent.png","assets/neosherine_logo.png","neosherine-logo-transparent.png","neosherine_logo.png","assets/logo.png","logo.png","images/neosherine_logo.png"],
+        cambrook: ["assets/cambrook_logo.jpeg","assets/cambrook-logo.png","assets/cambrook.png","cambrook_logo.jpeg","cambrook.png","images/cambrook_logo.jpeg"],
+        vitasta: ["assets/vitasta_logo.jpeg","assets/vitasta-logo.png","assets/vitasta.png","vitasta_logo.jpeg","vitasta.png","images/vitasta_logo.jpeg"]
+      };
+      const logoStage = document.getElementById("neoLogoStage");
+      const logoImg = document.getElementById("headerLogoImg");
+      const logoFallback = document.getElementById("headerLogoFallback");
+      const cachedMasks = {};
+
+      function applyAlphaBacklight(imgEl, key) {
+        if (key !== "home") { logoStage.classList.remove("has-alpha-mask", "is-opaque-fallback"); return; }
+        if (cachedMasks[key]) {
+          logoImg.src = cachedMasks[key];
+          document.documentElement.style.setProperty("--neo-logo-mask", `url("${cachedMasks[key]}")`);
+          logoStage.classList.add("has-alpha-mask"); logoStage.classList.remove("is-opaque-fallback"); return;
+        }
+        try {
+          const w = imgEl.naturalWidth, h = imgEl.naturalHeight; if (!w || !h) return;
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          const ctx = c.getContext("2d"); ctx.drawImage(imgEl, 0, 0);
+          const id = ctx.getImageData(0, 0, w, h), d = id.data;
+          if (d[3] < 20) {
+            const url = imgEl.currentSrc || imgEl.src; cachedMasks[key] = url;
+            document.documentElement.style.setProperty("--neo-logo-mask", `url("${url}")`);
+            logoStage.classList.add("has-alpha-mask"); logoStage.classList.remove("is-opaque-fallback"); return;
+          }
+          for (let i = 0; i < d.length; i += 4) {
+            const minC = Math.min(d[i], d[i+1], d[i+2]), sat = Math.max(d[i], d[i+1], d[i+2]) - minC;
+            if (minC > 236 && sat < 18) d[i+3] = 0;
+            else if (minC > 212 && sat < 20) d[i+3] = Math.round(((236 - minC) / 24) * 255);
+          }
+          ctx.putImageData(id, 0, 0);
+          const png = c.toDataURL("image/png"); cachedMasks[key] = png; imgEl.src = png;
+          document.documentElement.style.setProperty("--neo-logo-mask", `url("${png}")`);
+          logoStage.classList.add("has-alpha-mask"); logoStage.classList.remove("is-opaque-fallback");
+        } catch {
+          logoStage.classList.remove("has-alpha-mask"); logoStage.classList.add("is-opaque-fallback");
+        }
+      }
+
+      function loadHeaderLogo(viewKey, fallbackText) {
+        logoFallback.textContent = fallbackText;
+        logoStage.classList.remove("is-text-fallback", "has-alpha-mask", "is-opaque-fallback");
+        logoStage.classList.toggle("neo-logo-stage--illuminated", viewKey === "home");
+        if (viewKey === "home" && cachedMasks.home) {
+          logoImg.onload = logoImg.onerror = null; logoImg.src = cachedMasks.home;
+          document.documentElement.style.setProperty("--neo-logo-mask", `url("${cachedMasks.home}")`);
+          logoStage.classList.add("has-alpha-mask"); return;
+        }
+        const list = LOGOS[viewKey] || []; let idx = 0;
+        const tryNext = () => {
+          if (idx >= list.length) { logoStage.classList.add("is-text-fallback"); return; }
+          const src = list[idx++];
+          logoImg.onload = () => { logoStage.classList.remove("is-text-fallback"); if (viewKey === "home") applyAlphaBacklight(logoImg, "home"); };
+          logoImg.onerror = tryNext; logoImg.src = src;
+        };
+        tryNext();
+      }
+
+      document.querySelectorAll(".js-smart-img").forEach(img => {
+        const list = (img.dataset.fallbacks || img.src).split("|").filter(Boolean);
+        let i = 1; const parent = img.parentElement;
+        const next = () => { if (i >= list.length) { img.style.display = "none"; parent?.classList.add("is-fallback"); return; } img.src = list[i++]; };
+        img.addEventListener("error", next);
+        if (img.complete && img.naturalWidth === 0) next();
+      });
+
+      /* 3. CURTAIN TOGGLE MENU & VIEW ROUTER */
+      const toggleBtn = document.getElementById("neoMenuToggle");
+      const drawer = document.getElementById("neoNavDrawer");
+      const backdrop = document.getElementById("neoDrawerBackdrop");
+      const setMenu = open => {
+        toggleBtn.setAttribute("aria-expanded", String(open));
+        toggleBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        drawer.classList.toggle("is-open", open); drawer.setAttribute("aria-hidden", String(!open));
+        backdrop.classList.toggle("is-open", open);
+      };
+      toggleBtn.addEventListener("click", () => setMenu(toggleBtn.getAttribute("aria-expanded") !== "true"));
+      backdrop.addEventListener("click", () => setMenu(false));
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && toggleBtn.getAttribute("aria-expanded") === "true") { setMenu(false); toggleBtn.focus(); } });
+
+      const MENUS = {
+        home: { title: "Neosherine India Private Limited — House of Cambrook & Vitasta", ret: false, cta: "Our Houses", ctaHref: "#houses", logoHref: "#home", fb: "NEOSHERINE INDIA", links: [
+          ["About Neosherine","#about"],["Cambrook","#cambrook","Reserve Gourmet"],["Vitasta","#vitasta","A Step Towards Purity"],["The House Charter","#charter"],["Contact","#contact"]
+        ]},
+        cambrook: { title: "Cambrook — Reserve Origins, Honey, Confectionery & Spices | Neosherine India", ret: true, cta: "All Houses", ctaHref: "#home", logoHref: "#cambrook", fb: "CAMBROOK", links: [
+          ["Kashmir Saffron","#cb-saffron","1 g Reserve"],["Raw Unprocessed Honey","#cb-honey","125 g · 250 g · 500 g"],["Candies & Mouth Fresheners","#cb-confectionery","200 g"],["Spices & World Seasonings","#cb-spices","50 g"],["Sister House: Vitasta","#vitasta","Culinary Essentials"],["Neosherine India","#home","Parent House"]
+        ]},
+        vitasta: { title: "Vitasta — Everyday Pantry Staples & Multi-Format Spices | Neosherine India", ret: true, cta: "All Houses", ctaHref: "#home", logoHref: "#vitasta", fb: "VITASTA", links: [
+          ["Everyday Essentials","#vt-essentials","500 g – 10 kg"],["Packets, Jars & 5 kg Bulk","#vt-formats","Multi-Format Spices"],["Signature 50 g Box Range","#vt-boxes","32 Blends & Powders"],["Sister House: Cambrook","#cambrook","Reserve Gourmet"],["Neosherine India","#home","Parent House"]
+        ]}
+      };
+
+      const views = { home: document.getElementById("view-home"), cambrook: document.getElementById("view-cambrook"), vitasta: document.getElementById("view-vitasta") };
+      const headerParentLink = document.getElementById("headerParentLink");
+      const headerLogoLink = document.getElementById("headerLogoLink");
+      const drawerCtaBtn = document.getElementById("drawerCtaBtn");
+      const drawerNavList = document.getElementById("drawerNavList");
+      let currentView = null;
+
+      function resolveRoute() {
+        const raw = (window.location.hash || "#home").replace(/^#/, "");
+        let target = "home", scrollToId = null;
+        if (raw === "cambrook" || raw.startsWith("cb-")) { target = "cambrook"; if (raw.startsWith("cb-")) scrollToId = raw; }
+        else if (raw === "vitasta" || raw.startsWith("vt-")) { target = "vitasta"; if (raw.startsWith("vt-")) scrollToId = raw; }
+        else if (raw && raw !== "home") scrollToId = raw;
+
+        const changed = currentView !== target; currentView = target;
+        Object.entries(views).forEach(([k, el]) => el.classList.toggle("is-hidden", k !== target));
+        const cfg = MENUS[target];
+        document.title = cfg.title;
+        headerParentLink.classList.toggle("is-hidden", !cfg.ret);
+        headerLogoLink.setAttribute("href", cfg.logoHref);
+        drawerCtaBtn.textContent = cfg.cta; drawerCtaBtn.setAttribute("href", cfg.ctaHref);
+
+        if (changed) {
+          loadHeaderLogo(target, cfg.fb);
+          drawerNavList.innerHTML = cfg.links.map(([l, h, m]) => `<li class="neo-nav-item"><a href="${h}" class="neo-nav-link"><span>${l}</span>${m ? `<span class="neo-nav-meta">${m}</span>` : ""}</a></li>`).join("");
+          drawerNavList.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+        }
+        setMenu(false);
+        if (scrollToId) requestAnimationFrame(() => document.getElementById(scrollToId)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+        else if (changed) window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      drawerCtaBtn.addEventListener("click", () => setMenu(false));
+      document.querySelectorAll(".neo-drawer-icons a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+      window.addEventListener("hashchange", resolveRoute);
+
+      /* 4. PRODUCT CARD FACTORY & TAB MOUNTING */
+      const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const cardHTML = (item, brand, defW, badgeText) => {
+        const wLabel = item.weights ? item.weights.join(" · ") : (item.weight || defW || "");
+        const badge = item.badge || badgeText || "";
+        const bottom = item.weights
+          ? `<div class="weight-pills" role="group" aria-label="Pack sizes">${item.weights.map((w, i) => `<button type="button" class="weight-pill ${i === 0 ? "is-selected" : ""}">${esc(w)}</button>`).join("")}</div>`
+          : `<div class="format-note">Net Weight &middot; ${esc(wLabel)}</div>`;
+        return `<article class="product-card"><div class="product-media"><div class="product-placeholder" aria-hidden="true"><span class="product-placeholder-brand">${esc(brand)}</span><span class="product-placeholder-name">${esc(item.name)}</span><span class="product-placeholder-weight">${esc(wLabel)}</span></div><img src="${esc(item.img)}" alt="${esc(brand)} ${esc(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'">${badge ? `<span class="product-badge">${esc(badge)}</span>` : ""}</div><div class="product-body"><div class="product-meta"><span>${esc(brand)}</span><span class="product-meta-sep" aria-hidden="true">&middot;</span><span>${esc(item.weights ? item.weights[0] : wLabel)}</span></div><h3 class="product-name">${esc(item.name)}</h3><p class="product-desc">${esc(item.desc)}</p>${bottom}</div></article>`;
+      };
+      const bindWeights = root => root.querySelectorAll(".weight-pills").forEach(g => g.addEventListener("click", e => {
+        const btn = e.target.closest(".weight-pill"); if (!btn) return;
+        g.querySelectorAll(".weight-pill").forEach(b => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        const m = g.closest(".product-body")?.querySelector(".product-meta span:last-child");
+        if (m) m.textContent = btn.textContent;
+      }));
+      const mountTabs = (tabsId, gridId, groups, brand) => {
+        const tabsEl = document.getElementById(tabsId), gridEl = document.getElementById(gridId);
+        if (!tabsEl || !gridEl) return;
+        const render = id => {
+          const g = groups.find(x => x.id === id) || groups[0];
+          tabsEl.querySelectorAll(".tab-btn").forEach(b => { const on = b.dataset.group === g.id; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
+          gridEl.innerHTML = g.items.map(it => cardHTML(it, brand, g.weight, g.badge)).join("");
+          bindWeights(gridEl);
+        };
+        tabsEl.innerHTML = groups.map((g, i) => `<button type="button" class="tab-btn ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0}" data-group="${esc(g.id)}">${esc(g.label)}<span class="tab-count">(${g.items.length})</span></button>`).join("");
+        tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab-btn"); if (b) render(b.dataset.group); });
+        render(groups[0].id);
+      };
+
+      const honeyGrid = document.getElementById("cambrookHoneyGrid");
+      honeyGrid.innerHTML = CATALOG.cambrook.honey.map(i => cardHTML(i, "Cambrook Apiary")).join(""); bindWeights(honeyGrid);
+      mountTabs("cambrookConfectioneryTabs", "cambrookConfectioneryGrid", CATALOG.cambrook.confectionery, "Cambrook");
+      mountTabs("cambrookSpicesTabs", "cambrookSpicesGrid", CATALOG.cambrook.spices, "Cambrook");
+
+      const vitEss = document.getElementById("vitastaEssentialsGrid");
+      vitEss.innerHTML = CATALOG.vitasta.essentials.map(i => cardHTML(i, "Vitasta")).join(""); bindWeights(vitEss);
+      mountTabs("vitastaFormatsTabs", "vitastaFormatsGrid", CATALOG.vitasta.multiFormatSpices, "Vitasta");
+      mountTabs("vitastaBoxesTabs", "vitastaBoxesGrid", CATALOG.vitasta.boxRange50g, "Vitasta");
+
+      /* 5. FOOTER ACCORDION, PRIVACY NOTICE & LETTERS FORM */
+      const acc = document.getElementById("footerContactAccordion"), accBtn = document.getElementById("footerContactToggle"), accPanel = document.getElementById("footerContactPanel");
+      accBtn?.addEventListener("click", () => { const open = !acc.classList.contains("is-open"); acc.classList.toggle("is-open", open); accBtn.setAttribute("aria-expanded", String(open)); accPanel.setAttribute("aria-hidden", String(!open)); });
+
+      const privPanel = document.getElementById("footerPrivacyPanel"), privBtn = document.getElementById("footerPrivacyTrigger");
+      const togglePriv = force => { const open = typeof force === "boolean" ? force : !privPanel.classList.contains("is-open"); privPanel.classList.toggle("is-open", open); privPanel.setAttribute("aria-hidden", String(!open)); privBtn?.setAttribute("aria-expanded", String(open)); };
+      privBtn?.addEventListener("click", () => togglePriv());
+      document.querySelectorAll(".js-open-privacy").forEach(b => b.addEventListener("click", e => { e.preventDefault(); togglePriv(true); privPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); }));
+
+      const subForm = document.getElementById("footerSubscribeForm"), subEmail = document.getElementById("footerEmailInput"), subConsent = document.getElementById("footerConsentCheck"), subNote = document.getElementById("footerFormNote");
+      subForm?.addEventListener("submit", e => {
+        e.preventDefault();
+        const val = subEmail.value.trim();
+        if (!val || !val.includes("@")) { subNote.textContent = "Please enter a valid email address."; subEmail.focus(); return; }
+        if (!subConsent.checked) { subNote.textContent = "Please confirm consent to receive house correspondence."; subConsent.focus(); return; }
+        subNote.textContent = "Thank you — opening confirmation for Letters from the House.";
+        window.location.href = `mailto:enquiries@neosherineindia.com?subject=${encodeURIComponent("Letters from the House — Subscription")}&body=${encodeURIComponent(`Please add ${val} to Neosherine India house dispatches.`)}`;
+      });
+
+      resolveRoute();
+    })();
+  </script>
 </body>
 </html>
