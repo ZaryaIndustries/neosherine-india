@@ -12,11 +12,11 @@
     :root{
       --white:#fff;--ice:#fcfcfd;--obsidian:#0a0a0a;--ink:#161616;--muted:#5e5e5e;--subtle:#8c8c8c;
       --gold:#c5a059;--gold-line:rgba(197,160,89,.42);--line:#eaeaea;--line-strong:#d6d6d6;
-      --hdr:92px;--hdr-m:74px;--max:1240px;
+      --hdr:96px;--hdr-m:78px;--max:1240px;
       --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
       --sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-      --led-core:rgba(204,212,222,.68);--led-mid:rgba(220,224,228,.52);
-      --led-edge:rgba(176,185,198,.34);--led-depth:rgba(20,26,36,.14);
+      --led-core:rgba(210,218,228,.82);--led-mid:rgba(222,228,236,.62);
+      --led-edge:rgba(176,188,204,.40);--led-depth:rgba(14,18,26,.24);
       --neo-logo-mask:none;
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -28,7 +28,7 @@
     .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(22px,4.5vw,56px)}
     .is-hidden{display:none!important}
 
-    /* 1. PRISTINE WHITE HEADER & FROSTED ICE-WHITE BACKLIT LOGO (10s CYCLE) */
+    /* 1. PRISTINE WHITE HEADER & 3D ARCHITECTURAL BACKLIT LOGO (10s CYCLE) */
     .neo-header-wrap{position:sticky;top:0;z-index:1000;width:100%;background:var(--white)}
     .neo-header{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--hdr);padding:0 clamp(18px,4vw,48px);background:var(--white);border-bottom:1px solid var(--line)}
     .neo-header-left{display:flex;align-items:center;justify-content:flex-start;min-width:0}
@@ -36,12 +36,17 @@
     .neo-parent-return{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle);text-decoration:none;white-space:nowrap;transition:color .22s ease}
     .neo-parent-return:hover{color:var(--obsidian)}
     .neo-logo-link{display:inline-flex;align-items:center;justify-content:center;justify-self:center;text-align:center;padding:6px 10px;text-decoration:none}
-    .neo-logo-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:0;contain:layout style}
-    .neo-logo-img{position:relative;z-index:2;height:46px;width:auto;max-width:min(370px,56vw);object-fit:contain;user-select:none;-webkit-user-drag:none}
+    .neo-logo-stage{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:0;contain:layout style;isolation:isolate}
+    .neo-logo-img{position:relative;z-index:2;height:52px;width:auto;max-width:min(390px,58vw);object-fit:contain;user-select:none;-webkit-user-drag:none}
     .neo-logo-text-fallback{display:none;font-family:var(--serif);font-size:clamp(16px,2.2vw,22px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--obsidian);white-space:nowrap;line-height:1.1}
     .neo-logo-stage.is-text-fallback .neo-logo-text-fallback{display:inline-block}
     .neo-logo-stage.is-text-fallback .neo-logo-img{display:none}
-    .neo-logo-stage--illuminated.has-alpha-mask .neo-logo-img{will-change:filter;animation:neoLogoRimLight 10s ease-in-out infinite}
+
+    /* Physical 3D Raised Relief + Perimeter-Confined Frosted Ice-White LED Halo */
+    .neo-logo-stage--illuminated.has-alpha-mask .neo-logo-img{
+      will-change:filter;
+      animation:neoLogo3DBacklight 10s ease-in-out infinite;
+    }
     .neo-logo-stage--illuminated.has-alpha-mask::before,
     .neo-logo-stage--illuminated.has-alpha-mask::after{
       content:"";position:absolute;z-index:1;pointer-events:none;opacity:0;will-change:opacity;
@@ -49,16 +54,45 @@
       -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
       animation:neoBackplateSwitch 10s ease-in-out infinite;
     }
-    .neo-logo-stage--illuminated.has-alpha-mask::before{inset:-4px;background:linear-gradient(180deg,rgba(222,227,234,.88),rgba(210,215,220,.76) 55%,rgba(190,198,210,.68));-webkit-mask-size:calc(100% - 8px) calc(100% - 8px);mask-size:calc(100% - 8px) calc(100% - 8px);filter:blur(5px)}
-    .neo-logo-stage--illuminated.has-alpha-mask::after{inset:-2px;background:rgba(235,238,242,.92);-webkit-mask-size:calc(100% - 4px) calc(100% - 4px);mask-size:calc(100% - 4px) calc(100% - 4px);filter:blur(2.5px)}
-    .neo-logo-stage--illuminated.is-opaque-fallback .neo-logo-img{mix-blend-mode:multiply}
-    .neo-logo-stage--illuminated.is-text-fallback .neo-logo-text-fallback{animation:neoTextRimLight 10s ease-in-out infinite}
-    @keyframes neoBackplateSwitch{0%,14%{opacity:0}36%,58%{opacity:.94}82%,100%{opacity:0}}
-    @keyframes neoLogoRimLight{
-      0%,14%,82%,100%{filter:drop-shadow(0 0 0 rgba(204,212,222,0)) drop-shadow(0 0 0 rgba(220,224,228,0)) drop-shadow(0 0 0 rgba(20,26,36,0))}
-      36%,58%{filter:drop-shadow(0 0 2px var(--led-core)) drop-shadow(0 0 6px var(--led-mid)) drop-shadow(0 1px 10px var(--led-edge)) drop-shadow(0 1px 2px var(--led-depth))}
+    .neo-logo-stage--illuminated.has-alpha-mask::before{
+      inset:-5px;
+      background:linear-gradient(180deg,rgba(222,228,236,.92),rgba(208,215,224,.82) 55%,rgba(186,196,210,.74));
+      -webkit-mask-size:calc(100% - 10px) calc(100% - 10px);mask-size:calc(100% - 10px) calc(100% - 10px);
+      filter:blur(6px);
     }
-    @keyframes neoTextRimLight{0%,14%,82%,100%{text-shadow:none}36%,58%{text-shadow:0 0 4px var(--led-core),0 0 11px var(--led-mid),0 1px 2px var(--led-depth)}}
+    .neo-logo-stage--illuminated.has-alpha-mask::after{
+      inset:-2px;
+      background:rgba(236,240,245,.95);
+      -webkit-mask-size:calc(100% - 4px) calc(100% - 4px);mask-size:calc(100% - 4px) calc(100% - 4px);
+      filter:blur(2.5px);
+    }
+    .neo-logo-stage--illuminated.is-opaque-fallback .neo-logo-img{mix-blend-mode:multiply}
+    .neo-logo-stage--illuminated.is-text-fallback .neo-logo-text-fallback{animation:neoText3DBacklight 10s ease-in-out infinite}
+
+    @keyframes neoBackplateSwitch{
+      0%,14%{opacity:0}
+      36%,58%{opacity:.95}
+      82%,100%{opacity:0}
+    }
+    @keyframes neoLogo3DBacklight{
+      0%,14%,82%,100%{
+        filter:
+          drop-shadow(0 1px 0 rgba(255,255,255,.95))
+          drop-shadow(0 2px 2.5px rgba(14,18,26,.22))
+          drop-shadow(0 5px 9px rgba(14,18,26,.10));
+      }
+      36%,58%{
+        filter:
+          drop-shadow(0 0 2px var(--led-core))
+          drop-shadow(0 0 7px var(--led-mid))
+          drop-shadow(0 2px 13px var(--led-edge))
+          drop-shadow(0 2.5px 3.5px var(--led-depth));
+      }
+    }
+    @keyframes neoText3DBacklight{
+      0%,14%,82%,100%{text-shadow:0 1px 0 #fff,0 2px 4px rgba(14,18,26,.16)}
+      36%,58%{text-shadow:0 0 4px var(--led-core),0 0 12px var(--led-mid),0 2px 4px var(--led-depth)}
+    }
 
     /* Minimal 2-Line Left Toggle (= -> x) & Curtain Menu */
     .neo-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;padding:0;background:transparent;border:0;cursor:pointer}
@@ -182,12 +216,12 @@
     .weight-pill.is-selected,.weight-pill:hover{border-color:var(--obsidian);background:var(--obsidian);color:var(--white)}
     .format-note{width:100%;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
 
-    /* 5. MINIMALIST BOTTOM NAVIGATION & FOOTER (INSPIRED BY ZARYA LAYOUT) */
+    /* 5. MINIMALIST BOTTOM NAVIGATION & FOOTER */
     .neo-footer{background:var(--white);color:var(--ink);border-top:1px solid var(--line);padding:clamp(60px,8vw,96px) 0 clamp(44px,6vw,64px)}
     .footer-shell{max-width:720px;margin:0 auto}
     .footer-masthead{text-align:center;margin-bottom:44px}
     .footer-logo-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none}
-    .footer-logo-img{height:36px;width:auto;max-width:min(280px,68vw);object-fit:contain;mix-blend-mode:multiply}
+    .footer-logo-img{height:38px;width:auto;max-width:min(280px,68vw);object-fit:contain;mix-blend-mode:multiply}
     .footer-brand-name{display:none;margin:0;font-family:var(--serif);font-size:clamp(20px,2.4vw,25px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--obsidian)}
     .footer-logo-wrap.is-fallback .footer-brand-name{display:block}
     .footer-logo-wrap.is-fallback .footer-logo-img{display:none}
@@ -244,7 +278,7 @@
     @media(max-width:768px){
       .neo-header{height:var(--hdr-m);padding:0 16px}
       .neo-drawer-backdrop{inset:var(--hdr-m) 0 0 0}
-      .neo-logo-img{height:34px;max-width:54vw}
+      .neo-logo-img{height:38px;max-width:56vw}
       .neo-parent-return{font-size:9.5px;letter-spacing:.12em}
       .portal-grid,.spotlight{grid-template-columns:1fr}
       .spotlight>div:last-child{text-align:center}
@@ -282,7 +316,7 @@
       </div>
       <a href="#home" id="headerLogoLink" class="neo-logo-link" aria-label="Neosherine India Private Limited — Home">
         <span class="neo-logo-stage neo-logo-stage--illuminated" id="neoLogoStage">
-          <img id="headerLogoImg" src="assets/neosherine-logo-transparent.png" alt="Neosherine India Private Limited" class="neo-logo-img" decoding="async">
+          <img id="headerLogoImg" src="assets/images/neosherine-logo.PNG" alt="Neosherine India Private Limited" class="neo-logo-img" decoding="async">
           <span id="headerLogoFallback" class="neo-logo-text-fallback">NEOSHERINE INDIA</span>
         </span>
       </a>
@@ -340,7 +374,7 @@
         <div class="portal-grid">
           <article class="portal-house">
             <div class="portal-emblem">
-              <img src="assets/cambrook_logo.jpeg" data-fallbacks="assets/cambrook_logo.jpeg|assets/cambrook-logo.png|assets/cambrook.png|cambrook_logo.jpeg|cambrook.png|images/cambrook_logo.jpeg" alt="Cambrook" class="js-smart-img">
+              <img src="assets/images/cambrook_logo.jpeg" data-fallbacks="assets/images/cambrook_logo.jpeg|assets/images/cambrook-logo.PNG|assets/images/cambrook-logo.png|assets/images/cambrook_logo.PNG|assets/cambrook_logo.jpeg|assets/cambrook-logo.png|cambrook_logo.jpeg" alt="Cambrook" class="js-smart-img">
               <span class="portal-emblem-fallback">CAMBROOK</span>
             </div>
             <p class="eyebrow">House I &middot; Reserve Gourmet</p>
@@ -356,7 +390,7 @@
 
           <article class="portal-house">
             <div class="portal-emblem">
-              <img src="assets/vitasta_logo.jpeg" data-fallbacks="assets/vitasta_logo.jpeg|assets/vitasta-logo.png|assets/vitasta.png|vitasta_logo.jpeg|vitasta.png|images/vitasta_logo.jpeg" alt="Vitasta" class="js-smart-img">
+              <img src="assets/images/vitasta_logo.jpeg" data-fallbacks="assets/images/vitasta_logo.jpeg|assets/images/vitasta-logo.PNG|assets/images/vitasta-logo.png|assets/images/vitasta_logo.PNG|assets/vitasta_logo.jpeg|assets/vitasta-logo.png|vitasta_logo.jpeg" alt="Vitasta" class="js-smart-img">
               <span class="portal-emblem-fallback">VITASTA</span>
             </div>
             <p class="eyebrow">House II &middot; A Step Towards Purity</p>
@@ -417,7 +451,7 @@
               <span class="product-placeholder-name">Kashmir Saffron</span>
               <span class="product-placeholder-weight">1 g Glass Vessel</span>
             </div>
-            <img src="assets/products/cambrook/kashmir-saffron.jpg" data-fallbacks="assets/products/cambrook/kashmir-saffron.jpg|assets/products/cambrook/kashmir-saffron.png|assets/cambrook_saffron_honey.png|cambrook_saffron_honey.png" alt="Cambrook Kashmir Saffron 1 g" class="js-smart-img">
+            <img src="assets/images/kashmir-saffron.png.WEBP" data-fallbacks="assets/images/kashmir-saffron.png.WEBP|assets/images/kashmir-saffron.png.JPG|assets/images/kashmir-saffron.png|assets/images/kashmir-saffron.jpg|assets/cambrook_saffron_honey.png" alt="Cambrook Kashmir Saffron 1 g" class="js-smart-img">
           </div>
           <div>
             <span class="gold-rule"></span>
@@ -537,7 +571,7 @@
       <div class="footer-shell">
         <div class="footer-masthead">
           <a href="#home" class="footer-logo-wrap" aria-label="Neosherine India Home">
-            <img src="assets/neosherine-logo-transparent.png" data-fallbacks="assets/neosherine-logo-transparent.png|assets/neosherine_logo.png|neosherine-logo-transparent.png|neosherine_logo.png|assets/logo.png|logo.png" alt="Neosherine India Private Limited" class="footer-logo-img js-smart-img" decoding="async">
+            <img src="assets/images/neosherine-logo.PNG" data-fallbacks="assets/images/neosherine-logo.PNG|assets/images/neosherine-wide-backlit.png.PNG|assets/images/neosherine-3d-backlit-header.png.PNG|assets/images/neosherine-logo.png|assets/neosherine-logo-transparent.png" alt="Neosherine India Private Limited" class="footer-logo-img js-smart-img" decoding="async">
             <span class="footer-brand-name">Neosherine India</span>
           </a>
         </div>
@@ -599,22 +633,32 @@
 
   <script>
     (() => {
+      const IMG_DIR = "assets/images/";
+      const EXT_FALLBACKS = [".png.WEBP", ".png.JPG", ".png.PNG", ".png", ".WEBP", ".JPG", ".jpg"];
       const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const mapItems = (dir, list, suffix = "") => list.map(([name, desc, weights]) => ({
-        name, desc, weights,
-        img: `assets/products/${dir}/${slug(name)}${suffix}.jpg`
-      }));
+
+      /* Exact filename overrides for special GitHub upload names */
+      const EXACT_OVERRIDES = {
+        "saunf-powder-50g": "assets/images/saunf-powder-500g.WEBP"
+      };
+
+      const mapItems = (list, suffix = "", ext = ".png.WEBP") => list.map(([name, desc, weights]) => {
+        const base = slug(name) + suffix;
+        const primary = EXACT_OVERRIDES[base] || `${IMG_DIR}${base}${ext}`;
+        const alts = EXT_FALLBACKS.map(e => `${IMG_DIR}${base}${e}`).filter(u => u !== primary);
+        return { name, desc, weights, img: primary, alts };
+      });
 
       /* 1. COMPLETE MASTER CATALOG — CAMBROOK (93 SKUs) & VITASTA (53 SKUs) */
       const CATALOG = {
         cambrook: {
-          honey: mapItems("cambrook", [
+          honey: mapItems([
             ["Sidr Honey", "Raw, unprocessed monofloral honey with deep amber body, caramel richness, and a lingering natural finish.", ["125 g", "250 g", "500 g"]],
             ["Acacia Honey", "Delicate, clear Kashmiri blossom honey with gentle floral sweetness that pairs cleanly with tea and cheese.", ["125 g", "250 g", "500 g"]],
             ["Mustard Honey", "Naturally creamy, pale-gold raw harvest honey prized for its smooth spreadable texture and mild warmth.", ["125 g", "250 g", "500 g"]]
           ]),
           confectionery: [
-            { id: "candies-fruit-sweets", label: "Candies & Fruit Sweets", weight: "200 g", items: mapItems("cambrook", [
+            { id: "candies-fruit-sweets", label: "Candies & Fruit Sweets", weight: "200 g", items: mapItems([
               ["Mix Fruit Candy", "Assorted orchard-fruit boiled sweets crafted for bright, clean sweetness after meals."],
               ["Anardana Goli", "Tangy sun-dried pomegranate digestive pearls balanced with black salt and warming spices."],
               ["Amla Candy", "Soft Indian gooseberry bites gently sweetened to preserve crisp tartness and natural bite."],
@@ -624,7 +668,7 @@
               ["Paan Candy", "Aromatic betel-leaf, gulkand, and sweet fennel notes sealed into a crisp after-dinner confection."],
               ["Dollar", "Traditional nostalgic sweet-spiced fruit discs crafted for clean, refreshing palate appeal."]
             ])},
-            { id: "jellies-shots", label: "Jellies, Shots & Fruit Sweets", weight: "200 g", items: mapItems("cambrook", [
+            { id: "jellies-shots", label: "Jellies, Shots & Fruit Sweets", weight: "200 g", items: mapItems([
               ["Fruit Jelly", "Tender assorted fruit-flavored jelly bites lightly dusted with fine crystalline sugar."],
               ["Watermelon Jelly", "Juicy, refreshing melon-flavored soft jellies with a clean, crisp summer finish."],
               ["Jelly Cube", "Neat square fruit jellies offering vibrant fruit character and a soft, delicate chew."],
@@ -634,7 +678,7 @@
               ["Imli Candy", "Bold tangy tamarind sweets balanced with jaggery warmth and a hint of black salt."],
               ["Kashmiri Mix", "Aromatic royal medley blending sweet fennel, dried fruit accents, and fragrant botanicals."]
             ])},
-            { id: "saunf-mukhwas", label: "Saunf & Mouth Fresheners", weight: "200 g", items: mapItems("cambrook", [
+            { id: "saunf-mukhwas", label: "Saunf & Mouth Fresheners", weight: "200 g", items: mapItems([
               ["Madrasi Green Saunf", "Small-grain vibrant green fennel prized for its crisp bite and naturally sweet cooling aroma."],
               ["Madrasi Saunf", "Fine-grade roasted fennel seeds selected for clean digestive freshness after rich meals."],
               ["Navrangi Saunf", "Colorful sugar-coated fennel medley offering festive visual appeal and crisp sweetness."],
@@ -643,7 +687,7 @@
             ])}
           ],
           spices: [
-            { id: "basic-whole-powders", label: "Basic, Whole & Powders", weight: "50 g", items: mapItems("cambrook", [
+            { id: "basic-whole-powders", label: "Basic, Whole & Powders", weight: "50 g", items: mapItems([
               ["Cumin", "Aromatic whole cumin seeds yielding warm, earthy depth when tempered in hot oil or ghee."],
               ["Black Salt", "Fine volcanic-mineral kala namak delivering signature savory tang to chaats, fruits, and coolers."],
               ["Ajwain", "Pungent whole carom seeds prized for crisp flatbreads, savory batters, and light tempering."],
@@ -669,7 +713,7 @@
               ["Parsley", "Clean, herbaceous dried parsley leaves for bright finishing over soups, pastas, and garlic breads."],
               ["Thyme Premium Spice", "Earthy Mediterranean dried thyme leaves tailored for roast poultry, stocks, and oven vegetables."]
             ])},
-            { id: "traditional-indian", label: "Traditional Indian Masalas", weight: "50 g", items: mapItems("cambrook", [
+            { id: "traditional-indian", label: "Traditional Indian Masalas", weight: "50 g", items: mapItems([
               ["Garam Masala", "Balanced royal finishing blend of warm whole spices roasted for layered aromatic depth."],
               ["Nihari Masala", "Fragrant slow-braising spice blend featuring long pepper, fennel, and warm Mughlai aromatics."],
               ["Curry Masala", "All-purpose aromatic masala crafted to build rich, well-rounded home and restaurant gravies."],
@@ -687,7 +731,7 @@
               ["Pani Puri Masala", "Sharp, refreshing tangy-mint spice mix calibrated for authentic street-style spiced golgappa water."],
               ["Indian Chai Masala", "Warming infusion of cardamom, dry ginger, cinnamon, and clove crafted for fragrant milk tea."]
             ])},
-            { id: "chicken-non-veg", label: "Chicken & Non-Veg", weight: "50 g", items: mapItems("cambrook", [
+            { id: "chicken-non-veg", label: "Chicken & Non-Veg", weight: "50 g", items: mapItems([
               ["Chicken Masala", "Classic savory-warm blend engineered for rich, glossy homestyle and restaurant chicken curries."],
               ["Chicken Kebab Masala", "Smoky, finely milled aromatic marinade blend built for juicy seekh, reshmi, and skewer kebabs."],
               ["Butter Chicken Masala", "Silky, mildly spiced fenugreek-and-cardamom blend tailored for rich tomato-butter makhani gravies."],
@@ -695,7 +739,7 @@
               ["Tandoori Chicken Masala", "Authentic clay-oven style marinade blend combining smoky red chili, warming spices, and tang."],
               ["Chilli 65 Masala", "Crisp, spicy South-Indian inspired fry seasoning with curry-leaf aroma and punchy chili heat."]
             ])},
-            { id: "indo-chinese-asian", label: "Rice, Noodles & Asian", weight: "50 g", items: mapItems("cambrook", [
+            { id: "indo-chinese-asian", label: "Rice, Noodles & Asian", weight: "50 g", items: mapItems([
               ["Schezwan Fried Rice Masala", "Bold garlicky red-chili wok seasoning delivering fiery Indo-Chinese fried rice in minutes."],
               ["Fried Rice Masala", "Savory white-pepper and aromatic garlic seasoning crafted for crisp, restaurant-style wok rice."],
               ["Sherwani Fried Rice Masala", "Signature richly spiced aromatic rice blend balancing savory wok warmth with fragrant spices."],
@@ -706,7 +750,7 @@
               ["Korean Kimchi Mix", "Tangy, umami-forward chili seasoning crafted for Korean-style noodles, rice bowls, and crisp snacks."],
               ["Paneer Chilli Masala", "Peppery wok-sauce blend balancing spicy chili heat and garlicky tang for crisp paneer chilli."]
             ])},
-            { id: "international-fusion", label: "International & Fusion", weight: "50 g", items: mapItems("cambrook", [
+            { id: "international-fusion", label: "International & Fusion", weight: "50 g", items: mapItems([
               ["Barbeque Masala", "Smoky paprika, warm pepper, and gentle sweet-savory rub crafted for open grills and roasts."],
               ["Cajun Spice Mix", "Louisiana-inspired blend of cayenne, smoked paprika, thyme, and garlic for bold crusting."],
               ["Italian Seasoning", "Classic Mediterranean herb quartet of oregano, basil, thyme, and rosemary for sauces and roasts."],
@@ -717,7 +761,7 @@
               ["Rosemary Seasoning", "Pine-fresh aromatic rosemary needles ideal for roasted potatoes, focaccia, and grilled meats."],
               ["Taco Nachos Spice Mix", "Bold smoky chili and toasted-cumin mix crafted for taco fillings, loaded nachos, and dips."]
             ])},
-            { id: "cheese-creamy-savoury", label: "Cheese & Savoury", weight: "50 g", items: mapItems("cambrook", [
+            { id: "cheese-creamy-savoury", label: "Cheese & Savoury", weight: "50 g", items: mapItems([
               ["Tomato Cheese", "Tangy sun-ripened tomato paired with smooth cheesy savoriness for popcorn, fries, and makhana."],
               ["Cheddar Cheese", "Rich, sharp cheddar-style dusting crafted to coat hot fries, wedges, nachos, and roasted nuts."],
               ["Cream and Onion", "Velvety sour-cream and sweet spring-onion seasoning built for crisp snacks and baked dips."],
@@ -726,7 +770,7 @@
           ]
         },
         vitasta: {
-          essentials: mapItems("vitasta", [
+          essentials: mapItems([
             ["Atta", "Evenly milled whole wheat flour engineered for soft, puffed rotis that retain tenderness for hours.", ["500 g", "5 kg", "10 kg"]],
             ["Daliya", "Clean, uniformly cracked whole wheat grains for nourishing savory khichdi and warm morning porridge.", ["500 g"]],
             ["Besan", "Fine, aromatic chana dal flour milled for lump-free kadhi, crisp fritters, and traditional sweets.", ["500 g"]],
@@ -734,33 +778,33 @@
             ["Maida", "Silky, finely sifted refined wheat flour tailored for crisp samosas, soft naans, and smooth baking.", ["500 g"]],
             ["Rawa", "Fine-grind wheat semolina ideal for golden halwa, soft idlis, and delicate crisp coatings.", ["500 g"]],
             ["Sooji", "Granular coarse semolina calibrated for fluffy non-sticky upma, crisp uttapam, and festive sweets.", ["500 g"]]
-          ]),
+          ], "", ".png.WEBP"),
           multiFormatSpices: [
-            { id: "classic-packet-500g", label: "Classic Packet · 500 g", weight: "500 g Packet", items: mapItems("vitasta", [
+            { id: "classic-packet-500g", label: "Classic Packet · 500 g", weight: "500 g Packet", items: mapItems([
               ["Garam Masala (Classic)", "Aromatic family-pack finishing masala blending roasted warm spices for rich everyday gravies."],
               ["Saunf Powder (Classic)", "Cool, sweet finely milled fennel powder essential to Kashmiri curries, pickles, and marinades."],
               ["Coriander Powder (Classic)", "Fresh citrusy-warm milled coriander seeds providing clean body and aroma to daily sabzis."],
               ["Turmeric Powder (Classic)", "Vibrant golden-yellow milled turmeric delivering pure earthy warmth and natural color."],
               ["Red Chilli Powder (Classic)", "Balanced fiery heat and rich natural crimson color for crisp tempering and homestyle curries."]
-            ], "-500g")},
-            { id: "jar-500g", label: "Jar Packaging · 500 g", weight: "500 g Jar", items: mapItems("vitasta", [
+            ], "-500g", ".png.JPG")},
+            { id: "jar-500g", label: "Jar Packaging · 500 g", weight: "500 g Jar", items: mapItems([
               ["Turmeric Powder", "High-purity golden turmeric sealed in a convenient kitchen-ready 500g rigid jar."],
               ["Saunf Powder", "Freshly milled aromatic fennel powder packed in an airtight 500g jar to preserve sweet oils."],
               ["Red Chilli Powder", "Vibrant, sharp red chili powder housed in a durable 500g jar for effortless daily scooping."]
-            ], "-jar-500g")},
-            { id: "free-container-500g", label: "Value Container · 500 g", weight: "500 g + Free Container", badge: "Includes Free Container", items: mapItems("vitasta", [
+            ], "-jar-500g", ".png.WEBP")},
+            { id: "free-container-500g", label: "Value Container · 500 g", weight: "500 g + Free Container", badge: "Includes Free Container", items: mapItems([
               ["Saunf Powder", "500g aromatic milled fennel powder paired with a complimentary reusable kitchen storage container."],
               ["Red Chilli Powder", "500g bold red chili powder paired with a complimentary reusable airtight storage container."],
               ["Turmeric Powder", "500g vibrant golden turmeric powder paired with a complimentary reusable pantry container."]
-            ], "-container-500g")},
-            { id: "classic-bulk-5kg", label: "Classic Bulk · 5 kg", weight: "5 kg Bulk Pack", badge: "Trade & Bulk", items: mapItems("vitasta", [
+            ], "-container-500g", ".png.JPG")},
+            { id: "classic-bulk-5kg", label: "Classic Bulk · 5 kg", weight: "5 kg Bulk Pack", badge: "Trade & Bulk", items: mapItems([
               ["Turmeric Powder (Classic)", "Consistent high-color 5kg commercial turmeric pack engineered for caterers, kitchens, and trade."],
               ["Red Chilli Powder (Classic)", "Reliable heat and deep crimson color in a 5kg bulk format built for high-volume culinary kitchens."],
               ["Coriander Powder (Classic)", "Freshly ground 5kg aromatic coriander bulk pack delivering steady batch quality for foodservice."]
-            ], "-bulk-5kg")}
+            ], "-bulk-5kg", ".png.JPG")}
           ],
           boxRange50g: [
-            { id: "essential-powders", label: "Essential Powders & Herbs", weight: "50 g Box", items: mapItems("vitasta", [
+            { id: "essential-powders", label: "Essential Powders & Herbs", weight: "50 g Box", items: mapItems([
               ["Coriander Powder", "Light, fragrant milled coriander seeds building clean base flavor in everyday dals and curries."],
               ["Cumin Powder", "Warm, earthy ground cumin delivering instant roasted aroma to raitas, dals, and dry sabzis."],
               ["Saunf Powder", "Fine sweet-aromatic fennel powder crafted for authentic Kashmiri gravies and balanced spice mixes."],
@@ -771,8 +815,8 @@
               ["Pudina Powder", "Refreshing sun-dried mint powder ready for yogurt dips, chutneys, biryanis, and summer coolers."],
               ["Dry Mango Powder", "Tangy amchur powder providing bright fruity acidity to stuffed parathas, chaats, and dry vegetables."],
               ["Kasuri Methi", "Fragrant shade-dried fenugreek leaves delivering unmistakable restaurant finish to dal makhani and paneer."]
-            ], "-50g")},
-            { id: "everyday-veg", label: "Everyday & Regional Veg", weight: "50 g Box", items: mapItems("vitasta", [
+            ], "-50g", ".png.WEBP")},
+            { id: "everyday-veg", label: "Everyday & Regional Veg", weight: "50 g Box", items: mapItems([
               ["Garam Masala", "Balanced everyday finishing spice blend adding layered warmth to curries, dals, and vegetables."],
               ["Kitchen King Masala", "All-round golden vegetable and paneer blend delivering rich homestyle aroma in a single spoon."],
               ["Sabji Masala", "Gentle daily spice blend tailored to enhance seasonal dry vegetables and stir-fried greens."],
@@ -784,8 +828,8 @@
               ["Jaljeera Masala", "Cooling cumin, mint, and black-salt spice blend formulated for refreshing chilled digestive drinks."],
               ["Pani Puri Masala", "Crisp tangy-mint blend crafted to season sharp, appetizing golgappa water effortlessly."],
               ["Cardamom Masala", "Fragrant green-cardamom forward aromatic blend suited for royal gravies, teas, and milk sweets."]
-            ], "-50g")},
-            { id: "non-veg-grill", label: "Non-Veg & Grill Masalas", weight: "50 g Box", items: mapItems("vitasta", [
+            ], "-50g", ".png.WEBP")},
+            { id: "non-veg-grill", label: "Non-Veg & Grill Masalas", weight: "50 g Box", items: mapItems([
               ["Nihari Masala", "Deep, fragrant slow-simmer spice blend built for tender, aromatic traditional Nihari gravies."],
               ["Curry Masala", "Rich all-purpose savory curry blend calibrated for balanced color, body, and everyday warmth."],
               ["Fish Curry Masala", "Zesty, aromatic blend designed to complement delicate fish cuts with bright savory balance."],
@@ -797,16 +841,40 @@
               ["Chicken Tikka Masala", "Vibrant tangy-spiced tikka blend built for juicy marinated bites and rich restaurant gravies."],
               ["Meat Masala", "Full-bodied whole-spice blend engineered to deepen the flavor of slow-braised mutton curries."],
               ["Chicken Masala", "Balanced signature spice blend delivering fragrant, deeply savory homestyle chicken curry."]
-            ], "-50g")}
+            ], "-50g", ".png.WEBP")}
           ]
         }
       };
 
-      /* 2. LOGO RESOLVER & FROSTED ICE-WHITE BACKLIGHT ENGINE */
+      /* 2. LOGO RESOLVER & 3D FROSTED ICE-WHITE BACKLIGHT ENGINE */
       const LOGOS = {
-        home: ["assets/neosherine-logo-transparent.png","assets/neosherine_logo.png","neosherine-logo-transparent.png","neosherine_logo.png","assets/logo.png","logo.png","images/neosherine_logo.png"],
-        cambrook: ["assets/cambrook_logo.jpeg","assets/cambrook-logo.png","assets/cambrook.png","cambrook_logo.jpeg","cambrook.png","images/cambrook_logo.jpeg"],
-        vitasta: ["assets/vitasta_logo.jpeg","assets/vitasta-logo.png","assets/vitasta.png","vitasta_logo.jpeg","vitasta.png","images/vitasta_logo.jpeg"]
+        home: [
+          "assets/images/neosherine-logo.PNG",
+          "assets/images/neosherine-wide-backlit.png.PNG",
+          "assets/images/neosherine-3d-backlit-header.png.PNG",
+          "assets/images/neosherine-wide-backlit.png.WEBP",
+          "assets/images/neosherine-3d-backlit-header.png.WEBP",
+          "assets/images/neosherine-logo.png",
+          "assets/neosherine-logo-transparent.png"
+        ],
+        cambrook: [
+          "assets/images/cambrook_logo.jpeg",
+          "assets/images/cambrook-logo.PNG",
+          "assets/images/cambrook-logo.png",
+          "assets/images/cambrook_logo.PNG",
+          "assets/cambrook_logo.jpeg",
+          "assets/cambrook-logo.png",
+          "cambrook_logo.jpeg"
+        ],
+        vitasta: [
+          "assets/images/vitasta_logo.jpeg",
+          "assets/images/vitasta-logo.PNG",
+          "assets/images/vitasta-logo.png",
+          "assets/images/vitasta_logo.PNG",
+          "assets/vitasta_logo.jpeg",
+          "assets/vitasta-logo.png",
+          "vitasta_logo.jpeg"
+        ]
       };
       const logoStage = document.getElementById("neoLogoStage");
       const logoImg = document.getElementById("headerLogoImg");
@@ -863,13 +931,21 @@
         tryNext();
       }
 
-      document.querySelectorAll(".js-smart-img").forEach(img => {
-        const list = (img.dataset.fallbacks || img.src).split("|").filter(Boolean);
-        let i = 1; const parent = img.parentElement;
-        const next = () => { if (i >= list.length) { img.style.display = "none"; parent?.classList.add("is-fallback"); return; } img.src = list[i++]; };
-        img.addEventListener("error", next);
-        if (img.complete && img.naturalWidth === 0) next();
-      });
+      function attachSmartFallbacks(root) {
+        root.querySelectorAll(".js-smart-img").forEach(img => {
+          const list = (img.dataset.fallbacks || "").split("|").filter(Boolean);
+          let i = 0; const parent = img.parentElement;
+          const next = () => {
+            if (i >= list.length) { img.style.display = "none"; parent?.classList.add("is-fallback"); return; }
+            const cand = list[i++];
+            if (cand === img.getAttribute("src")) { next(); return; }
+            img.src = cand;
+          };
+          img.addEventListener("error", next);
+          if (img.complete && img.naturalWidth === 0) next();
+        });
+      }
+      attachSmartFallbacks(document);
 
       /* 3. CURTAIN TOGGLE MENU & VIEW ROUTER */
       const toggleBtn = document.getElementById("neoMenuToggle");
@@ -932,7 +1008,7 @@
       document.querySelectorAll(".neo-drawer-icons a").forEach(a => a.addEventListener("click", () => setMenu(false)));
       window.addEventListener("hashchange", resolveRoute);
 
-      /* 4. PRODUCT CARD FACTORY & TAB MOUNTING */
+      /* 4. PRODUCT CARD FACTORY & MULTI-EXTENSION SMART LOADER */
       const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
       const cardHTML = (item, brand, defW, badgeText) => {
         const wLabel = item.weights ? item.weights.join(" · ") : (item.weight || defW || "");
@@ -940,15 +1016,18 @@
         const bottom = item.weights
           ? `<div class="weight-pills" role="group" aria-label="Pack sizes">${item.weights.map((w, i) => `<button type="button" class="weight-pill ${i === 0 ? "is-selected" : ""}">${esc(w)}</button>`).join("")}</div>`
           : `<div class="format-note">Net Weight &middot; ${esc(wLabel)}</div>`;
-        return `<article class="product-card"><div class="product-media"><div class="product-placeholder" aria-hidden="true"><span class="product-placeholder-brand">${esc(brand)}</span><span class="product-placeholder-name">${esc(item.name)}</span><span class="product-placeholder-weight">${esc(wLabel)}</span></div><img src="${esc(item.img)}" alt="${esc(brand)} ${esc(item.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'">${badge ? `<span class="product-badge">${esc(badge)}</span>` : ""}</div><div class="product-body"><div class="product-meta"><span>${esc(brand)}</span><span class="product-meta-sep" aria-hidden="true">&middot;</span><span>${esc(item.weights ? item.weights[0] : wLabel)}</span></div><h3 class="product-name">${esc(item.name)}</h3><p class="product-desc">${esc(item.desc)}</p>${bottom}</div></article>`;
+        return `<article class="product-card"><div class="product-media"><div class="product-placeholder" aria-hidden="true"><span class="product-placeholder-brand">${esc(brand)}</span><span class="product-placeholder-name">${esc(item.name)}</span><span class="product-placeholder-weight">${esc(wLabel)}</span></div><img src="${esc(item.img)}" data-fallbacks="${esc((item.alts || []).join("|"))}" class="js-smart-img" alt="${esc(brand)} ${esc(item.name)}" loading="lazy" decoding="async">${badge ? `<span class="product-badge">${esc(badge)}</span>` : ""}</div><div class="product-body"><div class="product-meta"><span>${esc(brand)}</span><span class="product-meta-sep" aria-hidden="true">&middot;</span><span>${esc(item.weights ? item.weights[0] : wLabel)}</span></div><h3 class="product-name">${esc(item.name)}</h3><p class="product-desc">${esc(item.desc)}</p>${bottom}</div></article>`;
       };
-      const bindWeights = root => root.querySelectorAll(".weight-pills").forEach(g => g.addEventListener("click", e => {
-        const btn = e.target.closest(".weight-pill"); if (!btn) return;
-        g.querySelectorAll(".weight-pill").forEach(b => b.classList.remove("is-selected"));
-        btn.classList.add("is-selected");
-        const m = g.closest(".product-body")?.querySelector(".product-meta span:last-child");
-        if (m) m.textContent = btn.textContent;
-      }));
+      const bindCardUI = root => {
+        attachSmartFallbacks(root);
+        root.querySelectorAll(".weight-pills").forEach(g => g.addEventListener("click", e => {
+          const btn = e.target.closest(".weight-pill"); if (!btn) return;
+          g.querySelectorAll(".weight-pill").forEach(b => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          const m = g.closest(".product-body")?.querySelector(".product-meta span:last-child");
+          if (m) m.textContent = btn.textContent;
+        }));
+      };
       const mountTabs = (tabsId, gridId, groups, brand) => {
         const tabsEl = document.getElementById(tabsId), gridEl = document.getElementById(gridId);
         if (!tabsEl || !gridEl) return;
@@ -956,7 +1035,7 @@
           const g = groups.find(x => x.id === id) || groups[0];
           tabsEl.querySelectorAll(".tab-btn").forEach(b => { const on = b.dataset.group === g.id; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
           gridEl.innerHTML = g.items.map(it => cardHTML(it, brand, g.weight, g.badge)).join("");
-          bindWeights(gridEl);
+          bindCardUI(gridEl);
         };
         tabsEl.innerHTML = groups.map((g, i) => `<button type="button" class="tab-btn ${i === 0 ? "is-active" : ""}" role="tab" aria-selected="${i === 0}" data-group="${esc(g.id)}">${esc(g.label)}<span class="tab-count">(${g.items.length})</span></button>`).join("");
         tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab-btn"); if (b) render(b.dataset.group); });
@@ -964,12 +1043,12 @@
       };
 
       const honeyGrid = document.getElementById("cambrookHoneyGrid");
-      honeyGrid.innerHTML = CATALOG.cambrook.honey.map(i => cardHTML(i, "Cambrook Apiary")).join(""); bindWeights(honeyGrid);
+      honeyGrid.innerHTML = CATALOG.cambrook.honey.map(i => cardHTML(i, "Cambrook Apiary")).join(""); bindCardUI(honeyGrid);
       mountTabs("cambrookConfectioneryTabs", "cambrookConfectioneryGrid", CATALOG.cambrook.confectionery, "Cambrook");
       mountTabs("cambrookSpicesTabs", "cambrookSpicesGrid", CATALOG.cambrook.spices, "Cambrook");
 
       const vitEss = document.getElementById("vitastaEssentialsGrid");
-      vitEss.innerHTML = CATALOG.vitasta.essentials.map(i => cardHTML(i, "Vitasta")).join(""); bindWeights(vitEss);
+      vitEss.innerHTML = CATALOG.vitasta.essentials.map(i => cardHTML(i, "Vitasta")).join(""); bindCardUI(vitEss);
       mountTabs("vitastaFormatsTabs", "vitastaFormatsGrid", CATALOG.vitasta.multiFormatSpices, "Vitasta");
       mountTabs("vitastaBoxesTabs", "vitastaBoxesGrid", CATALOG.vitasta.boxRange50g, "Vitasta");
 
